@@ -170,3 +170,33 @@ These are short, single-VM observations, not a controlled performance benchmark.
 ## Data provenance
 
 Maintain original evidence file names, collection timestamps where available, transformations, excluded/malformed-line counts, and checksums before release. Raw endpoint and SIEM logs remain private; publish only reviewed, sanitized extracts needed to support reproducibility. Resource CSVs are derived aggregates rather than raw per-second traces.
+
+## Corrected Sysmon NetworkConnect filter validation (2026-12-18)
+
+### Candidate v3 configuration
+
+The original NetworkConnect configuration contained two separate `NetworkConnect onmatch="exclude"` blocks. The active Sysmon dump had displayed only the VirtualBox block. A new configuration consolidated these into one NetworkConnect exclude filter containing three nested compound rules under OR; each compound rule uses AND.
+
+- Sysmon version: 15.22.
+- Configuration schema: 4.90.
+- Active candidate v3 endpoint SHA-256: `7A4C528B04EAD1F9257FA938F6C9225A9C08B4D0CD1BC812AF88DB194BECD0C2`.
+- Runtime dump confirmed one NetworkConnect exclude filter with three compound rules: VirtualBoxVM.exe AND 127.0.0.1; UDP AND 5353; UDP AND 5355.
+- Sysmon reported the configuration file validated and updated. The v3 configuration was active at the latest operator report.
+
+### Controlled TCP and Wazuh alert validation
+
+On 2026-12-18, a TCP socket connection to `www.microsoft.com:443` was initiated from PowerShell. The test began at 00:05:31 local time; Sysmon recorded Event ID 3 at 00:05:33 with process `powershell.exe`, protocol TCP, destination port 443, and initiated=true. The Wazuh manager archived the event at `2026-12-17T18:35:34.390+0000` using decoder `windows_eventchannel`. The manager generated a level-3 alert from custom test rule `100211`, described as “PowerShell initiated TCP connection to port 443 - review required.”
+
+Rule `100211` is a test/observability rule whose parent is the installed Sysmon Event ID 3 PowerShell/TCP rule `92101`; it requires destination port 443 and initiated=true. It intentionally has no MITRE ATT&CK mapping. A normal PowerShell HTTPS connection can match it, so the alert must not be described as a malware or APT detection. The test proves that the configured condition matched and the Wazuh alert pipeline worked for this benign event.
+
+### Controlled UDP exclusion validation
+
+A PowerShell UDP send test began at 00:07:35 local time and sent datagrams to loopback destination ports 5353, 5355, and 5356. Sysmon returned five Event ID 3 records in the bounded query. The PowerShell UDP/5356 event was present; no PowerShell UDP/5353 or UDP/5355 event was present. Two unrelated Brave DNS records and background events on UDP ports 64000 and 63999 also appeared in the same bounded result.
+
+The Wazuh archive contained one matching PowerShell UDP/5356 record at `2026-12-17T18:37:36.876+0000`; no PowerShell UDP/5353 or UDP/5355 record was found in that selected window. This supports the intended local-discovery exclusions for the controlled send test while showing that UDP/5356 remained observable. The result is bounded to the tested endpoint and interval and is not an exhaustive coverage or false-positive-rate estimate.
+
+### VirtualBox exclusion limitation and configuration state
+
+The active runtime dump displayed the VirtualBox compound condition (image ends with `VirtualBoxVM.exe` AND destination IP `127.0.0.1`). No controlled event was generated from that exact process/destination pair. This condition is configured but not independently behavior-tested.
+
+The earlier original configuration was restored and hash-verified before candidate v3 was created. Candidate v3 was then applied and accepted by Sysmon. At the latest operator report, v3 is the active configuration; the retained original backup has SHA-256 `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The original backup was not overwritten. The v3 profile should be treated as the current tested lab configuration, subject to the VirtualBox test limitation above.
