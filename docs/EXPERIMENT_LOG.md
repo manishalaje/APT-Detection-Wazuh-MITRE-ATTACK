@@ -14,9 +14,9 @@ This file must be completed from the original experiment notes and logs before p
 - Wazuh Agent executable: file/product version `v4.14.10`. SHA-256 of `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`: `F9F8A03E96C08EAA9B801B6D1587CAF94E6AEC9C42ECF90134CBF8FB4D158080`.
 - The queried Sysmon service Parameters registry key exposed `DriverName=SysmonDrv` but did not provide the active configuration content or its hash. Capture the active Sysmon configuration separately before claiming configuration-level reproducibility.
 
-### Active Sysmon configuration fingerprint
+### Original pre-v3 Sysmon configuration fingerprint (historical state)
 
-The active Sysmon configuration was inspected using `Sysmon64.exe -c`. The active configuration hash printed by Sysmon and the SHA-256 returned by `Get-FileHash` for the source XML on the endpoint matched exactly:
+Before candidate v3 was developed, the original Sysmon configuration was inspected using `Sysmon64.exe -c`. At that pre-v3 stage, the active configuration hash printed by Sysmon and the SHA-256 returned by `Get-FileHash` for the source XML on the endpoint matched exactly:
 
 `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`.
 
@@ -34,7 +34,7 @@ The sanitized configuration snapshot is stored at `sysmon/apt-sysmon-config.xml`
 
 **Registry include logic:** the XML has two `TargetObject` predicates in the same `RegistryEvent onmatch="include"` filter, with no enclosing explicit AND RuleGroup. Microsoft's Sysmon configuration documentation states that same-field rules are ORed and different-field rules are ANDed. The intended meaning is therefore Run **OR** RunOnce path matching, not a requirement that one registry path contain both strings. The CLI line “combine rules using And” is retained as observed output, but it should not be interpreted as proof of AND between these two same-field predicates. Event-level validation remains desirable.
 
-**Network exclusion discrepancy:** the source XML has two separate `NetworkConnect onmatch="exclude"` blocks inside different RuleGroups: (1) VirtualBox loopback noise, and (2) UDP destination ports 5353/5355. The `Sysmon64.exe -c` output displayed the VirtualBox exclusion but did not display the local discovery exclusion. Sysmon configuration guidance describes one include and one exclude filter per event type; the second same-mode NetworkConnect exclusion may not be active in the runtime configuration. Treat the UDP 5353/5355 exclusion as **unverified**, and do not claim that it is active until representative Sysmon Event ID 3 observations confirm it. Do not modify the live configuration until its event behaviour has been checked.
+**Historical pre-v3 network exclusion discrepancy (superseded by candidate v3 below):** the source XML has two separate `NetworkConnect onmatch="exclude"` blocks inside different RuleGroups: (1) VirtualBox loopback noise, and (2) UDP destination ports 5353/5355. The `Sysmon64.exe -c` output displayed the VirtualBox exclusion but did not display the local discovery exclusion. Sysmon configuration guidance describes one include and one exclude filter per event type; the second same-mode NetworkConnect exclusion may not be active in the runtime configuration. At the time of this original-profile inspection, the UDP 5353/5355 exclusion was not confirmed in the runtime dump. This pre-v3 state was superseded by the consolidated candidate-v3 filter and the controlled tests documented below.
 
 ### Sysmon event-channel verification (2026-12-17)
 
