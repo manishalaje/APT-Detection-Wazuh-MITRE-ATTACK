@@ -97,6 +97,22 @@ See `RESOURCE_MEASUREMENTS.md` for calculations and full limitations.
 
 The Wazuh archive excerpt confirms that TCP/443 and UDP/53 Sysmon Event ID 3 records were forwarded under the temporary unfiltered diagnostic configuration. These are archived events, not Wazuh alerts. The archive query inspected only the first ten matching records; counts are sample counts, not complete totals. Agent IDs, hostnames, usernames, process IDs, local/public IP addresses and destination hostnames are excluded.
 
+## Wazuh NetworkConnect alert validation
+
+### `sysmon_network_wazuh_alert_validation.csv`
+
+| Field | Meaning |
+|---|---|
+| `observation_window_utc` | UTC minute used to select records from the outer alert JSON timestamp. |
+| `source_file` | Wazuh alert file scanned. |
+| `sysmon_event_id` | Nested Sysmon event ID inspected. |
+| `matching_alert_records` | Number of alert-file records that contained this Sysmon event ID in the selected time prefix. |
+| `malformed_lines_encountered_in_scanned_file` | Number of JSON lines that failed parsing during the full scan; not necessarily from the target minute. |
+| `query_scope` | Summary of the search/filter procedure. |
+| `interpretation` | What the result supports and what it does not establish. |
+
+A zero match means no Wazuh rule-generated alert record was found by this query. It does not mean the Sysmon event was not received: corresponding event records were found in `archives.json`. One malformed line was encountered in the scanned alert file, but its timestamp is unknown.
+
 ## Header-only templates
 
 The files under `dataset/templates/` are schemas, not measured evidence:
