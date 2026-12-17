@@ -20,11 +20,11 @@ The hash above identifies the original endpoint file. The repository copy is a t
 - The VirtualBox network exclusion is inside an explicit AND RuleGroup: image ends with `VirtualBoxVM.exe` and destination IP is `127.0.0.1`.
 - The local discovery block intends to exclude UDP traffic whose destination port is 5353 **or** 5355.
 
-## Runtime discrepancy requiring verification
+## Historical runtime discrepancy (pre-v3; superseded on 2026-12-18)
 
 The source XML contains **two separate `NetworkConnect onmatch="exclude"` blocks** in different RuleGroups: VirtualBox loopback noise and local discovery traffic. However, the captured output of `Sysmon64.exe -c` displayed only the VirtualBox loopback block and did not display the local discovery block.
 
-Sysmon configuration guidance describes one include and one exclude filter per event type. The second same-mode NetworkConnect exclusion may therefore not be represented in the active runtime configuration. Do not claim the UDP 5353/5355 exclusion is active until verified with the runtime dump and representative Sysmon Event ID 3 observations. Do not change the live configuration based only on this note.
+Sysmon configuration guidance describes one include and one exclude filter per event type. The second same-mode NetworkConnect exclusion may therefore not be represented in the active runtime configuration. Do not claim the UDP 5353/5355 exclusion is active until verified with the runtime dump and representative Sysmon Event ID 3 observations. This note records the pre-v3 state only. The corrected candidate-v3 configuration and its bounded validation are documented below.
 
 ## Coverage limitations
 
@@ -60,7 +60,7 @@ A temporary diagnostic configuration with one empty NetworkConnect exclude filte
 
 This confirms that Event ID 3 emitted TCP and UDP telemetry under the temporary unfiltered configuration and that the Wazuh agent forwarded those events to the manager archive. The inspected archive entries were archived Sysmon events, not evidence of Wazuh detection-rule alerts. The reason Event ID 3 was not returned under the original configuration remains unresolved, and the UDP 5353/5355 exclusion is not validated.
 
-The original configuration was restored from a backup after checking its SHA-256. The active Sysmon dump reported the original hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`, matching the original configuration fingerprint. The active configuration is therefore restored; its current source path is the backup copy.
+At the end of the 2026-12-17 diagnostic, the original configuration was restored from a backup after checking its SHA-256. The active Sysmon dump then reported the original hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`, matching the original configuration fingerprint. The active configuration is therefore restored; its current source path is the backup copy.
 
 ## Candidate v3 NetworkConnect filter validation (2026-12-18)
 
