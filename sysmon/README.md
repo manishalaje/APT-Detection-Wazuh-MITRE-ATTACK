@@ -32,3 +32,10 @@ Sysmon configuration guidance describes one include and one exclude filter per e
 - Network connection telemetry and DNS lookup were reported enabled.
 - This configuration records telemetry; it does not itself classify events as malicious or generate Wazuh alerts.
 - Review the exact deployed configuration and test event coverage after any future change.
+
+
+## References
+
+- [Microsoft Learn: Understanding Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files) — documents same-field OR logic, different-field AND logic, include/exclude precedence, and explicit RuleGroup relations.
+- [Microsoft Learn: Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) — documents the `-c` command for displaying the active configuration and event filtering.
+- [Sysmon Community Guide: Configuration](https://github.com/trustedsec/SysmonCommunityGuide/blob/master/chapters/configuration.md) — supplementary community reference describing filter cardinality and RuleGroup behavior; treat Microsoft documentation and the endpoint runtime dump as primary evidence.
