@@ -44,9 +44,17 @@ Do not apply it until the current configuration has been backed up. Applying wit
 7. If Event ID 3 appears, the previous filtering structure or rule interpretation is implicated. If it still does not appear, investigate Sysmon driver/service health, event channel/provider state, and filtering/runtime behavior; do not assume the second UDP rule was the only cause.
 8. Restore a reviewed configuration after the test. Do not leave the empty exclude filter in place as an undocumented production setting.
 
+## Observed diagnostic result and restoration
+
+On 2026-12-17, the candidate was applied successfully by Sysmon 15.22. The active dump showed a single empty NetworkConnect exclude filter and candidate hash `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
+
+During the candidate interval, two Sysmon Event ID 3 records were returned: UDP from `svchost.exe` to `192.168.0.1:53`. A successful `Test-NetConnection www.microsoft.com -Port 443` did not produce a TCP 443 record in the query results. Therefore Event ID 3 emission was demonstrated for UDP DNS traffic under the candidate, but TCP coverage and the original filter behavior remain unresolved.
+
+The original configuration backup was checked against the original SHA-256 and applied. The final runtime dump reported the original configuration hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The original settings are restored; the current runtime config path points to the backup copy. The backup file remains at the operator's local endpoint path and should not be deleted until the configuration is formally archived elsewhere.
+
 ## Validation boundary
 
-XML well-formedness alone does not prove that Sysmon accepts every event filter or that Event ID 3 is emitted. Runtime validation is required. No active endpoint configuration was changed when this candidate was added to the repository.
+XML well-formedness alone does not prove that Sysmon accepts every event filter or that Event ID 3 is emitted. Runtime validation is required. Adding this candidate to the repository did not change the endpoint. A later short diagnostic application is documented above; the original configuration was then restored and its hash re-verified.
 
 ## Microsoft references
 
