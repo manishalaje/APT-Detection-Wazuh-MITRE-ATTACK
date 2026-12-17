@@ -59,41 +59,24 @@ For the previous seven days, the PowerShell query used `-MaxEvents 2000` per eve
 
 These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
 
-### Temporary NetworkConnect diagnostic configuration applied (2026-12-17)
+### Temporary NetworkConnect diagnostic test and restoration (2026-12-17)
 
-The operator applied `sysmon/apt-sysmon-config-network-diagnostic.xml` using `Sysmon64.exe -c <configuration-file>`. Sysmon 15.22 reported:
-- Configuration file schema 4.90 loaded and validated against Sysmon's schema 4.91.
-- “Configuration updated.”
-- Active configuration hash: SHA-256 `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
-- The subsequent `Sysmon64.exe -c` runtime dump showed one `NetworkConnect onmatch="exclude"` filter with no child predicates.
+A temporary configuration was applied using `Sysmon64.exe -c` after the original file was backed up and its hash verified. Sysmon 15.22 reported that the candidate XML (schema 4.90) was validated and the configuration updated. The active runtime dump confirmed one empty `NetworkConnect onmatch="exclude"` filter.
 
-This is a temporary diagnostic state, not the original production configuration. With the empty exclude filter, no network connection predicates are excluded by this filter. Keep the diagnostic interval short and restore the backed-up original configuration after the controlled probe. The original source configuration backup is at the endpoint-local path recorded by the operator; its original SHA-256 is `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The candidate SHA-256 is `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
+- Candidate configuration SHA-256: `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
+- Original configuration SHA-256: `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`.
 
-### Non-loopback TCP control probe (2026-12-17)
+Under the temporary diagnostic configuration, a query of new Event ID 3 records returned **two UDP records** at 2026-12-17 22:50:07 local time:
+- Image: `svchost.exe`
+- Destination: `192.168.0.1`
+- Destination port: `53`
+- Protocol: UDP
 
-A second non-loopback test ran `Test-NetConnection -ComputerName www.microsoft.com -Port 443`. It returned `TcpTestSucceeded=True`. A subsequent query of all Event ID 3 records created since the test start, without a process-ID restriction, returned zero records.
+No TCP port 443 record was present in the returned results, although the preceding `Test-NetConnection www.microsoft.com -Port 443` check had reported success. The localhost TCP/UDP test under the original configuration and a prior non-loopback TCP test under the original configuration returned no Event ID 3 records. These observations show that Sysmon Event ID 3 can be emitted under the unfiltered diagnostic configuration, but they do **not** establish why the earlier configuration did not produce records, nor do they validate the UDP 5353/5355 exclusion or TCP event coverage.
 
-This confirms that a TCP connection succeeded at the application test level but does not provide a corresponding Sysmon NetworkConnect event in the queried interval. Therefore Event ID 3 capture is **not yet empirically verified**, despite the active Sysmon dump reporting network connection telemetry as enabled. The missing event cannot be attributed solely to the second UDP exclusion block. Do not claim working Event ID 3 collection or a validated UDP exclusion until a controlled connection produces an Event ID 3 record and its fields have been checked.
+**Restoration verified:** the operator checked the backup file's SHA-256 against the original hash, applied that backup using `Sysmon64.exe -c`, and inspected the active runtime configuration. Sysmon reported “Configuration updated” and the active configuration hash returned to the original SHA-256 `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The active configuration is restored to the original settings. The runtime dump now identifies the backup copy as the configuration file path, but its content hash matches the original active configuration exactly.
 
-Microsoft describes Event ID 3 as the TCP/UDP network-connection event and notes it is disabled by default unless enabled in the Sysmon configuration:
-- [Microsoft Sysmon reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
-- [Microsoft Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
-
-### Non-loopback Sysmon NetworkConnect control probe (2026-12-17)
-
-A further PowerShell test used `Test-NetConnection` to `www.microsoft.com` on TCP port 443. The TCP test reported `TcpTestSucceeded=True`. A subsequent query of all Sysmon Event ID 3 records created since the test start returned zero records (the query was not filtered by process ID).
-
-Together with the earlier localhost TCP/UDP probe and the seven-day Event ID 3 query, this means NetworkConnect event generation has **not been demonstrated** in the current endpoint evidence, even though the Sysmon runtime dump reports network-connection telemetry as enabled. The missing event cannot yet be attributed specifically to the UDP 5353/5355 exclusion. Possible explanations include event-filter behavior, a Sysmon/network instrumentation issue, or a query/timing issue. Do not report Event ID 3 coverage as validated until a controlled test produces and verifies a corresponding event.
-
-Microsoft documents Event ID 3 as the process-attributed TCP/UDP network-connection event and notes that it is disabled by default unless enabled in the configuration:
-- [Microsoft Sysmon reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
-- [Microsoft Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
-
-### Controlled Sysmon NetworkConnect probe (2026-12-17)
-
-A benign PowerShell probe created a TCP connection to a listener bound to localhost and sent UDP datagrams to localhost destination ports 5353 and 5355. A subsequent Event ID 3 query for the PowerShell process ID returned no matching records.
-
-This result is inconclusive. It does not establish that the NetworkConnect event type is disabled or that the configured exclusions worked: loopback traffic may not have produced an event in this test, the events query may have missed records, or no matching records may have been written. A follow-up check must inspect all Event ID 3 records after the probe without filtering by process ID, and, if needed, perform a benign TCP connection to a non-loopback destination. Do not claim the UDP destination-port exclusion is validated from this test.
+The diagnostic candidate is not intended as the normal endpoint configuration. It enables all NetworkConnect events by using an empty exclude filter and should only be applied for brief controlled troubleshooting.
 
 ### Run and RunOnce registry-path observations (2026-12-17)
 
