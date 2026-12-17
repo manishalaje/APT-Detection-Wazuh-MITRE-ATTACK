@@ -1,0 +1,29 @@
+# Secrets and credentials
+.env
+*.pem
+*.key
+*password*
+*token*
+*secret*
+
+# Raw telemetry and potentially identifying system artifacts
+*.evtx
+*.etl
+*.pcap
+*.pcapng
+*.log
+*.jsonl
+archives.json
+alerts.json
+*.vdi
+*.vbox
+*.ova
+*.ovf
+
+# Local caches and generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
