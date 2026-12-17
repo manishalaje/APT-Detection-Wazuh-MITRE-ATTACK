@@ -59,6 +59,16 @@ For the previous seven days, the PowerShell query used `-MaxEvents 2000` per eve
 
 These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
 
+### Non-loopback Sysmon NetworkConnect control probe (2026-12-17)
+
+A further PowerShell test used `Test-NetConnection` to `www.microsoft.com` on TCP port 443. The TCP test reported `TcpTestSucceeded=True`. A subsequent query of all Sysmon Event ID 3 records created since the test start returned zero records (the query was not filtered by process ID).
+
+Together with the earlier localhost TCP/UDP probe and the seven-day Event ID 3 query, this means NetworkConnect event generation has **not been demonstrated** in the current endpoint evidence, even though the Sysmon runtime dump reports network-connection telemetry as enabled. The missing event cannot yet be attributed specifically to the UDP 5353/5355 exclusion. Possible explanations include event-filter behavior, a Sysmon/network instrumentation issue, or a query/timing issue. Do not report Event ID 3 coverage as validated until a controlled test produces and verifies a corresponding event.
+
+Microsoft documents Event ID 3 as the process-attributed TCP/UDP network-connection event and notes that it is disabled by default unless enabled in the configuration:
+- [Microsoft Sysmon reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- [Microsoft Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
+
 ### Controlled Sysmon NetworkConnect probe (2026-12-17)
 
 A benign PowerShell probe created a TCP connection to a listener bound to localhost and sent UDP datagrams to localhost destination ports 5353 and 5355. A subsequent Event ID 3 query for the PowerShell process ID returned no matching records.
