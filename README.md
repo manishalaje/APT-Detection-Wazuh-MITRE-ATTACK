@@ -2,6 +2,19 @@
 
 Research companion repository for a laboratory-based evaluation of endpoint and network telemetry, custom Wazuh detection rules, and MITRE ATT&CK mapping.
 
+## JISA research coordination
+
+The repository remains private and in preparation. The following current working documents record the research gap, evidence limitations and release requirements:
+
+- [Literature review and contribution positioning](docs/LITERATURE_REVIEW_AND_GAP.md)
+- [Final experimental evidence closure plan](docs/FINAL_EXPERIMENTAL_EVIDENCE_CLOSURE_PLAN.md)
+- [JISA submission readiness review](docs/JISA_SUBMISSION_READINESS_REVIEW.md)
+- [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
+- [Research package status and release gate](docs/JISA_RESEARCH_PACKAGE_STATUS.md)
+- [Figure generation instructions](figures/FIGURE_GENERATION.md)
+
+Sanitized T1105 rule-provenance and Suricata alert-composition tables have been added under `dataset/`. The reproducible figure source is `scripts/build_jisa_figures.py`. Do not make the repository public until the release gate in the status document has been completed.
+
 > **Repository status: preparation draft (private).** This repository contains a reviewed snapshot of the deployed research-specific Wazuh rules, the two Python analysis scripts transcribed from the lab, sanitized historical aggregates, a controlled registry severity-tuning dataset, and documented resource observations. It is not yet a final reproducibility package. Review all limitations before citing or releasing it.
 
 ## Research objectives
