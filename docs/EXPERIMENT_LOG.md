@@ -28,14 +28,19 @@ Known interpretation constraints from the test notes:
 - Registry Run-key scenarios: registry value changes were observed; they do not prove the configured payload executed.
 - Encoded PowerShell scenario: the final safe `Write-Output` test generated a live custom Wazuh rule 100200 alert (level 10), mapped to T1059.001 and T1027.
 
-## Registry severity-tuning experiment
+## Registry severity-differentiation experiment
 
-The controlled synthetic test compared 10 control-labelled registry-value cases and 10 payload-labelled cases before and after severity tuning.
+The controlled synthetic test compares two configuration-labelled 20-case manifests: 10 control-labelled cases (C01-C10) and 10 payload/heuristic-pattern-labelled cases (P01-P10). The dataset and detailed methodology are in `dataset/registry_severity_tuning_results.csv` and `dataset/REGISTRY_TUNING_EXPERIMENT.md`.
 
-- Before tuning: all 10 controls and all 10 payload-labelled cases produced level-12 detection (some payload-labelled cases were detected by built-in rule 92301 rather than the custom rule).
-- After tuning: all 10 control-labelled cases produced level-5 alerts; all 10 payload-labelled cases remained level 12 (7 by custom rule 100210 and 3 by built-in rule 92301).
-- Observed level-12 control classifications: 10 to 0.
-- This supports a severity-differentiation result in this synthetic test set. It does not establish a general 50% reduction in false-positive rate, improved accuracy, or detection of real-world malware.
+**Chronology caveat:** the first case in the tuned-labelled manifest is timestamped 2026-12-15 21:54:41.1504568 +05:30, while the first case in the baseline-labelled manifest is timestamped 2026-12-15 22:11:34.1042330 +05:30. The tuned-labelled run therefore precedes the baseline-labelled run by approximately 16 minutes 52.954 seconds. The terms “baseline-labelled” and “tuned-labelled” refer to manifest/configuration labels only. Do not describe these as chronological before/after phases or claim a causal tuning effect until the run order and configuration change history are independently resolved.
+
+Observed outcomes from the prior archive-evidence review, distinguished from the manifests' expected-rule fields:
+- Baseline-labelled controls C01-C10: rule 100202, level 12.
+- Tuned-labelled controls C01-C10: rule 100202, level 5.
+- Baseline-labelled P01, P02, P05-P08, P10: rule 100202, level 12; P03, P04, P09: built-in rule 92301, level 12.
+- Tuned-labelled P01, P02, P05-P08, P10: custom rule 100210, level 12; P03, P04, P09: built-in rule 92301, level 12.
+
+In this 20-case synthetic test set, the baseline-labelled configuration has 10/10 control-labelled cases at level 12, while the tuned-labelled configuration has 0/10 control-labelled cases at level 12; all 10 payload-labelled cases are level 12 in each labelled configuration. This is a descriptive comparison between the two labels only, not a validated false-positive-rate reduction, accuracy improvement, causal effect, or evidence of real-world malware detection. All registry operations in the source manifests were marked `CreatedAndRemoved` with empty error fields.
 
 ## Benign observation window
 
@@ -43,8 +48,23 @@ A preliminary 21 minute 54 second observation window showed no increase in custo
 
 ## Resource observations
 
-Resource measurements were collected during normal and detection observation windows. The existing notes identify these as indicative samples rather than a fully controlled performance benchmark. Before publication, add the original raw measurement rows, sampling interval, number of trials, machine allocation, and exact averaging procedure. Do not attribute all measured CPU changes to a particular detection event.
+Sanitized resource aggregates are published in `dataset/system_resource_observations.csv` and `dataset/process_resource_observations.csv`; calculation and limitation details are in `dataset/RESOURCE_MEASUREMENTS.md`.
+
+System-wide observations:
+- Each `vmstat` source file contributed 62 numeric records.
+- Average free memory was 2,063.43 MiB in the baseline-labelled observation and 1,577.69 MiB in the connected-labelled observation.
+- User + system CPU averaged 1.69% and 9.05%, respectively; idle CPU averaged 94.85% and 87.73%; I/O wait averaged 0.08% in both.
+- The reported CPU component averages sum to 96.63% and 96.85%. These values are retained as reported and have not been normalized. The `vmstat` text files do not preserve per-sample timestamps.
+
+Process observations:
+- The process monitoring files are dated 2026-12-15 and contain 60 CPU records and a separate 60-record memory section for each listed process.
+- Process RSS and memory percentages are published for both observations. Detection-repeat CPU values are calculated from the 60 raw per-second CPU records.
+- Baseline process CPU averages are withheld because raw sample means conflict with the monitor's `Average:` rows. One baseline `python3` sample reports an impossible 82,991% CPU reading on a four-vCPU VM; the process has exited and could not be identified further.
+- Two detection-repeat raw CPU means differ slightly from the monitor summary: Java 3.693% versus 3.80%, and `wazuh-modulesd` 13.316% versus 13.28%. The CSV publishes raw-sample means and documents these differences.
+- Five `python3` processes are grouped in the published process table because the captured command name does not identify their workload.
+
+These are short, single-VM observations, not a controlled performance benchmark. The files do not establish causation between the observation label and any particular component's resource use. More repeated trials, synchronized timestamps, and a documented workload would be needed for stronger performance claims.
 
 ## Data provenance
 
-Add original evidence file names, collection timestamps, transformations, excluded/malformed-line counts, and checksums here before release. Retain raw logs privately; publish only sanitized extracts that are necessary to reproduce the reported analyses.
+Maintain original evidence file names, collection timestamps where available, transformations, excluded/malformed-line counts, and checksums before release. Raw endpoint and SIEM logs remain private; publish only reviewed, sanitized extracts needed to support reproducibility. Resource CSVs are derived aggregates rather than raw per-second traces.
