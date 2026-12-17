@@ -30,6 +30,14 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 │   └── RULE_REVIEW.md
 ├── dataset/
 │   ├── README.md
+│   ├── CORRELATION_AGGREGATES.md
+│   ├── REGISTRY_TUNING_EXPERIMENT.md
+│   ├── RESOURCE_MEASUREMENTS.md
+│   ├── correlation_rule_occurrences.csv
+│   ├── correlation_technique_occurrences.csv
+│   ├── registry_severity_tuning_results.csv
+│   ├── system_resource_observations.csv
+│   ├── process_resource_observations.csv
 │   └── templates/
 │       ├── alert-evidence-template.csv
 │       ├── controlled-registry-test-template.csv
