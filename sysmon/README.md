@@ -61,3 +61,33 @@ A temporary diagnostic configuration with one empty NetworkConnect exclude filte
 This confirms that Event ID 3 emitted TCP and UDP telemetry under the temporary unfiltered configuration and that the Wazuh agent forwarded those events to the manager archive. The inspected archive entries were archived Sysmon events, not evidence of Wazuh detection-rule alerts. The reason Event ID 3 was not returned under the original configuration remains unresolved, and the UDP 5353/5355 exclusion is not validated.
 
 The original configuration was restored from a backup after checking its SHA-256. The active Sysmon dump reported the original hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`, matching the original configuration fingerprint. The active configuration is therefore restored; its current source path is the backup copy.
+
+## Candidate v3 NetworkConnect filter validation (2026-12-18)
+
+The original source snapshot and its hash above describe the configuration before the filter correction. On 2026-12-18, a revised candidate was generated and accepted by Sysmon 15.22. The active runtime dump reported:
+
+- Candidate v3 SHA-256: `7A4C528B04EAD1F9257FA938F6C9225A9C08B4D0CD1BC812AF88DB194BECD0C2`.
+- Schema: 4.90.
+- Exactly one `NetworkConnect onmatch="exclude"` filter.
+- Three nested compound rules, combined with OR. Each compound rule uses AND:
+  1. `VirtualBoxVM.exe` AND destination IP `127.0.0.1`.
+  2. UDP AND destination port 5353.
+  3. UDP AND destination port 5355.
+
+The sanitized candidate snapshot is `apt-sysmon-config-network-filter-v3.xml`. The endpoint SHA-256 identifies the operator-created endpoint file; a repository text copy can differ at the byte level due to serialization or line-ending normalization.
+
+### Controlled validation
+
+With candidate v3 active:
+
+- A fresh PowerShell TCP connection to `www.microsoft.com:443` generated Sysmon Event ID 3 (`powershell.exe`, TCP, destination port 443, initiated=true). Wazuh archived the event with decoder `windows_eventchannel` and generated rule `100211`, level 3.
+- A controlled PowerShell UDP send test targeted loopback ports 5353, 5355, and 5356. Sysmon returned five Event ID 3 records in the bounded query; the PowerShell UDP/5356 positive-control event was present, while no PowerShell UDP/5353 or UDP/5355 event was shown.
+- The Wazuh archive contained one matching PowerShell UDP/5356 record and no matching PowerShell UDP/5353 or UDP/5355 record in the selected test window.
+
+These observations support the intended UDP exclusions and show that ordinary TCP/443 and a non-excluded UDP control event remained observable. They are controlled, bounded tests, not exhaustive coverage or a false-positive-rate measurement.
+
+### Validation boundary and current state
+
+The VirtualBox loopback compound rule was accepted and displayed in the active runtime configuration, but no controlled `VirtualBoxVM.exe` to `127.0.0.1` event was generated. Its runtime suppression is therefore configured but not independently behavior-tested.
+
+At the latest operator report, candidate v3 remains the active Sysmon configuration. The original pre-v3 backup was retained and not overwritten. The older “Runtime discrepancy requiring verification” and restoration notes above are historical records, superseded for current-state purposes by this section.
