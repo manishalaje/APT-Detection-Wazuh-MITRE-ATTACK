@@ -10,6 +10,7 @@ The repository remains private and in preparation. The following current working
 - [Final experimental evidence closure plan](docs/FINAL_EXPERIMENTAL_EVIDENCE_CLOSURE_PLAN.md)
 - [JISA submission readiness review](docs/JISA_SUBMISSION_READINESS_REVIEW.md)
 - [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
+- [Zenodo deposit and DOI workflow](docs/ZENODO_RELEASE_STEPS.md)
 - [Research package status and release gate](docs/JISA_RESEARCH_PACKAGE_STATUS.md)
 - [Figure generation instructions](figures/FIGURE_GENERATION.md)
 
