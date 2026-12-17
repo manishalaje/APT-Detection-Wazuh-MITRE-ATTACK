@@ -39,3 +39,19 @@ Sysmon configuration guidance describes one include and one exclude filter per e
 - [Microsoft Learn: Understanding Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files) — documents same-field OR logic, different-field AND logic, include/exclude precedence, and explicit RuleGroup relations.
 - [Microsoft Learn: Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) — documents the `-c` command for displaying the active configuration and event filtering.
 - [Sysmon Community Guide: Configuration](https://github.com/trustedsec/SysmonCommunityGuide/blob/master/chapters/configuration.md) — supplementary community reference describing filter cardinality and RuleGroup behavior; treat Microsoft documentation and the endpoint runtime dump as primary evidence.
+
+
+## Endpoint event observations
+
+On 2026-12-17, the enabled Sysmon Operational channel was queried for up to 100 Event ID 12/13/14 records from the preceding seven days. The returned sample contained:
+
+| Event ID | Registry path category | Records |
+|---:|---|---:|
+| 12 | Run | 9 |
+| 13 | Run | 9 |
+| 12 | RunOnce | 1 |
+| 14 | Run / RunOnce | 0 in the returned sample |
+
+This demonstrates that both Run and RunOnce path categories were represented in the collected registry telemetry at the time of inspection. It does not establish exhaustive coverage or a detection rate. The sample was bounded to 100 events and only one RunOnce record was present.
+
+The separate event-channel check found the channel enabled with 67,694 retained records, 2,000 or more Event ID 1 process records, 2,000 or more Event ID 22 DNS records, 10 Event ID 12 records, 9 Event ID 13 records, and zero Event ID 3 NetworkConnect records in the seven-day query. The Event ID 1 and 22 queries were capped at 2,000. Zero Event ID 3 records does not establish whether either NetworkConnect exclusion is active.
