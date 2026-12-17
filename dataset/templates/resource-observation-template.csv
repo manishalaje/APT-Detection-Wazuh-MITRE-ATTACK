@@ -1,0 +1,1 @@
+trial_id,observation_mode,timestamp_utc,process_name,cpu_percent,rss_mib,available_memory_mib,sampling_interval_seconds,notes
