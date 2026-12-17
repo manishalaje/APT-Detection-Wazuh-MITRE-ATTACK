@@ -54,11 +54,14 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 │   └── mitre_report.py
 ├── sysmon/
 │   ├── README.md
+│   ├── NETWORK_DIAGNOSTIC.md
 │   ├── apt-sysmon-config.xml
+│   ├── apt-sysmon-config-network-diagnostic.xml
 │   └── apt-sysmon-config-network-filter-v3.xml
 └── wazuh-rules/
     ├── README.md
-    └── apt_detection_rules_as__deployed.xml
+    ├── 100211-sysmon-network.xml
+    └── apt_detection_rules_as_deployed.xml
 ```
 
 ## Included artifacts
