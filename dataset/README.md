@@ -13,7 +13,8 @@ This directory contains source-derived aggregate results and controlled syntheti
 - `process_resource_observations.csv`: process-level RSS observations for both windows and detection-repeat CPU averages; baseline process CPU is withheld because the raw samples conflict with the monitor summary.
 - `RESOURCE_MEASUREMENTS.md`: measurement provenance, calculations, anomaly handling, and interpretation limits for the resource observations.
 - `sysmon_network_event_ingestion_validation.csv`: sanitized Windows/Wazuh archive evidence that TCP and UDP Sysmon Event ID 3 events were ingested under the temporary unfiltered diagnostic configuration.
-- `sysmon_network_wazuh_alert_validation.csv`: result of a separate alert-layer search, which found no Wazuh alert records matching Sysmon Event ID 3 in the test window.
+- `sysmon_network_wazuh_alert_validation.csv`: result of a separate alert-layer search, which found no Wazuh alert records matching Sysmon Event ID 3 in the earlier diagnostic test window.
+- `sysmon_network_filter_validation.csv`: sanitized controlled validation of the candidate v3 NetworkConnect filter, including a PowerShell TCP/443 positive test and UDP destination-port exclusion checks.
 
 The correlation CSVs count record occurrences, not raw alert totals or unique incidents. Rows overlap because one correlated record can contain multiple rules and techniques.
 
@@ -21,8 +22,6 @@ The registry experiment includes synthetic control-labelled and payload-labelled
 
 The resource files intentionally preserve unresolved measurement limitations: the `vmstat` CPU component sums are below 100%, and baseline process CPU averages are not published because the raw samples do not reconcile with the monitor's summary rows. See `RESOURCE_MEASUREMENTS.md` before interpreting them.
 
-
-- `sysmon_network_filter_validation.csv`: sanitized controlled validation of the candidate v3 NetworkConnect filter, including a PowerShell TCP/443 positive test and UDP destination-port exclusion checks.
 
 The v3 filter validation records are bounded endpoint tests. UDP 5353/5355 absence is interpreted only for the controlled sends and observation window; UDP 5356 is the positive control. The VirtualBox loopback condition is present in the accepted runtime configuration but was not separately behavior-tested.
 
