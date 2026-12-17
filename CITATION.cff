@@ -6,5 +6,5 @@ authors:
     given-names: "Manish A."
     orcid: "https://orcid.org/0009-0006-8567-4486"
 version: 0.1.0
-license: NONE
+# No SPDX license is declared because a reuse license has not been selected.
 # DOI intentionally omitted until a reviewed release is archived.
