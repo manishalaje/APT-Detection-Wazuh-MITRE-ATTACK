@@ -52,7 +52,9 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 - Research scope, interpretation limits, and experiment notes.
 - A research-specific snapshot of 13 deployed custom Wazuh rules (the unrelated SSH sample rule 100001 is excluded).
 - The deployed `correlate.py` alert co-occurrence script and `mitre_report.py` batch reporting script.
-- Empty CSV schemas for preparing sanitized experimental evidence.
+- Historical rule and ATT&CK occurrence aggregates from 261 correlation-engine records.
+- A 20-case synthetic registry severity-tuning dataset consolidating baseline and tuned runs.
+- Empty CSV schemas for preparing additional sanitized experimental evidence.
 - Script and rule review notes, including known limitations and safe-use guidance.
 
 ## Not included
