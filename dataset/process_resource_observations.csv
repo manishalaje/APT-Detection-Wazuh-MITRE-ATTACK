@@ -1,0 +1,27 @@
+observation_mode,component,process_count,avg_cpu_percent,avg_rss_mib,avg_memory_percent,cpu_samples,rss_samples,notes
+baseline,Node process,1,,212.83,2.68,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,Java process,1,,1628.55,20.51,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,Suricata-Main,1,,555.27,6.99,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,"python3 (5 processes, aggregate)",5,,374.6,4.72,60,60,Combined RSS and reported memory percentages across five python3 processes; workload identity not inferred. Baseline CPU average withheld.
+baseline,wazuh-authd,1,,9.45,0.12,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-db,1,,23.9,0.3,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-execd,1,,3.17,0.04,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-analysisd,1,,98.31,1.24,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-syscheckd,1,,14.33,0.18,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-remoted,1,,18.47,0.23,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-logcollec,1,,28.67,0.36,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-monitord,1,,3.57,0.04,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+baseline,wazuh-modulesd,1,,83.43,1.05,60,60,RSS/percent memory averages from the memory section; baseline CPU average withheld because raw CPU samples conflict with the file's summary average.
+detection-repeat,Node process,1,0.33,214.12,2.7,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,Java process,1,3.8,1623.78,20.45,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,Suricata-Main,1,8.02,555.27,6.99,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,"python3 (5 processes, aggregate)",5,0.38,374.88,4.72,60,60,Combined RSS and reported memory percentages across five python3 processes; CPU value is the sum of per-process pidstat averages. Workload identity not inferred.
+detection-repeat,wazuh-authd,1,0.03,9.45,0.12,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-db,1,0.55,23.9,0.3,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-execd,1,0.02,3.17,0.04,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-analysisd,1,0.45,100.25,1.26,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-syscheckd,1,0.03,14.33,0.18,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-remoted,1,0.45,18.85,0.24,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-logcollec,1,0.12,28.91,0.36,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-monitord,1,0.02,3.57,0.04,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
+detection-repeat,wazuh-modulesd,1,13.28,85.64,1.08,60,60,CPU uses the pidstat Average row; independently recalculated CPU mean agrees within rounding.
