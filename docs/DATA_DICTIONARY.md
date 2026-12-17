@@ -78,6 +78,25 @@ The five `python3` instances are grouped because the captured command name does 
 
 See `RESOURCE_MEASUREMENTS.md` for calculations and full limitations.
 
+## Sysmon NetworkConnect ingestion validation
+
+### `sysmon_network_event_ingestion_validation.csv`
+
+| Field | Meaning |
+|---|---|
+| `configuration` | Sysmon configuration state during the observation. |
+| `evidence_source` | Windows Sysmon Operational query or Wazuh manager archive. |
+| `evidence_window_utc` | UTC minute used to group inspected records. |
+| `sysmon_event_id` | Sysmon event identifier; 3 represents NetworkConnect. |
+| `process_image_category` | Executable basename or sanitized background-application category. |
+| `protocol` | TCP or UDP. |
+| `destination_port` | Destination port. |
+| `records_in_inspected_sample` | Count visible in the bounded query output, not an exhaustive total. |
+| `observation` | Sanitized record-category description. |
+| `interpretation_limit` | Evidence scope and limitations. |
+
+The Wazuh archive excerpt confirms that TCP/443 and UDP/53 Sysmon Event ID 3 records were forwarded under the temporary unfiltered diagnostic configuration. These are archived events, not Wazuh alerts. The archive query inspected only the first ten matching records; counts are sample counts, not complete totals. Agent IDs, hostnames, usernames, process IDs, local/public IP addresses and destination hostnames are excluded.
+
 ## Header-only templates
 
 The files under `dataset/templates/` are schemas, not measured evidence:
