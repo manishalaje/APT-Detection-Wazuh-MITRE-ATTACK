@@ -21,6 +21,11 @@ The registry experiment includes synthetic control-labelled and payload-labelled
 
 The resource files intentionally preserve unresolved measurement limitations: the `vmstat` CPU component sums are below 100%, and baseline process CPU averages are not published because the raw samples do not reconcile with the monitor's summary rows. See `RESOURCE_MEASUREMENTS.md` before interpreting them.
 
+
+- `sysmon_network_filter_validation.csv`: sanitized controlled validation of the candidate v3 NetworkConnect filter, including a PowerShell TCP/443 positive test and UDP destination-port exclusion checks.
+
+The v3 filter validation records are bounded endpoint tests. UDP 5353/5355 absence is interpreted only for the controlled sends and observation window; UDP 5356 is the positive control. The VirtualBox loopback condition is present in the accepted runtime configuration but was not separately behavior-tested.
+
 ## Templates
 
 - `templates/alert-evidence-template.csv`
