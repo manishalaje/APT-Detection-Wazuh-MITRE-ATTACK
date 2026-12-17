@@ -1,0 +1,1 @@
+record_id,timestamp_utc,agent_pseudonym,source,event_id,rule_id,rule_level,rule_description,mitre_techniques,test_case_id,indicator_type,evidence_status,limitations
