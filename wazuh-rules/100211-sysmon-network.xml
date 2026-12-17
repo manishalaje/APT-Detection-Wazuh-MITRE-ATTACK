@@ -1,0 +1,9 @@
+<group name="local,sysmon,sysmon_eid3_detections,">
+  <rule id="100211" level="3">
+    <if_sid>92101</if_sid>
+    <field name="win.eventdata.destinationPort">^443$</field>
+    <field name="win.eventdata.initiated">^true$</field>
+    <description>PowerShell initiated TCP connection to port 443 - review required</description>
+    <options>no_full_log</options>
+  </rule>
+</group>
