@@ -11,6 +11,7 @@ The repository remains private and in preparation. The following current working
 - [JISA submission readiness review](docs/JISA_SUBMISSION_READINESS_REVIEW.md)
 - [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
 - [Zenodo deposit and DOI workflow](docs/ZENODO_RELEASE_STEPS.md)
+- [Registry chronology audit runbook](docs/REGISTRY_CHRONOLOGY_AUDIT_RUNBOOK.md)
 - [Research package status and release gate](docs/JISA_RESEARCH_PACKAGE_STATUS.md)
 - [Figure generation instructions](figures/FIGURE_GENERATION.md)
 
