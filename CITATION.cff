@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, cite the specific release and its DOI when one is available."
+title: "APT Detection Using Wazuh and MITRE ATT&CK: Research Companion Materials"
+authors:
+  - family-names: "M."
+    given-names: "Manish A."
+    orcid: "https://orcid.org/0009-0006-8567-4486"
+version: 0.1.0
+license: NONE
+# DOI intentionally omitted until a reviewed release is archived.
