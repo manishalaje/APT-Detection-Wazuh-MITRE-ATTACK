@@ -40,6 +40,7 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 │   ├── process_resource_observations.csv
 │   ├── sysmon_network_event_ingestion_validation.csv
 │   ├── sysmon_network_wazuh_alert_validation.csv
+│   ├── sysmon_network_filter_validation.csv
 │   └── templates/
 │       ├── alert-evidence-template.csv
 │       ├── controlled-registry-test-template.csv
