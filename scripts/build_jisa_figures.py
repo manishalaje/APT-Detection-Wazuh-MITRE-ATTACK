@@ -43,28 +43,57 @@ def arrow(ax, x1, y1, x2, y2):
                                 linewidth=1.3, color="#586D7E"))
 
 def figure1():
-    fig, ax = plt.subplots(figsize=(14, 6.5))
+    # Enlarged labels remain readable after insertion at journal text width.
+    fig, ax = plt.subplots(figsize=(14, 6.7))
     ax.set_xlim(0, 14); ax.set_ylim(0, 7); ax.axis("off")
-    ax.text(7, 6.65, "Wazuh-centred multi-source monitoring and analyst workflow",
-            ha="center", fontsize=15, fontweight="bold")
-    top = [(0.3, "Windows endpoint", "Sysmon + Brave IOC Guard", "#EAF3FB"),
-           (3.7, "Wazuh agent", "Windows event / JSON collection", "#EEF7F3"),
-           (7.1, "Wazuh manager", "Decoding + custom rules", "#FFF3E6"),
-           (10.5, "Indexer / dashboard", "Search, alert review", "#F1ECF8")]
-    for x, title, body, color in top:
-        box(ax, x, 4.25, 3.0, 1.55, title, body, color)
-    for x in [3.3, 6.7, 10.1]: arrow(ax, x, 5.0, x+0.4, 5.0)
-    bottom = [(0.3, "Network monitor", "Suricata EVE JSON", "#EAF3FB"),
-              (3.7, "Wazuh log input", "Suricata decoder / rules", "#EEF7F3"),
-              (7.1, "Python correlation", "10-minute rule co-occurrence", "#FFF3E6"),
-              (10.5, "Analyst reporting", "ATT&CK-oriented JSON / HTML", "#F1ECF8")]
-    for x, title, body, color in bottom:
-        box(ax, x, 1.65, 3.0, 1.55, title, body, color)
-    for x in [3.3, 6.7, 10.1]: arrow(ax, x, 2.42, x+0.4, 2.42)
-    arrow(ax, 8.6, 4.25, 8.6, 3.2)
-    arrow(ax, 12.0, 4.25, 12.0, 3.2)
-    ax.text(7, 0.7, "Event/rule matches and ATT&CK tags support analyst review; they do not prove an APT campaign.",
-            ha="center", fontsize=8.7, color="#8A3C2E")
+    ax.text(7, 6.63, "Wazuh-centred multi-source monitoring and analyst workflow",
+            ha="center", va="center", fontsize=18, fontweight="bold")
+    boxes = [
+        (0.35, 4.55, 2.75, 1.55, "Windows endpoint",
+         "Sysmon 15.22\nProcess / registry / DNS\nNetworkConnect + Brave JSON", "#EAF3FB"),
+        (3.55, 4.55, 2.45, 1.55, "Wazuh agent",
+         "Windows Event Channel\nLocal JSON telemetry", "#EEF7F3"),
+        (6.55, 4.55, 2.75, 1.55, "Wazuh manager",
+         "Wazuh 4.14.10\nDecoding + custom rules\nATT&CK tags = metadata", "#FFF3E6"),
+        (9.85, 4.55, 3.75, 1.55, "Indexer and dashboard",
+         "Indexed events and alerts\nDashboard search / review", "#F1ECF8"),
+        (0.35, 1.55, 2.75, 1.55, "Network monitoring",
+         "Suricata 7.0.3\nEVE JSON alerts and anomalies", "#EAF3FB"),
+        (3.55, 1.55, 2.45, 1.55, "Wazuh log input",
+         "File integration\nEVE decoding /\nrule evaluation", "#EEF7F3"),
+        (6.55, 1.55, 2.75, 1.55, "Python analysis",
+         "600-second co-occurrence\nRule-signature deduplication\nJSON / HTML summaries", "#FFF3E6"),
+        (9.85, 1.55, 3.75, 1.55, "Analyst review and reports",
+         "Human-led triage\nCorroborate event context\nNo auto-containment", "#F1ECF8"),
+    ]
+    for x, y, w, h, title, body, color in boxes:
+        p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.07,rounding_size=0.12",
+                           facecolor=color, edgecolor="#40556B", linewidth=1.4)
+        ax.add_patch(p)
+        ax.text(x+w/2, y+h*0.73, title, ha="center", va="center",
+                fontsize=16, fontweight="bold")
+        ax.text(x+w/2, y+h*0.36, body, ha="center", va="center",
+                fontsize=12.3, linespacing=1.2)
+
+    def link(start, end, label=None, label_xy=None, rad=0.0):
+        ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=18,
+                                     linewidth=1.5, color="#526779",
+                                     connectionstyle=f"arc3,rad={rad}"))
+        if label and label_xy:
+            ax.text(label_xy[0], label_xy[1], label, ha="center", va="center",
+                    fontsize=11.5, bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
+
+    link((3.10, 5.32), (3.55, 5.32))
+    link((6.00, 5.32), (6.55, 5.32))
+    link((9.30, 5.32), (9.85, 5.32))
+    link((3.10, 2.32), (3.55, 2.32))
+    link((6.00, 2.40), (7.08, 4.55), rad=-0.08)
+    link((7.93, 4.55), (7.93, 3.10), "alerts.json", (8.52, 3.82))
+    link((9.30, 2.32), (9.85, 2.32))
+    ax.text(7, 0.62,
+            "Interpretation boundary: alert matches and ATT&CK tags support review; they do not prove a successful APT campaign.",
+            ha="center", va="center", fontsize=12.2, fontweight="bold", color="#8A3C2E")
+    fig.subplots_adjust(left=.02, right=.98, top=.96, bottom=.06)
     save(fig, "Figure_1_Architecture")
 
 def figure2():
