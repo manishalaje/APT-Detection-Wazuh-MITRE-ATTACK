@@ -2,7 +2,7 @@
 
 Research companion repository for a laboratory-based evaluation of endpoint and network telemetry, custom Wazuh detection rules, and MITRE ATT&CK mapping.
 
-> **Repository status: preparation draft (private).** This repository now contains a reviewed snapshot of the deployed research-specific Wazuh rules and the two Python analysis scripts transcribed from the lab. It does not yet contain the sanitized experimental dataset or the final reproducibility package. Review all limitations before citing or releasing it.
+> **Repository status: preparation draft (private).** This repository contains a reviewed snapshot of the deployed research-specific Wazuh rules, the two Python analysis scripts transcribed from the lab, sanitized historical aggregates, a controlled registry severity-tuning dataset, and documented resource observations. It is not yet a final reproducibility package. Review all limitations before citing or releasing it.
 
 ## Research objectives
 
@@ -53,7 +53,8 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 - A research-specific snapshot of 13 deployed custom Wazuh rules (the unrelated SSH sample rule 100001 is excluded).
 - The deployed `correlate.py` alert co-occurrence script and `mitre_report.py` batch reporting script.
 - Historical rule and ATT&CK occurrence aggregates from 261 correlation-engine records.
-- A 20-case synthetic registry severity-tuning dataset consolidating baseline and tuned runs.
+- A 20-case synthetic registry severity-tuning dataset consolidating baseline-labelled and tuned-labelled runs.
+- System-wide baseline/connected resource observations and process-level RSS/detection-repeat CPU observations, with measurement anomalies documented.
 - Empty CSV schemas for preparing additional sanitized experimental evidence.
 - Script and rule review notes, including known limitations and safe-use guidance.
 
@@ -80,10 +81,10 @@ The experiments include simulated or controlled test activity. A rule match indi
 ## Reproducibility status
 
 Before public release:
-1. Add sanitized, de-identified datasets with a data dictionary.
+1. Review the sanitized, de-identified datasets and data dictionary.
 2. Record exact commands and configuration needed to reproduce each test, excluding secrets and host-specific values.
 3. Verify script and software versions.
-4. Add original resource-measurement rows, sampling intervals, trial counts, and averaging procedures.
+4. Resolve the outstanding CPU-accounting and baseline process-CPU discrepancies; add repeated resource trials with synchronized timestamps.
 5. Replay representative inputs against the exact released rules and scripts.
 6. Add checksums or a release tag for the exact artifacts used in the paper.
 
