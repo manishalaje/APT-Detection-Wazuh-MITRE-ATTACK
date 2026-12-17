@@ -1,0 +1,7 @@
+rule_id,description_category,t1105_event_occurrences,correlation_record_occurrences
+92200,Scripting files created under Windows Temp/User paths,8122,260
+92213,Executables/scripts created under user Temp paths,5060,246
+92205,PowerShell-created executable under Windows system/temp paths,211,43
+92201,Script interpreter creates a scripting file under Temp/User paths,38,25
+100201,PowerShell command-line transfer-pattern rule,10,10
+92212,PowerShell-created archive/compression file,2,2
