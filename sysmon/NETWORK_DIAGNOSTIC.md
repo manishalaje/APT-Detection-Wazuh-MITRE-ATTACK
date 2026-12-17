@@ -48,7 +48,9 @@ Do not apply it until the current configuration has been backed up. Applying wit
 
 On 2026-12-17, the candidate was applied successfully by Sysmon 15.22. The active dump showed a single empty NetworkConnect exclude filter and candidate hash `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
 
-During the candidate interval, two Sysmon Event ID 3 records were returned: UDP from `svchost.exe` to `192.168.0.1:53`. A successful `Test-NetConnection www.microsoft.com -Port 443` did not produce a TCP 443 record in the query results. Therefore Event ID 3 emission was demonstrated for UDP DNS traffic under the candidate, but TCP coverage and the original filter behavior remain unresolved.
+During the candidate interval, the immediate Windows Event Log query displayed two Sysmon Event ID 3 UDP DNS records from `svchost.exe` to destination port 53. That short query did not display a TCP 443 record. A subsequent Wazuh manager archive search for the corresponding UTC minute found one `powershell.exe` TCP port 443 record in the first ten matching entries, the two UDP port 53 records, and seven additional background-application records. Thus, the wider manager archive confirms that both TCP and UDP Event ID 3 events were generated and forwarded under the temporary unfiltered configuration.
+
+The inspected Wazuh archive entries were archived Sysmon events, not evidence of detection-rule alerts. The original configuration's earlier lack of returned Event ID 3 records remains unexplained, and the UDP 5353/5355 exclusion has not been validated.
 
 The original configuration backup was checked against the original SHA-256 and applied. The final runtime dump reported the original configuration hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The original settings are restored; the current runtime config path points to the backup copy. The backup file remains at the operator's local endpoint path and should not be deleted until the configuration is formally archived elsewhere.
 
