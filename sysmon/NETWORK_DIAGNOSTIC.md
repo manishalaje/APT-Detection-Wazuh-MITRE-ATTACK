@@ -63,3 +63,20 @@ XML well-formedness alone does not prove that Sysmon accepts every event filter 
 - [Understanding Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files) — event filtering, include/exclude semantics, rule logic and examples.
 - [Sysmon - Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) — `-c` behavior and Event ID 3 semantics.
 - [Enable and configure Sysmon in Windows](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/how-to-enable-sysmon) — minimal configuration examples and verification guidance.
+
+## Follow-up: corrected NetworkConnect filter candidate v3
+
+After the temporary unfiltered diagnostic test, the original configuration was restored and its SHA-256 rechecked. A subsequent candidate consolidated the two former `NetworkConnect onmatch="exclude"` blocks into one event filter with three nested compound rules under OR; each nested rule uses AND.
+
+The accepted candidate v3 configuration has SHA-256 `7A4C528B04EAD1F9257FA938F6C9225A9C08B4D0CD1BC812AF88DB194BECD0C2` on the endpoint. Sysmon 15.22 reported “Configuration file validated” and “Configuration updated.” Its runtime dump displayed one NetworkConnect exclude filter with:
+- VirtualBox loopback: image ends with `VirtualBoxVM.exe` AND destination IP is `127.0.0.1`.
+- Local discovery UDP 5353: protocol is UDP AND destination port is 5353.
+- Local discovery UDP 5355: protocol is UDP AND destination port is 5355.
+
+With v3 active, the endpoint captured a fresh PowerShell TCP/443 Event ID 3. Wazuh archived it using `windows_eventchannel` and generated the separate test rule `100211` at level 3. This proves the specific benign test condition matched; it does not indicate malicious activity.
+
+A controlled UDP send test to loopback ports 5353, 5355, and 5356 showed no PowerShell Event ID 3 for 5353 or 5355, while the PowerShell UDP/5356 positive control was captured locally and archived by Wazuh. The result supports the two local-discovery exclusions in this bounded test.
+
+The VirtualBox loopback compound rule was present in the accepted runtime dump but was not independently tested with a controlled `VirtualBoxVM.exe` connection to `127.0.0.1`. Do not claim that its event-level suppression has been empirically verified.
+
+At the latest check, candidate v3 is active. The earlier original configuration hash `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91` identifies the retained pre-v3 backup, not the current active configuration. Do not overwrite or delete that backup until the v3 profile has been formally archived and reviewed.
