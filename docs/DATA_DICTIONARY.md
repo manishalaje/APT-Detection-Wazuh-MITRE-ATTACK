@@ -126,3 +126,21 @@ Do not treat empty templates as experimental results.
 ## Privacy and sanitization
 
 Published aggregates omit agent names and IDs, hostnames, IP addresses, raw event descriptions, raw log lines, and per-event timestamps unless a timestamp field is essential and reviewed. Continue to exclude usernames, machine names, internal IP addresses, email addresses, URLs containing personal or authentication data, file paths containing personal directories, tokens, and secrets. Raw `alerts.json`, `incidents.jsonl`, Windows event logs, PCAPs, and generated reports containing identifying agent names are intentionally not included.
+
+## Sysmon NetworkConnect filter validation
+
+### `sysmon_network_filter_validation.csv`
+
+| Field | Meaning |
+|---|---|
+| `configuration`, `configuration_sha256` | Candidate identifier and endpoint-reported SHA-256 of the active Sysmon XML. |
+| `sysmon_version`, `configuration_schema` | Sysmon binary version and configuration schema. |
+| `observation_window_local`, `observation_window_utc` | Bounded local/UTC interval for the controlled test. |
+| `sysmon_event_id` | Sysmon event ID inspected; 3 is NetworkConnect. |
+| `process_image_category`, `protocol`, `destination_port`, `initiated` | Sanitized process and connection properties. |
+| `endpoint_event_result` | Whether a corresponding endpoint Sysmon event was observed. |
+| `wazuh_archive_records` | Matching Wazuh archive record count in the checked window. |
+| `wazuh_alert_rule_id`, `wazuh_alert_level` | Rule alert metadata, when one was observed. |
+| `interpretation_limit` | Evidence boundary and limitations for the row. |
+
+The CSV records a benign PowerShell TCP/443 test that matched rule 100211 at level 3; controlled UDP sends showing the intended 5353/5355 exclusions and a captured UDP/5356 positive control; and the fact that the VirtualBox loopback rule was configured but not separately event-tested. It does not establish detection accuracy or malicious activity.
