@@ -14,6 +14,36 @@ This file must be completed from the original experiment notes and logs before p
 - Wazuh Agent executable: file/product version `v4.14.10`. SHA-256 of `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`: `F9F8A03E96C08EAA9B801B6D1587CAF94E6AEC9C42ECF90134CBF8FB4D158080`.
 - The queried Sysmon service Parameters registry key exposed `DriverName=SysmonDrv` but did not provide the active configuration content or its hash. Capture the active Sysmon configuration separately before claiming configuration-level reproducibility.
 
+### Active Sysmon configuration fingerprint
+
+The active Sysmon configuration was inspected using `Sysmon64.exe -c`. The output reported:
+
+- Configuration source basename: `apt-sysmon-config.xml` (the user's local directory path is intentionally omitted).
+- Active configuration hash: SHA-256 `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`.
+- Configuration schema reported by Sysmon: `4.90`.
+- Hashing algorithm: SHA-256.
+- Network connection telemetry: enabled.
+- DNS lookup: enabled.
+- Image loading: disabled.
+- CRL checking: enabled.
+- Archive directory: not configured/reported as `-`.
+
+Active event-filter summary reported by `Sysmon64.exe -c`:
+
+| Event type | Reported configuration |
+|---|---|
+| ProcessCreate | `onmatch=exclude`, empty filter set; Sysmon's displayed rule relation is AND. |
+| NetworkConnect | `onmatch=exclude`; excludes only when Image ends with `VirtualBoxVM.exe` AND DestinationIp is `127.0.0.1`. |
+| FileCreate | `onmatch=exclude`, empty filter set. |
+| RegistryEvent include | `onmatch=include`; two `TargetObject contains` filters for Run and RunOnce paths; displayed relation is AND. |
+| RegistryEvent exclude | `onmatch=exclude`; Image ends with `svchost.exe` AND EventType is `CreateKey` AND TargetObject begins with the CapabilityAccessManager registry path. |
+| DnsQuery | `onmatch=exclude`, empty filter set. |
+| ProcessTampering | `onmatch=exclude`, empty filter set. |
+
+**Registry-filter validation required:** the Sysmon console output reports an AND relation for the two include conditions on the same `TargetObject` field. The Run and RunOnce path fragments appear mutually exclusive when applied to one target path. Microsoft documents that same-field rules normally behave as OR, while explicit rule groups can override the relation; exclude filters take precedence over include filters. Because the active output explicitly reports AND, inspect the exact XML and verify representative Event ID 12/13/14 records before claiming that both Run and RunOnce changes are currently captured. Do not change the live configuration until this discrepancy has been checked. [Microsoft Sysmon configuration guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon).
+
+The displayed config file path contained the Windows user's local profile directory and is intentionally not reproduced here. The active configuration hash is recorded so the configuration can be matched to a separately archived, sanitized XML copy. The exact XML content and its file hash have not yet been independently checked against the active configuration hash.
+
 ### Ubuntu Wazuh server VM
 
 - Server OS: Ubuntu 24.04.5 LTS (`VERSION_ID=24.04`).
