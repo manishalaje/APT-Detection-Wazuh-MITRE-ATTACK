@@ -116,3 +116,9 @@ No open-source license has been selected yet. Until a license is added, the cont
 ## Citation
 
 A citation record is provided in `CITATION.cff`. A DOI has not yet been assigned. Do not cite this preparation draft as a released research dataset until a reviewed release is archived and its contents are complete.
+
+## Latest Sysmon NetworkConnect validation (2026-12-18)
+
+Sysmon 15.22 accepted a corrected candidate v3 configuration (schema 4.90; endpoint SHA-256 `7A4C528B04EAD1F9257FA938F6C9225A9C08B4D0CD1BC812AF88DB194BECD0C2`). Its single NetworkConnect exclude filter uses three compound exclusions: VirtualBoxVM.exe AND loopback destination 127.0.0.1; UDP AND destination port 5353; UDP AND destination port 5355.
+
+Controlled validation showed that PowerShell TCP/443 was recorded as Sysmon Event ID 3, archived by Wazuh, and matched test rule 100211 at level 3. A controlled UDP send test showed no PowerShell Event ID 3 for ports 5353/5355 while UDP/5356 was captured locally and in the Wazuh archive. The VirtualBox loopback condition was present in the runtime configuration but was not independently behaviour-tested. See `sysmon/README.md`, `docs/EXPERIMENT_LOG.md`, and `dataset/sysmon_network_filter_validation.csv` for details and limitations.
