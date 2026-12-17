@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude" />
+    <FileCreate onmatch="exclude" />
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\Software\Microsoft\Windows\CurrentVersion\Run\</TargetObject>
+      <TargetObject condition="contains">\Software\Microsoft\Windows\CurrentVersion\RunOnce\</TargetObject>
+    </RegistryEvent>
+    <DnsQuery onmatch="exclude" />
+    <ProcessTampering onmatch="exclude" />
+    <RuleGroup name="NetworkConnect exclusions" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <Rule name="VirtualBox loopback" groupRelation="and">
+          <Image condition="end with">VirtualBoxVM.exe</Image>
+          <DestinationIp condition="is">127.0.0.1</DestinationIp>
+        </Rule>
+        <Rule name="Local discovery UDP 5353" groupRelation="and">
+          <Protocol condition="is">udp</Protocol>
+          <DestinationPort condition="is">5353</DestinationPort>
+        </Rule>
+        <Rule name="Local discovery UDP 5355" groupRelation="and">
+          <Protocol condition="is">udp</Protocol>
+          <DestinationPort condition="is">5355</DestinationPort>
+        </Rule>
+      </NetworkConnect>
+    </RuleGroup>
+    <RuleGroup name="Exclude benign CapabilityAccessManager key creation" groupRelation="and">
+      <RegistryEvent onmatch="exclude">
+        <Image condition="end with">svchost.exe</Image>
+        <EventType condition="is">CreateKey</EventType>
+        <TargetObject condition="begin with">HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>
