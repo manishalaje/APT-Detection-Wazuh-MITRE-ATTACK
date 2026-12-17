@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<group name="apt_detection,"><rule id="100100" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^1$</field>
+    <description>APT Detection: High-severity Suricata network alert - $(alert.signature)</description>
+    <group>ids,suricata,suricata_alert,high_severity,</group>
+  </rule>
+
+  <rule id="100101" level="9">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^2$</field>
+    <description>APT Detection: Medium-severity Suricata network alert - $(alert.signature)</description>
+    <group>ids,suricata,suricata_alert,medium_severity,</group>
+  </rule>
+
+  <rule id="100102" level="6">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^3$</field>
+    <description>APT Detection: Low-severity Suricata network alert - $(alert.signature)</description>
+    <group>ids,suricata,suricata_alert,low_severity,</group>
+  </rule>
+
+<rule id="100200" level="10">
+    <if_sid>92057</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-encodedcommand\b|-enc\b)</field>
+    <description>APT Detection: PowerShell launched with an encoded command</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+    <group>windows,sysmon,powershell,encoded_command,</group>
+  </rule>
+
+  <rule id="100201" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(DownloadString|DownloadFile|Invoke-WebRequest|Start-BitsTransfer|WebClient|iwr\b)</field>
+    <description>APT Detection: PowerShell suspicious file download or transfer command</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1105</id>
+    </mitre>
+    <group>windows,sysmon,powershell,download_activity,</group>
+  </rule>
+
+<rule id="100202" level="5">
+    <if_sid>92300</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^13$</field>
+    <description>APT Detection: Windows Run-key modification observed</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>windows,sysmon,persistence,registry,</group>
+  </rule>
+
+  <rule id="100210" level="12">
+    <if_sid>100202</if_sid>
+    <field name="win.eventdata.details" type="pcre2">(?i)(powershell(\.exe)?|pwsh(\.exe)?|wscript(\.exe)?|cscript(\.exe)?|mshta(\.exe)?|rundll32(\.exe)?|regsvr32(\.exe)?|\.ps1\b|\.vbs\b|\.js\b|\.hta\b)</field>
+    <description>APT Detection: Run-key configured with script interpreter or script payload</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+    <group>windows,sysmon,persistence,registry,suspicious_payload,</group>
+  </rule>
+
+  <rule id="100203" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(schtasks(\.exe)?(?:\\)?[\"]?\s+.*?/create\b|Register-ScheduledTask)</field>
+    <description>APT Detection: Scheduled task creation activity</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,sysmon,persistence,scheduled_task,</group>
+  </rule>
+
+  <rule id="100204" level="10">
+    <if_sid>61603</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^1$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(sc\.exe.*\bcreate\b|(?:^|\s)sc(?:\.exe)?\s+create\b|New-Service)</field>
+    <description>APT Detection: Windows service creation activity</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,sysmon,persistence,service_creation,</group>
+  </rule>
+
+<rule id="100205" level="12">
+    <if_sid>61650</if_sid>
+    <field name="win.system.providerName">^Microsoft-Windows-Sysmon$</field>
+    <field name="win.system.eventID">^22$</field>
+    <field name="win.eventdata.queryName" type="pcre2">(?i)(^|\.)phishing-demo\.test$</field>
+    <description>APT Detection: Simulated phishing-link indicator DNS lookup detected - $(win.eventdata.queryName)</description>
+    <mitre>
+      <id>T1566.002</id>
+    </mitre>
+    <group>windows,sysmon,phishing,dns_indicator,</group>
+  </rule>
+
+<rule id="100206" level="12">
+    <if_sid>61650</if_sid>
+    <list field="win.eventdata.queryName" lookup="match_key">etc/lists/malicious-ioc/malicious-domains</list>
+    <description>APT Detection: Windows DNS query matched malicious-domain IOC - $(win.eventdata.queryName)</description>
+    <mitre>
+      <id>T1566.002</id>
+    </mitre>
+    <group>windows,sysmon,threat_intel,malicious_domain,</group>
+  </rule>
+
+<rule id="100207" level="12">
+    <if_sid>86600</if_sid>
+    <field name="source">^brave_ioc_guard$</field>
+    <field name="event_type">^blocked_navigation$</field>
+    <description>BRAVE Threat Intelligence: blocked navigation to IOC domain $(domain)</description>
+    <mitre>
+      <id>T1566.002</id>
+    </mitre>
+    <group>windows,brave,threat_intel,phishing,browser_block,</group>
+  </rule>
+
+<rule id="100209" level="14">
+    <if_sid>100207</if_sid>
+    <field name="feed_source">^URLhaus Malware URL Feed$</field>
+    <description>BRAVE Threat Intelligence: blocked URL listed for malware distribution by URLhaus - $(domain)</description>
+    <mitre>
+      <id>T1204.001</id>
+    </mitre>
+    <group>windows,brave,threat_intel,urlhaus,malware_download,browser_block,</group>
+  </rule>
+
+</group>
