@@ -6,10 +6,11 @@ This file must be completed from the original experiment notes and logs before p
 
 ### Windows endpoint
 
-- Endpoint OS family: Windows 11; exact build used during the experiments remains to be verified from the endpoint.
-- Endpoint telemetry: Sysmon and Wazuh agent.
-- Exact Wazuh agent version: to verify from the Windows endpoint.
-- Exact Sysmon version/configuration: to verify from the Windows endpoint.
+- Endpoint OS: Microsoft Windows 11 Home Single Language, version 10.0.26300, build 26300, 64-bit.
+- Endpoint hardware: AMD Ryzen 7 7735HS; 8 physical cores and 16 logical processors; 15,985,756 KiB total visible memory reported by Windows (approximately 15.24 GiB).
+- Endpoint telemetry: Sysmon64 and Wazuh agent. Both Windows services were observed running and configured for automatic startup in the verification session.
+- Wazuh Agent: installed-software display version 4.14.10; service name `WazuhSvc`, executable path `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`.
+- Sysmon: service name `Sysmon64`, executable path `C:\\WINDOWS\\Sysmon64.exe`; exact file version and configuration hash remain to be verified. Sysmon did not appear in the queried installed-software registry entries.
 
 ### Ubuntu Wazuh server VM
 
