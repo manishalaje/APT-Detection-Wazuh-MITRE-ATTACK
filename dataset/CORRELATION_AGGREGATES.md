@@ -10,3 +10,11 @@
 - Agent names, agent IDs, event descriptions, timestamps for individual events, IP addresses, hostnames, and raw log lines are intentionally excluded.
 - The 261 records are correlation-engine outputs, not necessarily 261 independent real-world incidents. The correlation script uses a rule-ID signature deduplication set and can suppress repeated signatures for the lifetime of its process.
 - This is a historical snapshot, not a live feed. Regenerate it if the evidence log changes.
+
+## Snapshot status and later audit
+
+The occurrence CSVs in this directory remain a frozen aggregation of the 261 records available on 2026-12-17. A later read-only audit on 2026-12-18 found 271 valid records and zero malformed JSON lines in the live correlation output. The later 271-record audit reported 43,383 constituent event objects, 41 distinct rule IDs, and 16 distinct ATT&CK technique IDs. It did not regenerate the CSV occurrence tables; do not describe the existing CSVs as covering all 271 records.
+
+The later audit found T1105 in all 271 records. Rule-level inspection showed that most T1105-tagged events came from built-in Sysmon file-creation/compression rules (92200, 92213, 92205, 92201, and 92212), not confirmed transfers. Rule 100201 contributed ten command-pattern events, but its safe simulation did not demonstrate successful transfer. Accordingly, T1105 tag prevalence must not be interpreted as confirmed T1105 execution.
+
+The correlation script writes `generated_at` at the record level and omits original per-alert timestamps from each constituent event. The exact original ten-minute windows therefore cannot be reconstructed from the stored correlation output alone. See `docs/RULE_REVIEW.md` for the rule-level T1105 audit and interpretation.
