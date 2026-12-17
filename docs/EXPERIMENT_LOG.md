@@ -36,6 +36,29 @@ The sanitized configuration snapshot is stored at `sysmon/apt-sysmon-config.xml`
 
 **Network exclusion discrepancy:** the source XML has two separate `NetworkConnect onmatch="exclude"` blocks inside different RuleGroups: (1) VirtualBox loopback noise, and (2) UDP destination ports 5353/5355. The `Sysmon64.exe -c` output displayed the VirtualBox exclusion but did not display the local discovery exclusion. Sysmon configuration guidance describes one include and one exclude filter per event type; the second same-mode NetworkConnect exclusion may not be active in the runtime configuration. Treat the UDP 5353/5355 exclusion as **unverified**, and do not claim that it is active until representative Sysmon Event ID 3 observations confirm it. Do not modify the live configuration until its event behaviour has been checked.
 
+### Sysmon event-channel verification (2026-12-17)
+
+The Windows Sysmon Operational channel was checked with PowerShell:
+
+- Channel: `Microsoft-Windows-Sysmon/Operational`.
+- Channel enabled: `True`.
+- Log mode: `Circular`.
+- Records currently retained: 67,694 at the time of inspection.
+- Channel `LastWriteTime` reported: 2026-12-17 22:32:05 (Windows local time).
+- The latest-events query returned new Event ID 11, Event ID 22, and Event ID 5 records, with the newest shown at 2026-12-17 22:33:19 local time.
+
+For the previous seven days, the PowerShell query used `-MaxEvents 2000` per event ID and returned:
+
+| Sysmon event ID | Returned records | Interpretation |
+|---:|---:|---|
+| 1 | 2,000 | At least 2,000 ProcessCreate records; query was capped at 2,000. |
+| 3 | 0 | No NetworkConnect records returned in the queried interval. |
+| 12 | 10 | Ten registry object create/delete records returned. |
+| 13 | 9 | Nine registry value-set records returned. |
+| 22 | 2,000 | At least 2,000 DNS query records; query was capped at 2,000. |
+
+These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
+
 The RegistryEvent exclude is inside an explicit AND RuleGroup: image ends with `svchost.exe`, event type is `CreateKey`, and target path begins with the CapabilityAccessManager key. Exclude filters take precedence over include filters for an event type.
 
 The endpoint-local XML path is omitted to avoid publishing the Windows user's local profile directory. The source-file hash match establishes that the file inspected on the endpoint was the file identified by the active Sysmon configuration hash at the time of inspection. The repository copy is a normalized text snapshot; line-ending or encoding normalization may change its raw-byte hash.
