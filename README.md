@@ -68,7 +68,7 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 - The deployed `correlate.py` alert co-occurrence script and `mitre_report.py` batch reporting script.
 - A sanitized text snapshot of the active Sysmon configuration (schema 4.90), with its source hash and runtime observations documented.
 - A temporary, unfiltered Sysmon NetworkConnect diagnostic candidate and a separately documented candidate-v3 Sysmon configuration snapshot with controlled filter validation.
-- Historical rule and ATT&CK occurrence aggregates from 261 correlation-engine records.
+- Historical rule and ATT&CK occurrence aggregates from a frozen 261-record correlation-engine snapshot (2026-11-16 to 2026-12-17 16:23:03 UTC); a later live audit found 271 records, which have not yet been used to regenerate these older aggregate CSVs.
 - A 20-case synthetic registry severity-tuning dataset consolidating baseline-labelled and tuned-labelled runs.
 - System-wide baseline/connected resource observations and process-level RSS/detection-repeat CPU observations, with measurement anomalies documented.
 - Empty CSV schemas for preparing additional sanitized experimental evidence.
