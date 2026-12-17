@@ -56,3 +56,20 @@ This is a documentation snapshot. Do not overwrite the live `local_rules.xml` wi
 A separate local test rule was added at `/var/ossec/etc/rules/100211-sysmon-network.xml`. It uses `<if_sid>92101</if_sid>`, requires `win.eventdata.destinationPort=443` and `win.eventdata.initiated=true`, and emits a level-3 review alert. The rule was syntax-validated with `wazuh-analysisd -t` (exit code 0), loaded after a manager restart, and matched a controlled benign PowerShell TCP/443 connection while Sysmon candidate v3 was active. Wazuh archived the event through `windows_eventchannel` and generated rule 100211 at level 3.
 
 This rule is a narrow observability/test rule, not a malicious-traffic verdict. Legitimate PowerShell HTTPS activity can match. No MITRE ATT&CK technique is assigned because the tested behaviour alone does not establish an ATT&CK technique or malicious intent. The previously reviewed 13-rule extraction remains a snapshot of the earlier deployed custom rules; rule 100211 is documented separately as a later lab test addition.
+
+### ATT&CK T1105 mapping audit (2026-12-18)
+
+The 271-record correlation-output audit found T1105 in all 271 records. A rule-to-technique/event inspection attributed the T1105-tagged constituent events to the following rules:
+
+| Rule | Description category | T1105 event occurrences | Correlation-record occurrences |
+|---|---|---:|---:|
+| 92200 | Scripting files created under Windows Temp/User paths | 8,122 | 260 |
+| 92213 | Executables/scripts created under user Temp paths | 5,060 | 246 |
+| 92205 | PowerShell-created executable under Windows system/temp paths | 211 | 43 |
+| 92201 | Script interpreter creates a scripting file under Temp/User paths | 38 | 25 |
+| 100201 | PowerShell command-line strings associated with download/transfer operations | 10 | 10 |
+| 92212 | PowerShell-created archive/compression file | 2 | 2 |
+
+These are occurrences in the stored correlated records, not independent transfer operations. Rules 92200, 92213, 92205, 92201, and 92212 rely on file-creation or compression context; those events do not independently establish that a file was transferred from an external system. Rule 100201 detects command-line patterns associated with transfer APIs/cmdlets; the recorded project test was simulation-only and does not establish a successful download. Therefore, 271/271 is the prevalence of the T1105 tag in this correlation output, not a count of confirmed T1105 executions. Treat the built-in tags as rule metadata pending rule-by-rule semantic validation against the ATT&CK technique definition.
+
+The 271-record audit also found 43,383 constituent event objects, 41 distinct rule IDs, 16 distinct technique IDs, zero malformed JSON records, no mismatch between each record's stored rule/technique sets and the sets recomputed from its constituent events, and no record failing the script's stored correlation criteria. The script emits `generated_at`, not a top-level `timestamp`; constituent event timestamps are omitted from the output. Consequently, the exact original 600-second event windows cannot be independently reconstructed from `incidents.jsonl` alone. These structural checks do not validate the semantic correctness of each ATT&CK tag or demonstrate causal attack chains.
