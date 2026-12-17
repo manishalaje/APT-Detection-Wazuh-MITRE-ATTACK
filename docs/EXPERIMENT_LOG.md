@@ -59,6 +59,19 @@ For the previous seven days, the PowerShell query used `-MaxEvents 2000` per eve
 
 These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
 
+### Run and RunOnce registry-path observations (2026-12-17)
+
+A PowerShell query inspected up to 100 Sysmon Event ID 12, 13, and 14 records from the previous seven days and categorized their target paths without publishing the full registry paths. The returned records included:
+
+| Event ID | Path category | Returned records |
+|---:|---|---:|
+| 12 | Run | 9 |
+| 13 | Run | 9 |
+| 12 | RunOnce | 1 |
+| 14 | Run / RunOnce | 0 in the returned sample |
+
+The returned records therefore include both Run and RunOnce path categories. This supports the conclusion that the active Sysmon configuration captured at least one RunOnce registry event and multiple Run-key events during the queried period. The query was limited to the most recent 100 matching records; these are observed sample counts, not complete seven-day totals or a detection-rate estimate. The result validates that both path categories can be recorded in the current environment, but does not prove exhaustive coverage of all registry operations or all Windows registry views.
+
 The RegistryEvent exclude is inside an explicit AND RuleGroup: image ends with `svchost.exe`, event type is `CreateKey`, and target path begins with the CapabilityAccessManager key. Exclude filters take precedence over include filters for an event type.
 
 The endpoint-local XML path is omitted to avoid publishing the Windows user's local profile directory. The source-file hash match establishes that the file inspected on the endpoint was the file identified by the active Sysmon configuration hash at the time of inspection. The repository copy is a normalized text snapshot; line-ending or encoding normalization may change its raw-byte hash.
