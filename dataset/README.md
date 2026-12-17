@@ -9,10 +9,15 @@ This directory contains source-derived aggregate results and controlled syntheti
 - `CORRELATION_AGGREGATES.md`: provenance, time range, aggregation method, and interpretation limits for the historical correlation aggregates.
 - `registry_severity_tuning_results.csv`: one row for each of the 20 controlled registry test cases, consolidating baseline and tuned manifest fields with observed Wazuh rule/level outcomes.
 - `REGISTRY_TUNING_EXPERIMENT.md`: source-run details, observed outcomes, and limitations for the controlled severity-tuning experiment.
+- `system_resource_observations.csv`: system-wide free-memory and CPU-component averages from the baseline and connected `vmstat` observations.
+- `process_resource_observations.csv`: process-level RSS observations for both windows and detection-repeat CPU averages; baseline process CPU is withheld because the raw samples conflict with the monitor summary.
+- `RESOURCE_MEASUREMENTS.md`: measurement provenance, calculations, anomaly handling, and interpretation limits for the resource observations.
 
 The correlation CSVs count record occurrences, not raw alert totals or unique incidents. Rows overlap because one correlated record can contain multiple rules and techniques.
 
 The registry experiment includes synthetic control-labelled and payload-labelled test inputs. It demonstrates severity differentiation on this 20-case test set; it does not establish a general false-positive rate, accuracy, or effectiveness against real-world APTs. Manifest expected rules are distinguished from observed rules. In particular, P03/P04/P09 were observed via built-in rule 92301 rather than custom rule 100210.
+
+The resource files intentionally preserve unresolved measurement limitations: the `vmstat` CPU component sums are below 100%, and baseline process CPU averages are not published because the raw samples do not reconcile with the monitor's summary rows. See `RESOURCE_MEASUREMENTS.md` before interpreting them.
 
 ## Templates
 
