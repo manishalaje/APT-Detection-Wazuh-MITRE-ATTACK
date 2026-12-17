@@ -59,6 +59,16 @@ For the previous seven days, the PowerShell query used `-MaxEvents 2000` per eve
 
 These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
 
+### Temporary NetworkConnect diagnostic configuration applied (2026-12-17)
+
+The operator applied `sysmon/apt-sysmon-config-network-diagnostic.xml` using `Sysmon64.exe -c <configuration-file>`. Sysmon 15.22 reported:
+- Configuration file schema 4.90 loaded and validated against Sysmon's schema 4.91.
+- “Configuration updated.”
+- Active configuration hash: SHA-256 `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
+- The subsequent `Sysmon64.exe -c` runtime dump showed one `NetworkConnect onmatch="exclude"` filter with no child predicates.
+
+This is a temporary diagnostic state, not the original production configuration. With the empty exclude filter, no network connection predicates are excluded by this filter. Keep the diagnostic interval short and restore the backed-up original configuration after the controlled probe. The original source configuration backup is at the endpoint-local path recorded by the operator; its original SHA-256 is `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`. The candidate SHA-256 is `8D4AA642AF0B6E9C6098F2D6AF487EB8201C59A644E5611B3EFD0A0B5AC2EDFA`.
+
 ### Non-loopback TCP control probe (2026-12-17)
 
 A second non-loopback test ran `Test-NetConnection -ComputerName www.microsoft.com -Port 443`. It returned `TcpTestSucceeded=True`. A subsequent query of all Event ID 3 records created since the test start, without a process-ID restriction, returned zero records.
