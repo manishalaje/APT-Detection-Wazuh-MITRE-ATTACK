@@ -31,7 +31,7 @@ The `process-resource-sample.txt` and `process-detection-repeat.txt` files each 
 
 - RSS values are averages from the memory section of the process-monitoring output, converted from KiB to MiB.
 - `avg_memory_percent` is the average reported process memory percentage.
-- Detection-repeat CPU percentages use the monitor's `Average:` CPU rows. Independently calculated means from the 60 per-second CPU records agree with those rows within rounding.
+- Detection-repeat CPU percentages are arithmetic means of the 60 raw per-second CPU records in the CPU section. The monitor's `Average:` rows are retained as a comparison check, not used as the published values. Most agree closely, but Java (3.693% raw mean versus 3.80% summary) and wazuh-modulesd (13.316% versus 13.28%) differ by 0.107 and 0.036 percentage points, respectively; those differences are disclosed in the CSV.
 - The five `python3` processes are grouped for RSS and memory reporting. Their specific workload was not established from the captured process names, so no API/service identity is assigned to them.
 - RSS is resident memory attributed to each process. It is not a measure of unique physical memory; shared pages mean that adding process RSS values does not produce an exact VM memory total.
 
