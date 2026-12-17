@@ -50,3 +50,9 @@ On 2026-12-17, the operator ran `sudo /var/ossec/bin/wazuh-analysisd -t` and obs
 ## Use and safety
 
 This is a documentation snapshot. Do not overwrite the live `local_rules.xml` with this extracted file without checking parent rules, list paths, decoder dependencies, and Wazuh version. Review the rules in an isolated test environment before deployment.
+
+### Controlled Event ID 3 rule 100211 test (2026-12-18)
+
+A separate local test rule was added at `/var/ossec/etc/rules/100211-sysmon-network.xml`. It uses `<if_sid>92101</if_sid>`, requires `win.eventdata.destinationPort=443` and `win.eventdata.initiated=true`, and emits a level-3 review alert. The rule was syntax-validated with `wazuh-analysisd -t` (exit code 0), loaded after a manager restart, and matched a controlled benign PowerShell TCP/443 connection while Sysmon candidate v3 was active. Wazuh archived the event through `windows_eventchannel` and generated rule 100211 at level 3.
+
+This rule is a narrow observability/test rule, not a malicious-traffic verdict. Legitimate PowerShell HTTPS activity can match. No MITRE ATT&CK technique is assigned because the tested behaviour alone does not establish an ATT&CK technique or malicious intent. The previously reviewed 13-rule extraction remains a snapshot of the earlier deployed custom rules; rule 100211 is documented separately as a later lab test addition.
