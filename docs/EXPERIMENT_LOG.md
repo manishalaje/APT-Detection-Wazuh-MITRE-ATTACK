@@ -16,33 +16,29 @@ This file must be completed from the original experiment notes and logs before p
 
 ### Active Sysmon configuration fingerprint
 
-The active Sysmon configuration was inspected using `Sysmon64.exe -c`. The output reported:
+The active Sysmon configuration was inspected using `Sysmon64.exe -c`. The active configuration hash printed by Sysmon and the SHA-256 returned by `Get-FileHash` for the source XML on the endpoint matched exactly:
 
-- Configuration source basename: `apt-sysmon-config.xml` (the user's local directory path is intentionally omitted).
-- Active configuration hash: SHA-256 `AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`.
-- Configuration schema reported by Sysmon: `4.90`.
+`AFA60C42B2A9DA05473F9DAA01657991040B0CC97AB0259FEFBF8B5B325E7A91`.
+
+- Configuration source basename: `apt-sysmon-config.xml`; the endpoint-local profile path is intentionally omitted.
+- Sysmon binary version: `15.22`.
+- Configuration schema: `4.90`.
 - Hashing algorithm: SHA-256.
 - Network connection telemetry: enabled.
 - DNS lookup: enabled.
 - Image loading: disabled.
 - CRL checking: enabled.
-- Archive directory: not configured/reported as `-`.
+- Archive directory: reported as `-`.
 
-Active event-filter summary reported by `Sysmon64.exe -c`:
+The sanitized configuration snapshot is stored at `sysmon/apt-sysmon-config.xml`. Its intended filter logic and known runtime discrepancy are described in `sysmon/README.md`.
 
-| Event type | Reported configuration |
-|---|---|
-| ProcessCreate | `onmatch=exclude`, empty filter set; Sysmon's displayed rule relation is AND. |
-| NetworkConnect | `onmatch=exclude`; excludes only when Image ends with `VirtualBoxVM.exe` AND DestinationIp is `127.0.0.1`. |
-| FileCreate | `onmatch=exclude`, empty filter set. |
-| RegistryEvent include | `onmatch=include`; two `TargetObject contains` filters for Run and RunOnce paths; displayed relation is AND. |
-| RegistryEvent exclude | `onmatch=exclude`; Image ends with `svchost.exe` AND EventType is `CreateKey` AND TargetObject begins with the CapabilityAccessManager registry path. |
-| DnsQuery | `onmatch=exclude`, empty filter set. |
-| ProcessTampering | `onmatch=exclude`, empty filter set. |
+**Registry include logic:** the XML has two `TargetObject` predicates in the same `RegistryEvent onmatch="include"` filter, with no enclosing explicit AND RuleGroup. Microsoft's Sysmon configuration documentation states that same-field rules are ORed and different-field rules are ANDed. The intended meaning is therefore Run **OR** RunOnce path matching, not a requirement that one registry path contain both strings. The CLI line “combine rules using And” is retained as observed output, but it should not be interpreted as proof of AND between these two same-field predicates. Event-level validation remains desirable.
 
-**Registry-filter validation required:** the Sysmon console output reports an AND relation for the two include conditions on the same `TargetObject` field. The Run and RunOnce path fragments appear mutually exclusive when applied to one target path. Microsoft documents that same-field rules normally behave as OR, while explicit rule groups can override the relation; exclude filters take precedence over include filters. Because the active output explicitly reports AND, inspect the exact XML and verify representative Event ID 12/13/14 records before claiming that both Run and RunOnce changes are currently captured. Do not change the live configuration until this discrepancy has been checked. [Microsoft Sysmon configuration guidance](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon).
+**Network exclusion discrepancy:** the source XML has two separate `NetworkConnect onmatch="exclude"` blocks inside different RuleGroups: (1) VirtualBox loopback noise, and (2) UDP destination ports 5353/5355. The `Sysmon64.exe -c` output displayed the VirtualBox exclusion but did not display the local discovery exclusion. Sysmon configuration guidance describes one include and one exclude filter per event type; the second same-mode NetworkConnect exclusion may not be active in the runtime configuration. Treat the UDP 5353/5355 exclusion as **unverified**, and do not claim that it is active until representative Sysmon Event ID 3 observations confirm it. Do not modify the live configuration until its event behaviour has been checked.
 
-The displayed config file path contained the Windows user's local profile directory and is intentionally not reproduced here. The active configuration hash is recorded so the configuration can be matched to a separately archived, sanitized XML copy. The exact XML content and its file hash have not yet been independently checked against the active configuration hash.
+The RegistryEvent exclude is inside an explicit AND RuleGroup: image ends with `svchost.exe`, event type is `CreateKey`, and target path begins with the CapabilityAccessManager key. Exclude filters take precedence over include filters for an event type.
+
+The endpoint-local XML path is omitted to avoid publishing the Windows user's local profile directory. The source-file hash match establishes that the file inspected on the endpoint was the file identified by the active Sysmon configuration hash at the time of inspection. The repository copy is a normalized text snapshot; line-ending or encoding normalization may change its raw-byte hash.
 
 ### Ubuntu Wazuh server VM
 
