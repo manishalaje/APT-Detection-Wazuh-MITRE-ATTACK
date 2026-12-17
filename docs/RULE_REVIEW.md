@@ -31,9 +31,9 @@ The deployed file contains 14 custom rules. Rule `100001` is the generic SSH aut
 - **100206:** Detects a DNS query matching the configured local IOC list. An IOC match alone does not prove phishing or command-and-control.
 - **100207/100209:** Record blocked browser navigation. These events alone do not prove that a user clicked a spearphishing link. The URLhaus-labelled test used a reserved `.invalid` domain; do not claim real malware hosting or a completed malware download.
 
-## Sysmon NetworkConnect alert coverage
+## Sysmon NetworkConnect alert coverage in the initial rule inventory (pre-100211)
 
-The reviewed research-specific custom rule inventory has explicit mappings for Sysmon process-creation (Event ID 1), Run-key registry changes, and DNS queries (Event ID 22), but no dedicated custom rule for Sysmon NetworkConnect (Event ID 3). During the 2026-12-17 temporary unfiltered Sysmon diagnostic, Event ID 3 TCP/UDP records were found in the Windows telemetry and Wazuh manager archive. A separate scan of the available `alerts.json` for the corresponding UTC minute returned zero matching Event ID 3 alert records.
+The initial reviewed research-specific custom rule inventory (the 13-rule extraction, before the later test rule 100211 was added) had explicit mappings for Sysmon process-creation (Event ID 1), Run-key registry changes, and DNS queries (Event ID 22), but no dedicated custom rule for Sysmon NetworkConnect (Event ID 3). During the 2026-12-17 temporary unfiltered Sysmon diagnostic, Event ID 3 TCP/UDP records were found in the Windows telemetry and Wazuh manager archive. A separate scan of the available `alerts.json` for the corresponding UTC minute returned zero matching Event ID 3 alert records.
 
 This is an observed absence of matching alert records in that query, not proof that Sysmon or Wazuh ingestion failed. The event records were archived, but no matching detection rule alert was identified. If Event ID 3 network connections are intended to generate detections, develop a dedicated rule only after confirming the decoded field names and values in Wazuh, then test representative benign and controlled test connections. Do not treat a generic network connection as malicious solely because Event ID 3 was generated.
 
