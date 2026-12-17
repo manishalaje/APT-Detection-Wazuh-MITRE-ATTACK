@@ -59,6 +59,16 @@ For the previous seven days, the PowerShell query used `-MaxEvents 2000` per eve
 
 These observations show that the Sysmon channel was enabled and recording process, registry, DNS, and file-create telemetry at inspection time. Because the Event ID 1 and 22 queries were capped at 2,000, their returned counts are lower bounds, not exact seven-day totals. The zero Event ID 3 result does not prove that a NetworkConnect exclusion worked; it may indicate that no matching events were generated/retained, or that the active filter configuration did not result in Event ID 3 records. The UDP 5353/5355 exclusion therefore remains unverified. The existence of Event ID 12/13 records does not by itself prove that both Run and RunOnce path variants were captured; inspect their target-object categories separately before asserting that coverage.
 
+### Non-loopback TCP control probe (2026-12-17)
+
+A second non-loopback test ran `Test-NetConnection -ComputerName www.microsoft.com -Port 443`. It returned `TcpTestSucceeded=True`. A subsequent query of all Event ID 3 records created since the test start, without a process-ID restriction, returned zero records.
+
+This confirms that a TCP connection succeeded at the application test level but does not provide a corresponding Sysmon NetworkConnect event in the queried interval. Therefore Event ID 3 capture is **not yet empirically verified**, despite the active Sysmon dump reporting network connection telemetry as enabled. The missing event cannot be attributed solely to the second UDP exclusion block. Do not claim working Event ID 3 collection or a validated UDP exclusion until a controlled connection produces an Event ID 3 record and its fields have been checked.
+
+Microsoft describes Event ID 3 as the TCP/UDP network-connection event and notes it is disabled by default unless enabled in the Sysmon configuration:
+- [Microsoft Sysmon reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- [Microsoft Sysmon configuration files](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-configuration-files)
+
 ### Non-loopback Sysmon NetworkConnect control probe (2026-12-17)
 
 A further PowerShell test used `Test-NetConnection` to `www.microsoft.com` on TCP port 443. The TCP test reported `TcpTestSucceeded=True`. A subsequent query of all Sysmon Event ID 3 records created since the test start returned zero records (the query was not filtered by process ID).
