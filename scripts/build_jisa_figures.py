@@ -136,16 +136,19 @@ def figure5():
 
 def figure6():
     data = rows("system_resource_observations.csv")
-    metrics = {r["metric"]:(float(r["baseline"]),float(r["connected_monitoring"])) for r in data}
+    baseline = next(r for r in data if r["observation_mode"] == "baseline" and r["scope"] == "system")
+    connected = next(r for r in data if r["observation_mode"] == "connected" and r["scope"] == "system")
+    cpu = [float(baseline["cpu_busy_user_plus_system_percent"]),
+           float(connected["cpu_busy_user_plus_system_percent"])]
+    free = [float(baseline["avg_free_memory_mib"]),
+            float(connected["avg_free_memory_mib"])]
     fig, (a,b) = plt.subplots(1,2,figsize=(10,4.8))
-    a.bar(["Baseline","Connected"], [metrics["Average user + system CPU (%)"][0],
-                                    metrics["Average user + system CPU (%)"][1]])
+    a.bar(["Baseline","Connected"], cpu)
     a.set_ylabel("Mean user + system CPU (%)"); a.set_title("System CPU")
-    b.bar(["Baseline","Connected"], [metrics["Average free memory (MiB)"][0],
-                                    metrics["Average free memory (MiB)"][1]])
+    b.bar(["Baseline","Connected"], free)
     b.set_ylabel("Mean free memory (MiB)"); b.set_title("Free memory")
     fig.suptitle("Short VM observations (62 vmstat records per condition)")
-    fig.text(.5, .01, "Unmatched, untimestamped windows; descriptive only.",
+    fig.text(.5, .01, "Unmatched windows without per-sample timestamps; CPU field averages do not sum to 100%. Descriptive only.",
              ha="center", fontsize=8, color="#8A3C2E")
     save(fig, "Figure_6_System_Resources")
 
