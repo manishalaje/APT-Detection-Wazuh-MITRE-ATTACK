@@ -1,0 +1,9 @@
+alert_description,records
+"STREAM ESTABLISHED: packet out of window",139
+"STREAM: packet with invalid ACK",111
+"STREAM ESTABLISHED: invalid ACK",110
+"STREAM CLOSEWAIT: FIN out of window",8
+"STREAM: excessive retransmissions",8
+"ET INFO: GNU/Linux APT User-Agent outbound",2
+"STREAM FIN: invalid ACK",1
+"STREAM FIN: out of window",1
