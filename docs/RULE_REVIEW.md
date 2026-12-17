@@ -1,0 +1,46 @@
+# Review of deployed Wazuh rules
+
+Review date: 2026-12-17. Source: the deployed `/var/ossec/etc/rules/local_rules.xml` text shared by the repository owner. The live server was not modified.
+
+## Scope
+
+The deployed file contains 14 custom rules. Rule `100001` is the generic SSH authentication example from the Wazuh local-rules template and is excluded from the research-specific extraction. The extracted file therefore contains 13 rules: `100100`-`100102`, `100200`-`100207`, `100209`, and `100210`.
+
+## Parent relationships
+
+| Local rule | Parent | Meaning |
+|---|---:|---|
+| 100100-100102 | 86601 | Suricata alert severity mapping |
+| 100200 | 92057 | Encoded PowerShell child-process condition |
+| 100201, 100203, 100204 | 61603 | Sysmon process creation (Event ID 1) |
+| 100202 | 92300 | Run-key registry value event |
+| 100210 | 100202 | Local Run-key payload refinement |
+| 100205-100206 | 61650 | Sysmon DNS query (Event ID 22) |
+| 100207 | 86600 | Brave IOC Guard custom telemetry |
+| 100209 | 100207 | URLhaus-labelled browser-block subset |
+
+## Evidence and interpretation limits
+
+- **100100-100102:** These rules map Suricata severity 1, 2, and 3 to Wazuh levels 12, 9, and 6. An alert, particularly a stream anomaly, is not automatically a confirmed intrusion.
+- **100200:** The rule was observed firing during a safe encoded PowerShell test. Since it inherits parent 92057, it is narrower than a detector for every encoded PowerShell launch. Describe it as a refinement of the built-in parent condition.
+- **100201:** Detects PowerShell command-line patterns associated with file transfer. The recorded test was simulation-only and does not demonstrate a successful download.
+- **100202/100210:** Detect Run-key registry value changes and raise severity for selected script-interpreter/script-extension patterns. In the synthetic tuning experiment, 10 control-labelled cases changed from level 12 to level 5, while 10 payload-labelled cases remained level 12. This demonstrates severity differentiation on that test set; it does not establish a general false-positive-rate or accuracy improvement.
+- **100203:** Detects scheduled-task creation command patterns. Task registration/update/deletion was corroborated by Task Scheduler operational events; task execution was not established by this rule alone.
+- **100204:** Detects service-creation command patterns. The test did not independently confirm successful service installation, so describe it as an observed command attempt.
+- **100205:** Detects a DNS lookup for the reserved test name `phishing-demo.test`. A DNS lookup alone does not prove phishing-message delivery, user interaction, or a successful connection.
+- **100206:** Detects a DNS query matching the configured local IOC list. An IOC match alone does not prove phishing or command-and-control.
+- **100207/100209:** Record blocked browser navigation. These events alone do not prove that a user clicked a spearphishing link. The URLhaus-labelled test used a reserved `.invalid` domain; do not claim real malware hosting or a completed malware download.
+
+## ATT&CK mapping caveats
+
+The extracted XML preserves the deployed ATT&CK tags rather than silently rewriting the operational configuration. However, the tags `T1566.002` on DNS/browser-block observations and `T1204.001` on a blocked-navigation record should be treated as scenario context, not confirmed technique execution, unless independent evidence establishes message delivery and user action.
+
+Relevant technique definitions should be checked against the official MITRE ATT&CK pages before final publication: `T1059.001`, `T1027`, `T1105`, `T1547.001`, `T1053.005`, `T1543.003`, `T1566.002`, and `T1204.001`.
+
+## Validation record
+
+On 2026-12-17, the operator ran `sudo /var/ossec/bin/wazuh-analysisd -t` and observed exit code `0` with no configuration error. This confirms that the current live analysis configuration passed that syntax/configuration test. It is not a substitute for replaying representative events against this extracted snapshot.
+
+## Use and safety
+
+This is a documentation snapshot. Do not overwrite the live `local_rules.xml` with this extracted file without checking parent rules, list paths, decoder dependencies, and Wazuh version. Review the rules in an isolated test environment before deployment.
