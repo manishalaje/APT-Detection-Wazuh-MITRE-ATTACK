@@ -54,7 +54,8 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 │   └── mitre_report.py
 ├── sysmon/
 │   ├── README.md
-│   └── apt-sysmon-config.xml
+│   ├── apt-sysmon-config.xml
+│   └── apt-sysmon-config-network-filter-v3.xml
 └── wazuh-rules/
     ├── README.md
     └── apt_detection_rules_as__deployed.xml
@@ -63,10 +64,10 @@ The research environment used a Windows 11 endpoint with Sysmon and the Wazuh ag
 ## Included artifacts
 
 - Research scope, interpretation limits, and experiment notes.
-- A research-specific snapshot of 13 deployed custom Wazuh rules (the unrelated SSH sample rule 100001 is excluded).
+- A research-specific snapshot of 13 deployed custom Wazuh rules (the unrelated SSH sample rule 100001 is excluded), plus a separately tested Event ID 3 observability rule 100211.
 - The deployed `correlate.py` alert co-occurrence script and `mitre_report.py` batch reporting script.
 - A sanitized text snapshot of the active Sysmon configuration (schema 4.90), with its source hash and runtime observations documented.
-- A temporary, unfiltered Sysmon NetworkConnect diagnostic candidate; it is not the active configuration and is intended only for a short test.
+- A temporary, unfiltered Sysmon NetworkConnect diagnostic candidate and a separately documented candidate-v3 Sysmon configuration snapshot with controlled filter validation.
 - Historical rule and ATT&CK occurrence aggregates from 261 correlation-engine records.
 - A 20-case synthetic registry severity-tuning dataset consolidating baseline-labelled and tuned-labelled runs.
 - System-wide baseline/connected resource observations and process-level RSS/detection-repeat CPU observations, with measurement anomalies documented.
