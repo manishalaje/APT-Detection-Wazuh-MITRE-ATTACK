@@ -10,7 +10,9 @@ This file must be completed from the original experiment notes and logs before p
 - Endpoint hardware: AMD Ryzen 7 7735HS; 8 physical cores and 16 logical processors; 15,985,756 KiB total visible memory reported by Windows (approximately 15.24 GiB).
 - Endpoint telemetry: Sysmon64 and Wazuh agent. Both Windows services were observed running and configured for automatic startup in the verification session.
 - Wazuh Agent: installed-software display version 4.14.10; service name `WazuhSvc`, executable path `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`.
-- Sysmon: service name `Sysmon64`, executable path `C:\\WINDOWS\\Sysmon64.exe`; exact file version and configuration hash remain to be verified. Sysmon did not appear in the queried installed-software registry entries.
+- Sysmon: service name `Sysmon64`, running and configured for automatic startup; executable file version/product version `15.22`. SHA-256 of `C:\\Windows\\Sysmon64.exe`: `83D31F2478DC6716CFDBF69E5C384BF043072B5F0D8D7B2EEA365F709FDA4352`. Sysmon did not appear in the queried installed-software registry entries.
+- Wazuh Agent executable: file/product version `v4.14.10`. SHA-256 of `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`: `F9F8A03E96C08EAA9B801B6D1587CAF94E6AEC9C42ECF90134CBF8FB4D158080`.
+- The queried Sysmon service Parameters registry key exposed `DriverName=SysmonDrv` but did not provide the active configuration content or its hash. Capture the active Sysmon configuration separately before claiming configuration-level reproducibility.
 
 ### Ubuntu Wazuh server VM
 
