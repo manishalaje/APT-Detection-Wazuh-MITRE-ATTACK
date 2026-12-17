@@ -12,6 +12,7 @@ This directory contains source-derived aggregate results and controlled syntheti
 - `system_resource_observations.csv`: system-wide free-memory and CPU-component averages from the baseline and connected `vmstat` observations.
 - `process_resource_observations.csv`: process-level RSS observations for both windows and detection-repeat CPU averages; baseline process CPU is withheld because the raw samples conflict with the monitor summary.
 - `RESOURCE_MEASUREMENTS.md`: measurement provenance, calculations, anomaly handling, and interpretation limits for the resource observations.
+- `sysmon_network_event_ingestion_validation.csv`: sanitized Windows/Wazuh archive evidence that TCP and UDP Sysmon Event ID 3 events were ingested under the temporary unfiltered diagnostic configuration.
 
 The correlation CSVs count record occurrences, not raw alert totals or unique incidents. Rows overlap because one correlated record can contain multiple rules and techniques.
 
