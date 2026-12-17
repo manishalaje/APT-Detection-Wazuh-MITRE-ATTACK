@@ -4,15 +4,29 @@ This file must be completed from the original experiment notes and logs before p
 
 ## Environment
 
-- Endpoint OS: Windows 11 (record exact build used for each experiment).
+### Windows endpoint
+
+- Endpoint OS family: Windows 11; exact build used during the experiments remains to be verified from the endpoint.
 - Endpoint telemetry: Sysmon and Wazuh agent.
-- Server OS: Ubuntu Server 24.04.
-- SIEM/XDR platform: Wazuh 4.14.10 was used in the lab.
-- Network telemetry: Suricata EVE JSON.
+- Exact Wazuh agent version: to verify from the Windows endpoint.
+- Exact Sysmon version/configuration: to verify from the Windows endpoint.
+
+### Ubuntu Wazuh server VM
+
+- Server OS: Ubuntu 24.04.5 LTS (`VERSION_ID=24.04`).
+- Kernel: `6.8.0-151-generic`.
 - Virtualization: VirtualBox.
-- Exact endpoint agent version: to verify and record.
-- Exact Suricata version and ruleset: to verify and record.
-- Exact Python version and package versions: to verify and record.
+- VM resources observed during the version-check session: 4 vCPUs, 7.8 GiB detected RAM, 4.0 GiB swap. The `free -h` output at that time reported 3.3 GiB used and 4.4 GiB available; this is a point-in-time status, not a measurement-window average.
+- Wazuh manager: package version `4.14.10-1` (Wazuh 4.14.10).
+- Wazuh indexer: package version `4.14.10-1`.
+- Wazuh dashboard: package version `4.14.10-1`.
+- Suricata: package version `1:7.0.3-1build3` (Suricata 7.0.3).
+- Python: package version `3.12.3-0ubuntu2.1` (Python 3.12.3).
+- Network telemetry: Suricata EVE JSON.
+- Exact Suricata ruleset/provider and revision: to verify; do not infer from the package version.
+- Python third-party package dependencies: the two published analysis scripts import only the Python standard library.
+
+Version evidence was read from `/etc/os-release`, `uname -r`, `nproc`, `free -h`, and `dpkg-query` on the Ubuntu VM.
 
 ## Controlled detection scenarios
 
