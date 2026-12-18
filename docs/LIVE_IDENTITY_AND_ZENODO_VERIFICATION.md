@@ -1,32 +1,30 @@
 # Live identity and Zenodo verification record
 
 **Verification date:** 18 December 2026  
-**Evidence type:** owner-supplied screenshots and record URL, plus local archive checks. The web verifier could not directly retrieve the newest Zenodo page in this session.
+**Evidence type:** owner-supplied screenshots of the Zenodo edit draft, local archive integrity/checksum tests, and the owner's confirmation that Publish changes was completed.
 
 ## ORCID profile
-- ORCID iD: 0009-0006-8567-4486.
-- Signed-in account/name shown: Manish A M.
+- ORCID iD: `0009-0006-8567-4486`.
+- Signed-in account/name shown: `Manish A M`.
 - Name visibility indicator is public; email is private.
 - Public education/affiliation and Editorial Manager association remain unverified.
 
 ## Zenodo records
 - v1.0.0 record: https://zenodo.org/records/25369085
 - v1.0.0 DOI: https://doi.org/10.5281/zenodo.25369085
-- v1.0.1 record: https://zenodo.org/records/25391972 (URL supplied by the owner after publication).
-- v1.0.1 version DOI: https://doi.org/10.5281/zenodo.25391972. Zenodo's official DOI guidance constructs the resolver as `https://doi.org/10.5281/zenodo.[record ID]`.
-- Direct retrieval of the new record page was unavailable to the verifier; request a screenshot of its Details and Files panels for independent visual confirmation of title, version, creator, filename and file size.
+- v1.0.1 record: https://zenodo.org/records/25391972
+- v1.0.1 version DOI: https://doi.org/10.5281/zenodo.25391972
 
-## v1.0.1 archive content issue
-The exact v1.0.1 ZIP previously prepared in this workspace contains internal README, CFF, LICENSES and release-note statements that still described v1.0.1 as unpublished/draft with no DOI. The record owner has since provided the published record URL. Preserve v1.0.1; do not attempt to alter its immutable files.
+## v1.0.1 in-place correction
+- Original archive: `APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip`; size 51,801 bytes; SHA-256 `ec772a3fce57faa7fca7edf3bebe36770904be48accfee79e73e288372085f77`.
+- Corrected archive: `APT_Wazuh_Zenodo_Companion_v1.0.1_CORRECTED.zip`; size 51,102 bytes; SHA-256 `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`.
+- Zenodo edit-draft screenshot showed MD5 `dc7e0cf96ab6194f6d7b923710628ac3` and exactly one file: the corrected archive.
+- The owner then reported completing **Publish changes**.
+- Version remains 1.0.1 and DOI remains https://doi.org/10.5281/zenodo.25391972.
+- Corrected ZIP integrity and 37/37 internal checks passed; 30 protected research files were byte-identical during preparation.
+- No post-publication public landing-page screenshot was supplied; the owner's completion report is recorded, but public serving of the corrected file list was not independently re-fetched.
 
-## v1.0.2 documentation-correction candidate
-- Filename: APT_Wazuh_Zenodo_Companion_v1.0.2_PREPARED.zip
-- SHA-256: baf114ed22a547b6438384418357f3cd2dae2ba1f923905c1b2285349fe4b13c
-- 38 internal SHA-256 manifest entries passed.
-- ZIP integrity passed.
-- Stale release-state text scan passed.
-- No CSV measurement values, Python scripts, Sysmon/Wazuh XML or licence text files were changed from v1.0.1.
-- Candidate is local/prepared only; no DOI until it is published.
+## Manuscript citation
+The JISA Data Availability statement now cites the corrected existing v1.0.1 DOI: https://doi.org/10.5281/zenodo.25391972.
 
-## Manuscript-citation rule
-Keep the JISA manuscript citation on the v1.0.0 DOI until the corrected v1.0.2 version is published and its version DOI is checked. After that, cite the DOI shown on the v1.0.2 record, not an inferred or reserved identifier.
+The GitHub repository remains private; the documentation alignment PR remains open and in draft pending author review.
