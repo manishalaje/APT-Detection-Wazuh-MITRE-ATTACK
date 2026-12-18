@@ -22,6 +22,7 @@ The following working documents record the research gap, evidence limitations an
 - [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
 - [AI-use disclosure and CRediT contribution record](docs/AI_USE_AND_CREDIT_NOTE.md)
 - [Zenodo deposit and DOI workflow](docs/ZENODO_RELEASE_STEPS.md)
+- [Screenshot-verified ORCID and Zenodo record audit](docs/LIVE_IDENTITY_AND_ZENODO_VERIFICATION.md)
 - [Registry chronology audit runbook](docs/REGISTRY_CHRONOLOGY_AUDIT_RUNBOOK.md)
 - [Research package status and release gate](docs/JISA_RESEARCH_PACKAGE_STATUS.md)
 - [Figure generation instructions](figures/FIGURE_GENERATION.md)
