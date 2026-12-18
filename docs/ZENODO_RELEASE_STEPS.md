@@ -1,30 +1,17 @@
-# Zenodo deposit and DOI workflow
+# Zenodo deposit and version history
 
-**Current state: pre-deposit only. No Zenodo record or DOI has been created.**
+## Published version 1.0.0
+DOI: https://doi.org/10.5281/zenodo.25369085
 
-## Package
-Use the reviewed `JISA_Zenodo_PreDeposit_Package_DRAFT.zip` prepared alongside the manuscript. It contains sanitized datasets, explanatory figures, generation source, documentation and selected implementation snapshots. It does not contain raw endpoint telemetry, PCAPs, host identifiers, credentials or the manuscript itself.
+The author uploaded and published `APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip` as Zenodo version 1.0.0. An exact byte-for-byte copy of the uploaded ZIP is preserved in the JISA working package at `data_and_code/Zenodo_Archive_v1.0.0_DOI_10.5281_zenodo.25369085.zip`.
 
-## Before upload
-1. Review every file in the ZIP, including the Sysmon/Wazuh source snapshots, for privacy, secrets, local paths, and institutional permission to release.
-2. Decide the reuse licence(s) for code, data and figures. The current repository has no licence and the pre-deposit archive intentionally leaves this unresolved.
-3. Confirm creator name, ORCID, affiliation, title, description, keywords and version in `docs/zenodo_metadata_template.json`.
-4. Run and verify the SHA-256 manifest after the final package is frozen.
-5. Confirm that no private GitHub URL is presented as a public access link.
+## Post-publication issues identified
+A subsequent audit of the exact v1.0.0 archive found stale pre-deposit/no-DOI wording in `README.md`, `README_ZENODO_PREDEPOSIT.md`, `LICENSES.md` and `CITATION.cff`. The README also refers to paths absent from the ZIP. The registry experiment note did not clearly identify the case-level expected-rule/stored-observed-rule mismatch. Because a published version's files are immutable, these issues cannot be corrected in place.
 
-## Create the Zenodo record
-1. Sign in to Zenodo and create a new upload.
-2. Upload the pre-deposit ZIP as a dataset/companion-material record.
-3. Complete creator, affiliation, ORCID, description, keywords, version, publication date and licence metadata.
-4. Review the file list and metadata before publishing.
-5. Publish only after all rights and privacy checks are complete.
+## Corrected successor candidate
+A separate `APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip` has been prepared with corrected release status, version-specific citation metadata without an invented DOI, an explicit registry rule-attribution audit, and figure-generation source/materials. This candidate is **not published** and has **no DOI**.
 
-## After publication
-1. Copy the DOI and persistent record URL from the published Zenodo record; never invent or pre-fill a DOI.
-2. Replace the manuscript's data-availability placeholder with the actual DOI URL.
-3. Update the repository's README/status document with the actual record URL and version.
-4. Preserve the exact deposited ZIP and checksum manifest as the citable release.
-5. If the GitHub repository is later made public, link its repository URL to the Zenodo record only after a separate repository review and owner approval.
+To release it, the account owner must open the published v1.0.0 record, choose **New version**, upload/review the candidate files and metadata, and publish only after checking rights, privacy and content. Zenodo assigns a distinct version DOI upon publication; cite that DOI only after it appears. Zenodo's concept DOI and version DOI are different and should not be substituted for one another.
 
-## Important
-This workflow is a checklist, not proof that a deposit has occurred. The Zenodo account owner must perform the upload, confirm rights and publish the record.
+## Manuscript citation
+The current JISA manuscript cites the published v1.0.0 version at https://doi.org/10.5281/zenodo.25369085. Do not change the manuscript citation to the candidate version until the candidate has actually been published and its DOI is confirmed.
