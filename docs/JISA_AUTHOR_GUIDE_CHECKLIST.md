@@ -1,30 +1,30 @@
-# JISA author-guide checklist (updated 18 December 2026; CRediT verified)
+# JISA author checklist — audited revision (18 December 2026)
 
-## Current working files reviewed
-- Evidence-reconciled manuscript: 11 pages, editable Word, single-column layout.
-- Abstract: 221 words; six English keywords.
-- Separate editable Highlights file: five bullets, each within the 85-character limit.
-- Separate title page includes the single author and institutional postal address.
-- Single authorship confirmed by the author: Manish A. M.
-- Author biography draft checked: 35 words, within the 100-word guide limit; passport-type author photograph (separate figure) remains outstanding.
-- Separate figure files and graphical abstract are included in the working package.
-- Funding and competing-interest statements are completed in the manuscript.
-- Elsevier Declaration of Interests Word file received, visually checked, and included unchanged in the submission package.
-- Generative-AI use is disclosed in the manuscript.
+## Working manuscript and author files
+- Manuscript: 12 A4 pages, editable Word, single-column; abstract 195 words; six English keywords.
+- Separate editable Highlights file: five bullets, each under 85 characters; full manuscript title aligned.
+- Separate title page: one author, affiliation, postal address, corresponding-author email and ORCID.
+- Biography: 35 words.
+- Separate author-supplied portrait included as `figures/Author_Photo_Manish_AM.jpg`; verify image requirements in the live Editorial Manager submission form.
+- Separate PNG and PDF files for Figures 1–7 and graphical abstract are included.
+- Funding, competing-interest, generative-AI and CRediT statements are present. The separate Elsevier Declaration of Interests document is included.
+- In-text citations use numbered callouts and the reference list contains 12 entries. Confirm the live journal style and upload prompts at submission.
 
-## CRediT authorship contribution statement — author-confirmed
-Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing.
+## CRediT — author-confirmed
+Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. Writing – original draft is not listed because the initial full manuscript draft involved substantial ChatGPT assistance.
 
-The author has confirmed personally performing all listed roles. Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance.
+## Data and repository
+- The manuscript cites published Zenodo v1.0.0: https://doi.org/10.5281/zenodo.25369085.
+- The exact ZIP bytes associated with v1.0.0 are retained in the JISA package for traceability.
+- A corrected v1.0.1 successor archive is prepared separately as an unpublished draft; it has no DOI and must not be cited as published.
+- GitHub repository remains private: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK.
+- ORCID checksum passes, but the public profile contents could not be independently retrieved; the author must confirm the displayed name/affiliation and Editorial Manager association directly.
 
-## Remaining before submission
-- Verify corresponding-author email and ORCID.
-- Supply a passport-type author photograph as a separate figure, as requested by the JISA guide.
-- Upload the separate Elsevier Declaration of Interests Word file with the manuscript in Editorial Manager.
-- Deposit the reviewed de-identified research data in a suitable public repository and provide the persistent link/DOI; no Zenodo record or DOI exists yet.
-- Select and confirm reuse licences for released software/data.
-- Review all references, figures, AI-use wording and scientific claims.
-- Keep the registry results descriptive; exact historical loaded XML configuration has not been established.
-- Exclude raw logs, agent identifiers, hostnames, personal paths, private IPs, credentials and tokens from the public package.
+## Outstanding before submission
+1. Recover original per-case Wazuh alerts/archives for the 40 registry matrix cases if possible. The available CSV contains expected-vs-stored observed-rule mismatches; if primary records cannot be recovered, retain the manuscript caveat and do not infer configuration loading.
+2. Confirm the live Zenodo record's metadata, file list and licenses from the account.
+3. Confirm all reference metadata and the live journal portal's exact figure, graphical abstract and author-photo requirements.
+4. Author approval of every scientific claim, figure, portrait and declaration.
+5. Keep GitHub private unless separately reviewed and explicitly approved for public release.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors
