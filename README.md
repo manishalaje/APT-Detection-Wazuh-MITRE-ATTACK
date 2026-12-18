@@ -8,7 +8,7 @@ A curated research-data and experimental-artifacts deposit is available on Zenod
 
 **Latest published version DOI (v1.0.1):** [10.5281/zenodo.25391972](https://doi.org/10.5281/zenodo.25391972)
 
-Earlier version v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). A v1.0.2 documentation-correction candidate is being prepared; cite it only after publication.
+Earlier version v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). The v1.0.1 archive received an in-place minor file correction through Zenodo's unlocked published-file workflow. The owner confirmed publishing the corrected file set; version 1.0.1 and its existing DOI were retained. No additional release was created.
 
 The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the Zenodo record for the archived version and its exact file contents.
 
@@ -95,9 +95,9 @@ The Zenodo archive includes separate MIT and CC BY 4.0 license files, with their
 
 ## Citation
 
-Please cite the archived research companion using its DOI:
+Please cite the corrected archived research companion using its version-specific DOI:
 
-Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25369085
+Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.25391972
 
 The DOI identifies the Zenodo deposit. The GitHub repository may continue to evolve separately.
 
