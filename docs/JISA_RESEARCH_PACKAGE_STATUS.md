@@ -18,14 +18,14 @@ The GitHub repository remains **private**. The author screenshot-verifies the ex
 - Suricata rule 100102 produced 380 alert records; most were stream anomalies, not confirmed intrusions.
 - Sysmon candidate-v3 NetworkConnect tests are bounded; the VirtualBox loopback exclusion was not independently event-tested.
 - Resource measurements are short, unsynchronized and retain CPU-accounting limitations.
-- Registry matrices have reversed label chronology. The CSV additionally stores observed-rule values that conflict with manifest expected-rule values for seven baseline-labelled and three tuned-labelled pattern cases. Matrix-specific primary Wazuh alerts/archives were not available in the supplied evidence; earlier smoke-test alerts predate both matrices. The manuscript reports this discrepancy and does not claim causal tuning or verified per-case rule attribution.
+- Registry matrices have reversed label chronology. A literal comparison of the CSV's own expected-rule and stored prior-review rule fields yields seven baseline-labelled and five tuned-labelled mismatches. The CSV expected-rule fields for tuned P01/P02 conflict with the older narrative note, and the original manifests are unavailable; do not infer which interpretation is correct. Matrix-specific primary Wazuh alerts/archives were not available in the supplied evidence; earlier smoke-test alerts predate both matrices. The manuscript reports this discrepancy and does not claim causal tuning or verified per-case rule attribution.
 
 ## Zenodo version notes — corrected after screenshot verification
 - The author screenshot confirms record https://zenodo.org/records/25369085, DOI 10.5281/zenodo.25369085, resource type Dataset, and one visible file named APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip with displayed size 47.8 kB.
 - The visible in-browser ZIP preview includes README_ZENODO_PREDEPOSIT.md; the filename and README indicate historical pre-deposit wording remains in the published v1.0.0 snapshot.
 - The exact v1.0.0 archive is **not present** in the latest JISA working package inspected on 18 December 2026. A prior statement claiming a byte-for-byte copy at data_and_code/Zenodo_Archive_v1.0.0_DOI_10.5281_zenodo.25369085.zip was incorrect for this package and must not be repeated.
 - The inner JISA_Zenodo_PreDeposit_Package_EvidenceReconciled_DRAFT.zip is a distinct JISA submission-support archive; it is not the published v1.0.0 payload and must not be uploaded as a Zenodo successor.
-- A v1.0.1 successor file mentioned in earlier notes was not found in the current workspace or latest uploaded package. A complete successor archive is therefore **not yet available**. It must be built from the exact v1.0.0 payload after that archive is recovered and verified.
+- A separate `APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip` candidate has now been built from the recovered and fingerprint-verified v1.0.0 archive. It is unpublished, has no DOI, and must be reviewed before any Zenodo New version upload.
 - The manuscript continues to cite published v1.0.0 until a successor is actually published and its version DOI is confirmed.
 
 ## Release gate
