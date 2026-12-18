@@ -6,9 +6,9 @@
 - Keywords: 6 English keywords (JISA range: 1–7).
 - Separate editable Highlights file: 5 bullets; all within the 85-character limit.
 - Separate title-page companion file includes the same single author as the manuscript and the full institutional postal address.
-- **Authorship: the user has confirmed that this is a single-author manuscript.** No co-authors are to be added.
-- Author biography draft prepared as a separate editable file; a suitable author photograph remains to be supplied by the author.
-- Figure 1 is present in the manuscript; the pre-deposit package also contains separate figure files and a graphical abstract.
+- **Authorship: the author has confirmed this is a single-author manuscript.** No co-authors are to be added.
+- Author biography draft prepared as a separate editable file; a suitable author photograph remains to be supplied.
+- Figure 1 is present in the manuscript; the package also contains separate figure files and a graphical abstract.
 - Graphical abstract: 4470 × 2189 px PNG, horizontal; exceeds the 1328-pixel minimum width.
 - Generative-AI manuscript-preparation disclosure is included and must be reviewed by the author.
 
@@ -17,10 +17,14 @@ Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validatio
 
 Only retain roles the author personally performed. The current draft intentionally omits Funding acquisition, Supervision and Resources.
 
+## Declarations status
+- **Funding:** the author confirms that this was an academic mini-project, not a grant-funded research project. The manuscript now states that it received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Confirm whether any separate sponsor or financial support should be acknowledged.
+- **Competing interests:** still requires the author's confirmation and completion of Elsevier's Declaration of Interest tool. Do not select “I have nothing to declare” unless accurate.
+
 ## Before submission
 - Verify the proposed CRediT roles.
-- Confirm whether the work received any grant, financial support, institutional funding or in-kind support; insert the accurate statement.
-- Complete Elsevier's Declaration of Competing Interests tool. Select “I have nothing to declare” only if accurate, then upload the generated Word file.
+- Confirm that the funding wording above is accurate and complete.
+- Complete Elsevier's Declaration of Interest tool and upload the generated Word file.
 - Confirm corresponding-author email and ORCID resolve to the intended records.
 - Review the author biography and provide the journal-requested passport-type author photograph.
 - Deposit the reviewed de-identified research data in a suitable public repository and provide the persistent link/DOI. JISA's current Guide for Authors applies its Option C research-data policy.
