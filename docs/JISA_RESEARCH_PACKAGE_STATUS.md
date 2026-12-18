@@ -15,7 +15,9 @@ This repository remains **private and in preparation**. It contains a reviewed i
 - The title-page affiliation has been expanded to the institution's published full postal address.
 - A draft author biography is prepared; a passport-type author photograph remains outstanding for JISA submission.
 - A proposed sole-author CRediT statement is included in the manuscript and must be verified by the author.
-- Funding and competing-interest declarations remain unconfirmed; do not infer or invent them.
+- Funding status: the author confirms this was an academic mini-project with no specific external research grant; the manuscript states this explicitly.
+- Competing-interest status: the author confirms no competing financial interests or personal relationships that could have influenced the work. The manuscript contains this statement.
+- The generated Elsevier Declaration of Interests Word document has been received, visually checked, and included in the local JISA submission working package. It is not part of the public Zenodo research-data archive.
 - No Zenodo record or DOI exists yet. The account holder must review rights/privacy, select licences, upload and publish.
 
 ## Current research limitations
