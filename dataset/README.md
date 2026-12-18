@@ -38,3 +38,8 @@ They are schemas only and contain no fabricated measurements.
 The published aggregates exclude agent names and IDs, hostnames, IP addresses, event descriptions, raw log lines, and per-event timestamps. The registry CSV includes the test registry values and local timestamps from the supplied manifests, but excludes endpoint hostname, username, SID, private IP, and raw Windows event payloads.
 
 Raw `alerts.json`, `incidents.jsonl`, Windows event logs, PCAPs, and generated reports containing identifying agent names are intentionally not included. Before publishing any additional data, remove or consistently pseudonymize usernames, machine names, internal IP addresses, email addresses, URLs containing personal or authentication data, file paths containing personal directories, tokens, and secrets.
+
+
+## Registry case-level attribution limitation
+
+The case-level registry CSV preserves manifest expected-rule values and stored prior-review observed-rule values as distinct fields. They disagree for seven baseline-labelled pattern cases and three tuned-labelled pattern cases. Matrix-specific primary Wazuh alerts/archives were not available for independent verification; three available smoke-test JSONL alerts predate both matrices. Treat the observed-rule columns as stored fields, not independently re-verified case-level detections. See `REGISTRY_TUNING_EXPERIMENT.md` and `REGISTRY_RULE_ATTRIBUTION_AUDIT.md`.
