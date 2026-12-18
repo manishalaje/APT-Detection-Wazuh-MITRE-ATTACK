@@ -1,14 +1,28 @@
 # Final experimental evidence closure plan
 
-**Status: protocol prepared; follow-up laboratory runs have not yet been executed.**
+**Status: evidence review completed for the existing registry manifests; exact historical configuration attribution remains unresolved. Follow-up laboratory runs have not yet been executed.**
 
-This plan closes the material evidence gaps using the existing laboratory. It is a protocol, not a record of completed tests.
+This plan closes the material evidence gaps using the existing laboratory. It is a protocol and evidence-status record, not a claim that the proposed follow-up tests have been completed.
 
-## Priority 1 — reconcile the registry experiment
+## Priority 1 — registry experiment: chronology reviewed, attribution unresolved
+
+### Evidence recovered (15 December 2026)
+- The tuned-labelled manifest starts at local IST 21:54:41.150 (+05:30), equivalent to 16:24:41 UTC.
+- The baseline-labelled manifest starts at local IST 22:11:34.104 (+05:30), equivalent to 16:41:34 UTC.
+- The Wazuh manager journal records a manager start at 16:41:22 UTC, 12 seconds before the baseline-labelled manifest begins. A later stop/start sequence begins at 16:48:24 UTC and completes at 16:49:10 UTC.
+- The evidence copy named `local_rules_tuned.xml` was created at 16:08:37 UTC. The evidence copy named `local_rules.xml` was created at 15:18:13 UTC. The live `/var/ossec/etc/rules/local_rules.xml` was last modified at 20:21:57 UTC.
+- A comparison of the tuned evidence copy with the current live rules file showed one visible difference in rule 100200: the live file has an additional `<if_sid>92057</if_sid>`. The relevant 100202/100210 tuning structures match.
+- The targeted shell-history search found no recorded `cp` command copying `local_rules_tuned.xml` into the live rules path. It did show manager restart commands, but those do not identify which XML contents were loaded.
+- Three JSONL smoke-test alerts at 16:06 UTC show rule 100202 level 5 and rule 100210 level 12. They predate both manifests and are not evidence from either 20-case run.
+
+### Interpretation and reporting rule
+The chronology and present-day file comparison do **not** establish the exact rule XML loaded for each manifest run. Do not describe the manifests as a verified baseline-versus-tuned causal comparison, and do not claim that tuning caused a measured alert reduction. Preserve the two manifests and their observed outcomes as separately labelled runs. Report the configuration-attribution limitation explicitly.
+
+For a defensible repeat:
 1. Preserve the original two manifests and source logs unchanged.
-2. Recover the exact applied Wazuh rule XML versions and SHA-256 hashes for APTBAS and APTEXP from shell history, backups or dated configuration captures. Do not infer application order from filenames.
-3. If the order cannot be established, retire the before/after claim and present the existing results only as two labelled observations.
-4. For a repeat, apply one configuration at a time and record its hash before the run. Execute C01-C10 and P01-P10 in randomized order with inert registry values that cannot launch executables. Repeat each case five times under each configuration; capture the Wazuh archive record, observed rule ID/level, Windows event ID and result status.
+2. Apply one configuration at a time and record the exact live XML SHA-256 hash, a copy of the applied file, and the successful Wazuh analysisd validation immediately before each run.
+3. Record manager restart completion and the test's UTC start/end times.
+4. Execute C01-C10 and P01-P10 in randomized order with inert registry values that cannot launch executables. Repeat each case five times under each configuration; capture the Wazuh archive record, observed rule ID/level, Windows event ID and result status.
 5. Restore the intended reviewed rule file and verify its hash after the test.
 
 ## Priority 2 — validate detection/telemetry claims
