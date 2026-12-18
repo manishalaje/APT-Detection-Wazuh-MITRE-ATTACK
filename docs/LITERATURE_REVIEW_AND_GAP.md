@@ -34,3 +34,10 @@ The present one-endpoint evaluation has limited test depth and no independent gr
 - Smiliotopoulos et al. (2023), DOI: 10.1007/s10207-023-00725-8.
 - Winkler and Sharma (2025), DOI: 10.1016/j.cose.2025.104702.
 - Pomsathit (2025), DOI: 10.1109/ACCESS.2025.3639270.
+
+## Additional direct JISA comparisons checked on 18 December 2026
+
+- Liu, Bao and Hagenmeyer (2025), “Commander: A robust cross-machine multi-phase Advanced Persistent Threat detector via provenance analytics,” *Journal of Information Security and Applications*, article 104057, DOI: 10.1016/j.jisa.2025.104057. This uses provenance analytics and cross-machine/multi-phase detection; the present project does not implement provenance graphs. (Publisher record: https://www.sciencedirect.com/science/article/pii/S2214212625000948)
+- Wang et al. (2026), “An APT detection method based on provenance graph learning,” *Journal of Information Security and Applications*, vol. 101, article 104516, DOI: 10.1016/j.jisa.2026.104516. TKnet uses temporal graph learning and reports evaluation on five public APT datasets; the present project is a rule-and-alert laboratory integration, not a graph-learning detector. (Publisher record: https://www.sciencedirect.com/science/article/pii/S2214212626001468)
+
+These papers make the contribution boundary especially important: do not claim novelty for APT detection generally, generic Wazuh/ATT&CK integration, or provenance-based APT detection.
