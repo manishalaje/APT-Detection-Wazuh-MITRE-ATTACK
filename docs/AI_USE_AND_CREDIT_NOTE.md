@@ -6,8 +6,8 @@ During the preparation of this work, the author used ChatGPT (OpenAI) to assist 
 
 ChatGPT is not an author. The sole human author remains responsible for the final submitted article, including all scientific claims, references, data and interpretations.
 
-## CRediT authorship contribution statement
+## CRediT authorship contribution statement — author-confirmed
 
 Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing.
 
-Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance. The author should verify that every listed CRediT role accurately reflects their personal contribution before submission.
+The author has confirmed personally performing all listed CRediT roles. Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance.
