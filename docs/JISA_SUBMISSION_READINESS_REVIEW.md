@@ -6,9 +6,11 @@ JISA covers original information-security research and practice-driven applicati
 **Editorial risk: high unless the empirical contribution is strengthened.** A published Wazuh + MITRE ATT&CK evaluation already reports a direct evaluation. The current paper must not present generic Wazuh/ATT&CK integration as novel. Its defensible position is a carefully documented multi-source laboratory integration and evidence-quality audit, especially Sysmon Event ID 3 filter validation and rule-level review of ATT&CK tag provenance. That narrower contribution may still be judged incremental without more robust independent testing.
 
 ## Current manuscript and author state
-The evidence-reconciled working manuscript is 11 pages, editable Word and single-column. Its abstract is 221 words; it has six keywords; the separate five-bullet Highlights file satisfies the 85-character-per-bullet limit. The user has confirmed that the manuscript has **one author only**: Manish A. M. A title-page companion file is retained. The affiliation now uses the institution's full postal address published by Acharya Institute of Technology. A draft author biography has been prepared; a passport-type author photograph remains outstanding.
+The evidence-reconciled working manuscript is 11 pages, editable Word and single-column. Its abstract is 221 words; it has six keywords; the separate five-bullet Highlights file satisfies the 85-character-per-bullet limit. The author has confirmed that the manuscript has **one author only**: Manish A. M. The title-page companion file includes the institutional postal address. A draft author biography has been prepared; a passport-type author photograph remains outstanding.
 
-A single-author CRediT statement has been drafted from the work described in the project. The author must verify each proposed role before submission. Funding and competing-interest statements remain unconfirmed and must not be guessed.
+A single-author CRediT statement has been drafted from the work described in the project. The author must verify each proposed role before submission.
+
+The author has clarified that the work was made as an academic mini-project, not as a grant-funded research project. The manuscript funding section now states: “This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The work was conducted as an academic mini-project.” This statement should be checked for any separate sponsorship or financial support. The competing-interest declaration remains unconfirmed.
 
 The manuscript reports the two registry matrices as labelled observations and explicitly avoids a causal tuning claim. It distinguishes the 261-record frozen aggregates from the later 271-record audit and treats ATT&CK tags as metadata rather than proof of technique execution.
 
@@ -37,7 +39,7 @@ Official guide: https://www.sciencedirect.com/journal/journal-of-information-sec
 
 ## Administrative blockers
 - Author list is confirmed as single-author; proposed CRediT roles still need author verification.
-- Confirm funding and competing-interest declarations.
+- Competing-interest declaration and Elsevier Declaration of Interest document remain outstanding.
 - Review author biography and provide passport-type photograph.
 - Verify corresponding-author email and ORCID.
 - Select a licence for research software/data.
@@ -45,4 +47,4 @@ Official guide: https://www.sciencedirect.com/journal/journal-of-information-sec
 - Complete privacy/secrets and institutional-permission review before any public release.
 
 ## Recommended submission posture
-Treat the manuscript as a substantive working draft, not a ready-to-submit paper. The author count and institution postal address have been updated, but declaration fields, author bio/photo, data deposit, final CRediT verification, citation review and the scientific-evidence limitations remain.
+Treat the manuscript as a substantive working draft, not a ready-to-submit paper. The author count and funding statement are now updated, but competing-interest confirmation, author bio/photo, data deposit, final CRediT verification, citation review and the scientific-evidence limitations remain.
