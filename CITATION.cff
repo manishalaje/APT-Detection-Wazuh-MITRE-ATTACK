@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this repository, cite the specific release and its DOI when one is available."
-title: "APT Detection Using Wazuh and MITRE ATT&CK: Research Companion Materials"
+message: "If you use this repository or its archived research companion, please cite the Zenodo record."
+title: "APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts"
 authors:
-  - family-names: "M."
-    given-names: "Manish A."
+  - family-names: "Manish"
+    given-names: "A. M."
     orcid: "https://orcid.org/0009-0006-8567-4486"
-version: 0.1.0
-# No SPDX license is declared because a reuse license has not been selected.
-# DOI intentionally omitted until a reviewed release is archived.
+version: 1.0.0
+doi: "10.5281/zenodo.25369085"
+date-released: 2026-12-18
