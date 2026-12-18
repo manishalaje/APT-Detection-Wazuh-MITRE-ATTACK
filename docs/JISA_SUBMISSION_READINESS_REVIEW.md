@@ -12,7 +12,7 @@ A single-author CRediT statement has been drafted from the work described in the
 
 The author has clarified that the work was an academic mini-project, not a grant-funded research project. The manuscript states that it received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors and that it was conducted as an academic mini-project.
 
-The author has also confirmed no competing financial interests or personal relationships that could have appeared to influence the work. The corresponding statement is now included in the manuscript. The separate Elsevier Declaration Tool output remains to be generated and uploaded.
+The author has also confirmed no competing financial interests or personal relationships that could have appeared to influence the work. That statement is included in the manuscript. The author supplied the generated Elsevier Declaration of Interests Word file; it was visually checked, has the no-competing-interests option selected, and is included in the updated working package. The separate file must still be uploaded to Editorial Manager at submission.
 
 The manuscript reports the two registry matrices as labelled observations and explicitly avoids a causal tuning claim. It distinguishes the 261-record frozen aggregates from the later 271-record audit and treats ATT&CK tags as metadata rather than proof of technique execution.
 
@@ -41,12 +41,11 @@ Official guide: https://www.sciencedirect.com/journal/journal-of-information-sec
 
 ## Administrative blockers
 - Author list is confirmed as single-author; proposed CRediT roles still need author verification.
-- Generate and save the separate Elsevier Declaration Tool Word file.
-- Review author biography and provide passport-type author photograph.
+- Author biography and passport-type photograph remain outstanding.
 - Verify corresponding-author email and ORCID.
 - Select a licence for research software/data.
 - Create a public Zenodo deposit and insert the actual DOI.
 - Complete privacy/secrets and institutional-permission review before any public release.
 
 ## Recommended submission posture
-Treat the manuscript as a substantive working draft, not a ready-to-submit paper. Funding and competing-interest statements are now present in the manuscript, but the separate declaration document, author bio/photo, data deposit, final CRediT verification, citation review and the scientific-evidence limitations remain.
+Treat the manuscript as a substantive working draft, not a ready-to-submit paper. Funding and competing-interest declarations are now in the manuscript, and the separate Elsevier declaration document has been generated and included in the working package. Remaining requirements include the data deposit/DOI, author bio/photo, final CRediT verification, citation review and scientific-evidence limitations.
