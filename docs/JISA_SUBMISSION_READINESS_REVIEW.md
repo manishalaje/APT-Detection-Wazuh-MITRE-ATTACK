@@ -5,10 +5,10 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 
 ## Current manuscript and author state
 - Single human author: Manish A. M.
-- 12 A4 pages, editable single-column Word; abstract 195 words; six keywords; five separate Highlights, each under 85 characters.
+- 12 A4 pages, editable single-column Word; latest audited abstract 221 words; six keywords; five separate Highlights, each under 85 characters.
 - Separate title page, 35-word biography, author-supplied portrait, separate editable figures and graphical abstract are present.
 - The manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements. The separate Elsevier Declaration of Interests document is included.
-- ORCID checksum passes; public record display name and affiliation have not been independently verified by the audit tools.
+- ORCID identifier checksum passes. An author screenshot confirms the signed-in account label and Names section as "Manish A M" for 0009-0006-8567-4486, with the name marked public; the email is hidden/private. The screenshot does not verify the public affiliation/education section or Editorial Manager association.
 
 ## Scientific limitations that must remain explicit
 1. Registry matrices have reversed timestamps: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16 min 52.954 s.
@@ -19,15 +19,16 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 6. Resource observations have synchronization and CPU-accounting limitations; do not make causal performance-overhead claims.
 
 ## Data and repository state
-- Published Zenodo v1.0.0: https://doi.org/10.5281/zenodo.25369085.
-- The current published ZIP still has stale pre-deposit wording and incomplete registry discrepancy documentation. A corrected v1.0.1 successor ZIP has been prepared, but is unpublished and has no DOI.
-- GitHub repository remains private. Root README and CFF link to the current v1.0.0 DOI; supporting documents are being aligned with the present status.
+- Author screenshot confirms published Zenodo v1.0.0 record at https://doi.org/10.5281/zenodo.25369085, with one displayed ZIP file named APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip (47.8 kB shown) and resource type Dataset.
+- The archive preview visibly contains README_ZENODO_PREDEPOSIT.md; this historical version should remain intact. A corrected successor must be a separate version, not an in-place alteration.
+- The exact v1.0.0 ZIP is not in the latest JISA working package inspected on 18 December 2026. The JISA-specific inner draft ZIP is not the Zenodo payload. The earlier repository statement that a v1.0.1 candidate ZIP is already prepared is not verified; no complete successor archive was found in the current workspace.
+- GitHub repository remains private. The branch jisa-zenodo-release-audit-2026-12-18 contains the documentation corrections for review; do not make the repository public as part of this step.
 
 ## Remaining before submission
-- Recover/reconcile the primary per-case registry alerts if available; otherwise retain the disclosed limitation.
-- Confirm live Zenodo metadata/files/licenses from the account.
-- Confirm ORCID public profile and Editorial Manager association.
-- Check exact figure/graphical abstract/author-photo upload prompts in the live JISA portal; the online Guide for Authors could not be loaded by the audit browser.
+- Recover the exact published v1.0.0 Zenodo ZIP, compare its SHA-256, then build and inspect a separate successor archive. Do not upload the JISA submission-support ZIP as a dataset version.
+- Confirm the full Zenodo metadata, creators, affiliations, access and license details in the record page/owner account; the supplied screenshot only verifies the record DOI, resource type, filename and displayed size.
+- Confirm the ORCID public Education/Affiliation section and Editorial Manager association.
+- Check exact figure/graphical abstract/author-photo upload prompts in the live JISA portal.
 - Author approval of all claims, references, figures, photo and declarations.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors
