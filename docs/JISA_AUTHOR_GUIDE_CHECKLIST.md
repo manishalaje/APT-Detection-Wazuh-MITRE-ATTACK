@@ -16,9 +16,9 @@ Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validatio
 ## Data and repository
 - The manuscript cites published Zenodo v1.0.0: https://doi.org/10.5281/zenodo.25369085.
 - Author screenshot confirms the record DOI, Dataset resource type, visible filename APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip, and displayed size 47.8 kB.
-- The exact v1.0.0 archive is not present in the latest JISA working package; do not claim a byte-for-byte copy is included until it is recovered and checksum-compared.
+- The exact v1.0.0 archive was recovered and its MD5 matches the Zenodo screenshot; its SHA-256 is recorded in the v1.0.1 release notes.
 - The inner JISA_Zenodo_PreDeposit_Package_EvidenceReconciled_DRAFT.zip is a JISA-specific working archive and must not be uploaded as a Zenodo successor.
-- No complete v1.0.1 successor ZIP was found in the current workspace. Build one only from a verified copy of the published archive.
+- A separate v1.0.1 successor ZIP has now been built from the recovered v1.0.0 archive. It is an unpublished draft with no DOI; do not cite or publish it until the author has reviewed and approved the candidate.
 - GitHub repository remains private: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK.
 - ORCID screenshot shows identifier 0009-0006-8567-4486 and public name Manish A M; the screenshot does not verify the public education/affiliation section or Editorial Manager association.
 
