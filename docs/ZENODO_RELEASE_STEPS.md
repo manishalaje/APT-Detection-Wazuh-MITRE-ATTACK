@@ -1,4 +1,4 @@
-# Zenodo deposit and version history — screenshot-verified audit (18 December 2026)
+# Zenodo deposit and version history — screenshot-verified and source-reconciled audit (18 December 2026)
 
 ## Published version 1.0.0
 
@@ -7,41 +7,43 @@
 - Resource type shown on the record: Dataset.
 - File shown in the record's Files panel: APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip.
 - Displayed file size: 47.8 kB.
-- The in-browser archive preview shows a root folder named APT-Wazuh-Research-Companion and, in the visible portion, CITATION.cff, LICENSE-CC-BY-4.0.txt, LICENSE-MIT.txt, LICENSES.md, README.md, README_ZENODO_PREDEPOSIT.md, and SHA256SUMS.txt, followed by a dataset folder.
+- The visible archive preview includes README_ZENODO_PREDEPOSIT.md.
 
-The record URL, DOI, resource type, filename and displayed size were confirmed from the author's 18 December 2026 screenshots. The preview screenshot also confirms that the historical archive still contains the filename README_ZENODO_PREDEPOSIT.md. The screenshots do not expose all record metadata or the complete archive tree; do not infer unshown fields from them.
+The author-supplied screenshot shows the MD5 of the uploaded ZIP as fc26ab31668b18b6c706b5e6fad7a285. The recovered 47,794-byte ZIP has the same MD5. Its SHA-256 is 8e072e062750b993597854342c4935988d9a89ea1915da6ad5b08397609cd41b. The original archive's 35-entry internal SHA-256 manifest passed before any edits. The downloaded source ZIP is preserved unchanged outside this candidate.
 
 ## Post-publication documentation issue
 
-The published filename retains the phrase PreDeposit, and the visible archive tree contains README_ZENODO_PREDEPOSIT.md. Earlier repository audits also recorded stale pre-deposit/no-DOI wording in the published archive's README/Citation/license documentation. These are issues in the historical v1.0.0 snapshot; they must not be represented as already fixed in that immutable version.
+The published filename retains the phrase PreDeposit, and the archive includes README_ZENODO_PREDEPOSIT.md plus stale pre-deposit/no-DOI wording. These issues belong to the historical v1.0.0 file set; they must not be represented as already fixed in that immutable version.
 
 Do not replace, delete or silently relabel the published v1.0.0 record. Preserve it as the historical release and make corrections only in a separately reviewed successor version.
 
-## Important working-file correction
+## Archive distinction
 
-The currently inspected JISA submission package contains data_and_code/JISA_Zenodo_PreDeposit_Package_EvidenceReconciled_DRAFT.zip. Its internal README explicitly identifies it as a JISA-specific submission-support archive, not the published v1.0.0 payload and not a Zenodo successor candidate. Do not upload this JISA working archive as a Zenodo version update.
+The JISA-specific data_and_code/JISA_Zenodo_PreDeposit_Package_EvidenceReconciled_DRAFT.zip is a manuscript-submission support archive. It is not the published v1.0.0 payload and must not be uploaded as a Zenodo successor.
 
-The previously used documentation statement that an exact byte-for-byte copy of the v1.0.0 ZIP is present at data_and_code/Zenodo_Archive_v1.0.0_DOI_10.5281_zenodo.25369085.zip is not supported by the contents of the latest working package inspected on 18 December 2026: that path/file is absent. The exact original archive has not yet been recovered into the current work area, and its checksum has not been independently compared.
+The recovered source archive and separately built candidate are two other files:
+- Published v1.0.0 source copy: APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip (MD5 fc26ab31668b18b6c706b5e6fad7a285; SHA-256 8e072e062750b993597854342c4935988d9a89ea1915da6ad5b08397609cd41b).
+- Unpublished successor candidate: APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip (SHA-256 ec772a3fce57faa7fca7edf3bebe36770904be48accfee79e73e288372085f77).
 
-A separate APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip candidate has now been built from the recovered source archive. Its SHA-256 is ec772a3fce57faa7fca7edf3bebe36770904be48accfee79e73e288372085f77. It is unpublished and has no DOI. The candidate preserves the registry CSV and licence texts unchanged, adds explicit documentation of the unresolved P01/P02 expected-rule conflict, and has passed ZIP integrity and internal SHA-256 manifest checks. The record owner must review its exact contents and metadata before any upload.
+The v1.0.1 candidate was built from the recovered v1.0.0 archive. It updates release/readme/citation/licensing documentation, adds a registry attribution audit and preserves source CSV measurements, scripts, XML rule/configuration files and licence texts unchanged. It passed ZIP integrity and 37 internal SHA-256 manifest checks. It remains unpublished and has no DOI.
 
-## Required inputs before constructing a successor
+## Publishing the successor
 
-1. Download the exact APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip file from the published record and place it in the release-work area. Do not use the JISA-specific working ZIP as a substitute.
-2. Compute and record the downloaded archive's SHA-256 and compare it with any checksum or evidence retained from the original publication. A mismatch must be investigated before editing.
-3. Inspect the complete original archive tree, every README/CITATION/license statement, path references, source files and included data. Validate that no credentials, private IPs, hostnames, agent IDs, personal file paths, raw logs or other sensitive material are exposed.
-4. Preserve the original v1.0.0 bytes unchanged. Prepare a separate successor directory from an extracted copy; update only verified stale documentation, release metadata, citation/version notes and registry evidence notes. Preserve the existing licence scope and obtain author approval before changing or extending licensing.
-5. Regenerate a complete SHA-256 manifest after the final contents are frozen. Test ZIP integrity and extract the candidate into a clean directory to verify paths and checksums.
+After the author reviews the exact candidate and all metadata, open the published v1.0.0 record and use New version. Current Zenodo guidance says files are not automatically copied into a new-version draft; the deposit form offers an explicit Import files action. This candidate replaces the one-file v1.0.0 archive in full, so upload the v1.0.1 candidate ZIP as the only file in the new draft. Do not import or re-add the old v1.0.0 ZIP alongside it. Verify that the file list contains the intended candidate archive only.
 
-## Publishing a successor
+Review the title, description, creators, ORCID, affiliations, keywords, access, licences and version metadata before publication. The supplied screenshots do not confirm every one of those fields. Do not click Publish until the owner approves the exact archive and metadata.
 
-After the candidate is built and reviewed, the account owner can open the existing Zenodo record and use New version. Review the complete file list, title, description, creators, ORCID, affiliations, keywords, access, licences and version metadata before publication. Do not click Publish until the owner has approved the exact archive and metadata.
-
-A new version must be cited using the version DOI Zenodo displays after publication. Until publication, the successor has no DOI. The current manuscript citation remains the published v1.0.0 DOI above unless and until a successor is actually published and the manuscript is intentionally updated to cite it.
+A new version receives a version-specific DOI linked to the record's other versions. Cite that version DOI only after Zenodo displays it following publication. Until then, the manuscript citation remains the published v1.0.0 DOI above.
 
 ## ORCID evidence from author screenshot
 
 The ORCID account screenshot shows the signed-in account label Manish A M, identifier 0009-0006-8567-4486, the same name in the Names section, and a public-visibility eye beside that name. The email is shown with a hidden/private visibility icon. The screenshot does not show an education/affiliation entry or the full public-record view; those details remain unverified.
+
+## Official Zenodo guidance
+
+- Manage versions: https://help.zenodo.org/docs/deposit/manage-versions/
+- What's changed (explicit file import for new versions): https://help.zenodo.org/docs/about/whats-changed/
+- Manage files: https://help.zenodo.org/docs/deposit/manage-files/
 
 ## Manuscript citation
 
