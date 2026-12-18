@@ -45,6 +45,11 @@ The latest working package does not contain the exact APT_Wazuh_Zenodo_PreDeposi
 | Zenodo resource type and visible archive name/size | Screenshot verified |
 | Full Zenodo metadata and licence fields | Not shown; unverified |
 | Exact published ZIP bytes and SHA-256 | Not recovered into current workspace |
-| Complete v1.0.1 successor archive | Not yet built |
+| Complete v1.0.1 successor archive | Built as unpublished draft; SHA-256 verified |
 
 This verification note records visible evidence only. It does not authenticate the screenshot independently or substitute for checking the record owner's Zenodo/ORCID accounts.
+
+
+## v1.0.1 successor candidate built
+
+The unpublished candidate APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip was built from the recovered v1.0.0 archive. Its SHA-256 is 11dbfcb0e7b43e472dc82b8ca981529e4a40407fb9e0be6d35d8950aca1dff95. The original CSV measurements, analysis scripts and MIT/CC BY 4.0 licence text files were preserved byte-for-byte. The candidate has passed ZIP integrity and internal SHA-256 manifest validation. It has no DOI; a DOI must not be invented before Zenodo publication.
