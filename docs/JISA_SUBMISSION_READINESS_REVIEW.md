@@ -12,7 +12,7 @@ The manuscript includes a generative-AI disclosure. It records ChatGPT assistanc
 
 The CRediT statement lists Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. **The author has confirmed personally performing all listed roles.** Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance.
 
-A 35-word author biography has been checked; an author photograph remains outstanding.
+A 35-word author biography has been checked; a passport-type author photograph as a separate figure remains outstanding.
 
 ## Scientific limitations
 1. Registry attribution remains unresolved: the tuned-labelled run predates the baseline-labelled run, and the exact historical XML loaded for each run is not established. Do not claim a causal tuning effect.
@@ -23,7 +23,7 @@ A 35-word author biography has been checked; an author photograph remains outsta
 
 ## Remaining submission requirements
 - Verify corresponding-author email and ORCID.
-- Supply an author photograph if required.
+- Supply a passport-type author photograph as a separate figure.
 - Upload the separate Elsevier Declaration of Interests Word file.
 - Verify all references, figures and scientific claims.
 - Complete privacy, rights and licence review before public release.
