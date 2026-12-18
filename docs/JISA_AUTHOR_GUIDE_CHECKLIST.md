@@ -12,17 +12,16 @@
 ## CRediT — author-confirmed
 Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. Writing – original draft is not listed because the initial full manuscript draft involved substantial ChatGPT assistance.
 
-## Zenodo version state
+## Zenodo
 - v1.0.0: https://doi.org/10.5281/zenodo.25369085.
-- v1.0.1: https://doi.org/10.5281/zenodo.25391972. Its uploaded archive contains stale draft-state statements. Keep the published version intact.
-- v1.0.2 correction candidate is prepared locally but unpublished. Do not cite it until Zenodo assigns and displays its version DOI.
-- The manuscript continues to cite v1.0.0 until v1.0.2 is published and verified.
-- GitHub repository remains private.
+- v1.0.1: https://doi.org/10.5281/zenodo.25391972; its files were corrected in place through the unlocked published-file workflow, according to the owner's confirmation.
+- Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`; 37/37 internal checksums passed.
+- The manuscript Data Availability statement cites v1.0.1; no additional record version was created.
 
 ## Outstanding before submission
-1. Review/publish v1.0.2 correction candidate and verify its record metadata and file list, or retain the v1.0.0 manuscript citation.
+1. Confirm the corrected archive is the sole file in the public Zenodo v1.0.1 Files panel.
 2. Confirm ORCID public affiliation and Editorial Manager association.
-3. Confirm the exact live Editorial Manager upload prompts for figures, graphical abstract and author photograph.
+3. Confirm exact live Editorial Manager upload prompts for figures, graphical abstract and author photograph.
 4. Author approval of scientific claims, references, figures, photo and declarations.
 5. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
 
