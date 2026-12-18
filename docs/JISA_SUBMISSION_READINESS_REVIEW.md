@@ -12,7 +12,7 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 
 ## Scientific limitations that must remain explicit
 1. Registry matrices have reversed timestamps: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16 min 52.954 s.
-2. The case-level CSV contains expected-rule vs stored observed-rule conflicts for seven baseline-labelled and three tuned-labelled pattern cases. The matrix-specific raw Wazuh alert/archive records are absent from the available evidence. The paper therefore describes stored severity outcomes only; exact rule attribution and configuration chronology are unresolved.
+2. A literal comparison of the case-level CSV's own expected-rule and stored prior-review rule fields yields seven baseline-labelled and five tuned-labelled mismatches. The tuned P01/P02 expected-rule fields also conflict with the older narrative note; the original manifests are unavailable, so the conflict remains unresolved. The matrix-specific raw Wazuh alert/archive records are absent from the available evidence. The paper therefore describes stored severity outcomes only; exact rule attribution and configuration chronology are unresolved.
 3. Frozen aggregate CSVs cover 261 correlation records; later read-only audit found 271 valid records / 43,383 constituent events but did not regenerate the earlier CSVs.
 4. ATT&CK tags, especially T1105, are metadata associations rather than proof of successful technique execution.
 5. No independent ground-truth corpus or conventional detection metrics are available.
@@ -21,7 +21,7 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 ## Data and repository state
 - Author screenshot confirms published Zenodo v1.0.0 record at https://doi.org/10.5281/zenodo.25369085, with one displayed ZIP file named APT_Wazuh_Zenodo_PreDeposit_MIT_CC_BY4.zip (47.8 kB shown) and resource type Dataset.
 - The archive preview visibly contains README_ZENODO_PREDEPOSIT.md; this historical version should remain intact. A corrected successor must be a separate version, not an in-place alteration.
-- The exact v1.0.0 ZIP is not in the latest JISA working package inspected on 18 December 2026. The JISA-specific inner draft ZIP is not the Zenodo payload. The earlier repository statement that a v1.0.1 candidate ZIP is already prepared is not verified; no complete successor archive was found in the current workspace.
+- The exact v1.0.0 ZIP was recovered and matched the Zenodo screenshot's displayed MD5. A separate v1.0.1 draft successor ZIP has now been built from that verified source; it is unpublished and has no DOI. The JISA-specific inner draft ZIP remains a different archive and must not be uploaded as the Zenodo successor.
 - GitHub repository remains private. The branch jisa-zenodo-release-audit-2026-12-18 contains the documentation corrections for review; do not make the repository public as part of this step.
 
 ## Remaining before submission
