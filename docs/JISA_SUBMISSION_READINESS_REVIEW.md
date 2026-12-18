@@ -19,14 +19,14 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 
 ## Zenodo and data citation state
 - Published v1.0.0: https://doi.org/10.5281/zenodo.25369085.
-- Published v1.0.1: https://doi.org/10.5281/zenodo.25391972. The exact uploaded ZIP contains outdated draft/unpublished wording in README/CFF/release notes. Do not alter its published files in place.
-- Corrected v1.0.2 candidate: prepared locally, SHA-256 baf114ed22a547b6438384418357f3cd2dae2ba1f923905c1b2285349fe4b13c; not yet published and has no DOI.
-- Keep the manuscript citation at v1.0.0 until v1.0.2 is published and its version DOI is checked. Then update the manuscript citation to that exact version.
-- Keep GitHub private; a documentation-only review PR remains open.
+- Published v1.0.1: https://doi.org/10.5281/zenodo.25391972.
+- The owner confirmed that the minor file correction was published through the unlocked files workflow. It retained version 1.0.1 and the same DOI.
+- The corrected archive SHA-256 is `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`; 37/37 internal manifest checks passed.
+- The manuscript Data Availability statement now cites v1.0.1. The currently served public Files panel was not independently retrieved after the owner's confirmation.
+- The GitHub repository remains private and its documentation review PR remains in draft.
 
 ## Remaining before submission
-- Publish and verify the corrected v1.0.2 archive, or explicitly decide to cite the preserved v1.0.0 record instead.
-- Check full Zenodo metadata, file list and public landing page after v1.0.2 publication.
+- Open the public v1.0.1 record once and confirm the corrected archive filename appears in the Files panel.
 - Confirm ORCID public affiliation/education and Editorial Manager association.
 - Check exact figure/graphical abstract/author-photo upload prompts in the live JISA portal.
 - Author approval of every scientific claim, reference, figure, portrait and declaration.
