@@ -39,7 +39,7 @@ These counts describe 261 correlation-engine records, not raw alerts, independen
 | `baseline_status`, `tuned_status` | Registry test operation status from each manifest. |
 | `outcome_evidence_note` | Evidence provenance/limitation note for the observed outcome. |
 
-**Important:** timestamps show that the tuned-labelled manifest run preceded the baseline-labelled run by about 16 minutes 52.954 seconds. Labels are configuration labels, not a verified chronological before/after sequence. Observed rules are also not identical to manifest expected rules for P03/P04/P09, which were observed under built-in rule 92301. See `REGISTRY_TUNING_EXPERIMENT.md`.
+**Important:** timestamps show that the tuned-labelled manifest run preceded the baseline-labelled run by about 16 minutes 52.954 seconds. Labels are configuration labels, not a verified chronological before/after sequence. A literal comparison of the CSV fields yields seven baseline-labelled and five tuned-labelled expected/stored-rule mismatches. The CSV expected-rule values for tuned P01/P02 also conflict with the older narrative note, and the original manifests plus matrix-specific primary Wazuh alert/archive records are unavailable. Do not treat stored observed-rule fields as independently verified or infer a causal tuning effect. See `REGISTRY_TUNING_EXPERIMENT.md` and `REGISTRY_RULE_ATTRIBUTION_AUDIT.md`.
 
 ## Resource observations
 
