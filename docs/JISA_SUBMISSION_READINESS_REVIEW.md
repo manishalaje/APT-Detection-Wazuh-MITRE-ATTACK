@@ -10,7 +10,9 @@ The evidence-reconciled working manuscript is 11 pages, editable Word and single
 
 A single-author CRediT statement has been drafted from the work described in the project. The author must verify each proposed role before submission.
 
-The author has clarified that the work was made as an academic mini-project, not as a grant-funded research project. The manuscript funding section now states: “This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The work was conducted as an academic mini-project.” This statement should be checked for any separate sponsorship or financial support. The competing-interest declaration remains unconfirmed.
+The author has clarified that the work was an academic mini-project, not a grant-funded research project. The manuscript states that it received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors and that it was conducted as an academic mini-project.
+
+The author has also confirmed no competing financial interests or personal relationships that could have appeared to influence the work. The corresponding statement is now included in the manuscript. The separate Elsevier Declaration Tool output remains to be generated and uploaded.
 
 The manuscript reports the two registry matrices as labelled observations and explicitly avoids a causal tuning claim. It distinguishes the 261-record frozen aggregates from the later 271-record audit and treats ATT&CK tags as metadata rather than proof of technique execution.
 
@@ -39,12 +41,12 @@ Official guide: https://www.sciencedirect.com/journal/journal-of-information-sec
 
 ## Administrative blockers
 - Author list is confirmed as single-author; proposed CRediT roles still need author verification.
-- Competing-interest declaration and Elsevier Declaration of Interest document remain outstanding.
-- Review author biography and provide passport-type photograph.
+- Generate and save the separate Elsevier Declaration Tool Word file.
+- Review author biography and provide passport-type author photograph.
 - Verify corresponding-author email and ORCID.
 - Select a licence for research software/data.
 - Create a public Zenodo deposit and insert the actual DOI.
 - Complete privacy/secrets and institutional-permission review before any public release.
 
 ## Recommended submission posture
-Treat the manuscript as a substantive working draft, not a ready-to-submit paper. The author count and funding statement are now updated, but competing-interest confirmation, author bio/photo, data deposit, final CRediT verification, citation review and the scientific-evidence limitations remain.
+Treat the manuscript as a substantive working draft, not a ready-to-submit paper. Funding and competing-interest statements are now present in the manuscript, but the separate declaration document, author bio/photo, data deposit, final CRediT verification, citation review and the scientific-evidence limitations remain.
