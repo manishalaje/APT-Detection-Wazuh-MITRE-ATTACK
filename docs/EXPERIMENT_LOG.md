@@ -68,7 +68,7 @@ A temporary configuration was applied using `Sysmon64.exe -c` after the original
 
 Under the temporary diagnostic configuration, a query of new Event ID 3 records returned **two UDP records** at 2026-12-17 22:50:07 local time:
 - Image: `svchost.exe`
-- Destination: `192.168.0.1`
+- Destination: `[private gateway address withheld in repository release copy]`
 - Destination port: `53`
 - Protocol: UDP
 
