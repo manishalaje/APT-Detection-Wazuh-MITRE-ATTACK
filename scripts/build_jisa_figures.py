@@ -121,6 +121,20 @@ def figure2():
     save(fig, "Figure_2_Registry_Severity")
 
 def figure3():
+    data = rows("suricata_rule_100102_alerts.csv")
+    data.sort(key=lambda r: int(r["records"]))
+    labels = [r["alert_description"] for r in data]
+    vals = [int(r["records"]) for r in data]
+    fig, ax = plt.subplots(figsize=(9.5, 5.7))
+    ax.barh(labels, vals)
+    ax.set_xlabel("Alert records")
+    ax.set_title("Composition of 380 rule-100102 Suricata alert records")
+    ax.grid(axis="x", alpha=.2)
+    fig.text(.5, .01, "Stream anomalies are not equivalent to confirmed intrusions.",
+             ha="center", fontsize=8, color="#8A3C2E")
+    save(fig, "Figure_3_Suricata_Composition")
+
+def figure4():
     data = rows("correlation_technique_occurrences.csv")
     data.sort(key=lambda r: int(r["correlated_record_occurrences"]), reverse=True)
     top = data[:10][::-1]
@@ -133,9 +147,9 @@ def figure3():
     ax.grid(axis="x", alpha=.2)
     fig.text(.5, .01, "Tag occurrences are not unique incidents or confirmed technique executions.",
              ha="center", fontsize=8, color="#8A3C2E")
-    save(fig, "Figure_3_ATTCK_Tag_Occurrences")
+    save(fig, "Figure_4_ATTCK_Tag_Occurrences")
 
-def figure4():
+def figure5():
     data = rows("t1105_rule_provenance_audit.csv")
     data.sort(key=lambda r: int(r["t1105_event_occurrences"]))
     labels = [r["rule_id"] for r in data]
@@ -147,21 +161,7 @@ def figure4():
     ax.grid(axis="x", alpha=.2)
     fig.text(.5, .01, "File-creation/compression tags dominate; not confirmed external transfers.",
              ha="center", fontsize=8, color="#8A3C2E")
-    save(fig, "Figure_4_T1105_Rule_Provenance")
-
-def figure5():
-    data = rows("suricata_rule_100102_alerts.csv")
-    data.sort(key=lambda r: int(r["records"]))
-    labels = [r["alert_description"] for r in data]
-    vals = [int(r["records"]) for r in data]
-    fig, ax = plt.subplots(figsize=(9.5, 5.7))
-    ax.barh(labels, vals)
-    ax.set_xlabel("Alert records")
-    ax.set_title("Composition of 380 rule-100102 Suricata alert records")
-    ax.grid(axis="x", alpha=.2)
-    fig.text(.5, .01, "Stream anomalies are not equivalent to confirmed intrusions.",
-             ha="center", fontsize=8, color="#8A3C2E")
-    save(fig, "Figure_5_Suricata_Composition")
+    save(fig, "Figure_5_T1105_Rule_Provenance")
 
 def figure6():
     data = rows("system_resource_observations.csv")
