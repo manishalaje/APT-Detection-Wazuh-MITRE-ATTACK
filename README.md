@@ -6,7 +6,9 @@ Research companion repository for a laboratory-based evaluation of endpoint and 
 
 A curated research-data and experimental-artifacts deposit is available on Zenodo:
 
-**DOI:** [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085)
+**Latest published version DOI (v1.0.1):** [10.5281/zenodo.25391972](https://doi.org/10.5281/zenodo.25391972)
+
+Earlier version v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). A v1.0.2 documentation-correction candidate is being prepared; cite it only after publication.
 
 The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the Zenodo record for the archived version and its exact file contents.
 
