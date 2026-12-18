@@ -6,11 +6,13 @@ The prototype is relevant to information-security research, but its evidence is 
 ## Current manuscript and author state
 The current working manuscript is 11 pages, editable Word and single-column. It has a 221-word abstract, six keywords and a separate five-bullet Highlights file within the character limit. The author has confirmed one author only: Manish A. M.
 
-The author confirms this was an academic mini-project rather than grant-funded research. A no-specific-grant funding statement is included. The author also confirms no competing financial interests or personal relationships that could have influenced the work. The author-supplied Elsevier Declaration of Interests Word file was visually checked and is included unchanged in the submission package.
+The author confirms this was an academic mini-project, not grant-funded research. The manuscript states that it received no specific grant. The author also confirms no competing financial interests or relationships that could influence the work. The generated Elsevier Declaration of Interests Word file was visually checked and is included unchanged in the working package.
 
-The manuscript includes a generative-AI disclosure. It records ChatGPT assistance with code development and troubleshooting during the project, analysis and organization of selected logs and evidence, and manuscript organization, initial drafting and language revision. It states that the author conducted the laboratory experiments and supplied the underlying records, and that the tool did not perform the experiments or independently generate measurements.
+The manuscript includes a generative-AI disclosure. It records ChatGPT assistance with code development/troubleshooting, selected evidence organization, and manuscript organization, initial drafting and language revision. The author performed the laboratory experiments and supplied the underlying records; ChatGPT did not perform the experiments or independently generate experimental measurements.
 
-The CRediT statement lists the author's roles as Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance. The author should verify all listed roles before submission.
+The CRediT statement lists Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. **The author has confirmed personally performing all listed roles.** Writing – original draft is not listed because the initial full manuscript draft was prepared with substantial ChatGPT assistance.
+
+A 35-word author biography has been checked; an author photograph remains outstanding.
 
 ## Scientific limitations
 1. Registry attribution remains unresolved: the tuned-labelled run predates the baseline-labelled run, and the exact historical XML loaded for each run is not established. Do not claim a causal tuning effect.
@@ -20,9 +22,8 @@ The CRediT statement lists the author's roles as Conceptualization, Methodology,
 5. Resource measurements have synchronization and CPU-accounting limitations.
 
 ## Remaining submission requirements
-- Verify each proposed CRediT role.
 - Verify corresponding-author email and ORCID.
-- Review author biography and provide an author photograph if required.
+- Supply an author photograph if required.
 - Upload the separate Elsevier Declaration of Interests Word file.
 - Verify all references, figures and scientific claims.
 - Complete privacy, rights and licence review before public release.
