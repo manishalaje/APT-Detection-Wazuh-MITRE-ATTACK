@@ -7,18 +7,18 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - Affiliation in manuscript: Department of Computer Science and Engineering, Acharya Institute of Technology, Bengaluru, India.
 - ORCID: 0009-0006-8567-4486. The author's account screenshot shows public name Manish A M; public education/affiliation and Editorial Manager association remain unchecked.
 - Manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements.
-- The manuscript Data Availability statement now cites the corrected v1.0.1 record: https://doi.org/10.5281/zenodo.25391972.
+- The manuscript Data Availability statement cites corrected Zenodo v1.0.1: https://doi.org/10.5281/zenodo.25391972.
 
 ## Current Zenodo version history
 - v1.0.0: https://doi.org/10.5281/zenodo.25369085.
 - v1.0.1: https://doi.org/10.5281/zenodo.25391972 (record: https://zenodo.org/records/25391972).
 - The v1.0.1 archive was corrected through Zenodo's unlocked published-file workflow. The owner confirmed publishing the file correction; the version label and DOI were retained.
 - Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`. ZIP integrity and 37/37 internal checksums passed during preparation.
-- The post-publication public Files panel was not independently retrieved by the verifier after the owner's confirmation; a final visual check remains advisable.
+- The public Files panel has not been independently re-fetched after the owner's confirmation; a final visual check remains advisable.
 
 ## Research limitations
 - Frozen correlation aggregates describe 261 records; a later audit found 271 records and 43,383 event objects but did not regenerate those tables.
-- Registry timestamps reverse the assumed baseline/tuned chronology. The CSV's literal expected/stored-rule mismatches are seven baseline-labelled and five tuned-labelled; the P01/P02 expected-rule values also conflict with the older narrative. Original source manifests and matrix-specific primary Wazuh alerts/archives are absent.
+- Registry chronology is reversed: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16m52.954s. The source case-level audit and manuscript report seven baseline-labelled and three tuned-labelled expected/stored-rule mismatches. The P01/P02 ExpectedRule fields also conflict with the earlier narrative. Original source manifests and matrix-specific primary Wazuh alerts/archives are unavailable, so case-level rule attribution and causal tuning effects remain unverified.
 - T1105 is largely inherited metadata, not proof of successful transfer.
 - Suricata stream anomalies are not confirmed intrusions.
 - Resource measurements retain synchronization and CPU-accounting limitations.
