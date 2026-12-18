@@ -62,3 +62,10 @@ This folder preserves the deployed script logic as transcribed from the provided
 A read-only audit of the live `incidents.jsonl` reported 271 valid records, zero malformed records, and 43,383 constituent event objects. The stored top-level timestamp field is `generated_at`; individual event timestamps are removed when the script constructs the output record. Thus, the generation-time range is available, but the exact original 600-second event windows cannot be reconstructed from this output alone. The audit found no mismatch between each record's stored rule-ID/technique sets and the corresponding sets recomputed from its constituent events, and no record failed the script's stored minimum correlation criteria.
 
 T1105 appeared in all 271 records, but rule-level inspection showed that most contributing records/events inherited that tag from built-in file-creation or compression rules. This is ATT&CK metadata prevalence, not proof of 271 ingress-tool-transfer executions. The original 261-record occurrence CSVs remain a frozen earlier snapshot and have not been regenerated from the 271-record live audit.
+
+
+## Figure generation
+
+- `build_jisa_figures.py` generates Figures 1–7 from the sanitized aggregate CSVs in `dataset/`.
+- Install Matplotlib and run `python scripts/build_jisa_figures.py` from the archive root.
+- Figure source-to-output mapping and interpretation boundaries are documented in `figures/FIGURE_GENERATION.md`.
