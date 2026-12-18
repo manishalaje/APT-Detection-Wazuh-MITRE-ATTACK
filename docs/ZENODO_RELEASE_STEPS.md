@@ -23,7 +23,7 @@ The currently inspected JISA submission package contains data_and_code/JISA_Zeno
 
 The previously used documentation statement that an exact byte-for-byte copy of the v1.0.0 ZIP is present at data_and_code/Zenodo_Archive_v1.0.0_DOI_10.5281_zenodo.25369085.zip is not supported by the contents of the latest working package inspected on 18 December 2026: that path/file is absent. The exact original archive has not yet been recovered into the current work area, and its checksum has not been independently compared.
 
-A separate file called APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip was mentioned in earlier notes, but that file was not present in the current workspace or the latest uploaded package when checked on 18 December 2026. Do not claim that a complete v1.0.1 successor archive is currently available.
+A separate APT_Wazuh_Zenodo_Companion_v1.0.1_DRAFT.zip candidate has now been built from the recovered source archive. Its SHA-256 is 11dbfcb0e7b43e472dc82b8ca981529e4a40407fb9e0be6d35d8950aca1dff95. It is unpublished and has no DOI. The candidate preserves the registry CSV and licence texts unchanged, adds explicit documentation of the unresolved P01/P02 expected-rule conflict, and has passed ZIP integrity and internal SHA-256 manifest checks. The record owner must review its exact contents and metadata before any upload.
 
 ## Required inputs before constructing a successor
 
