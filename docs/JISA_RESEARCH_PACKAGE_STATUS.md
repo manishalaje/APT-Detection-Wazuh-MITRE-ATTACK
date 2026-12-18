@@ -7,14 +7,14 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - Affiliation in manuscript: Department of Computer Science and Engineering, Acharya Institute of Technology, Bengaluru, India.
 - ORCID: 0009-0006-8567-4486. The author's account screenshot shows public name Manish A M; public education/affiliation and Editorial Manager association remain unchecked.
 - Manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements.
-- Current manuscript citation remains on the published v1.0.0 record until the corrected successor is published and reviewed.
+- The manuscript Data Availability statement now cites the corrected v1.0.1 record: https://doi.org/10.5281/zenodo.25391972.
 
 ## Current Zenodo version history
-- v1.0.0: https://doi.org/10.5281/zenodo.25369085
-- v1.0.1: https://doi.org/10.5281/zenodo.25391972 (record URL supplied by the owner after publication).
-- A review of the exact v1.0.1 ZIP found outdated draft/unpublished wording in its internal README, CFF and release notes. The published record remains preserved; its uploaded files cannot be edited in place.
-- A v1.0.2 documentation-correction candidate has been prepared locally. It has no DOI until publication. Its SHA-256 is baf114ed22a547b6438384418357f3cd2dae2ba1f923905c1b2285349fe4b13c.
-- Do not cite the v1.0.2 candidate as published. Update the manuscript only after its version DOI is visible on the Zenodo record.
+- v1.0.0: https://doi.org/10.5281/zenodo.25369085.
+- v1.0.1: https://doi.org/10.5281/zenodo.25391972 (record: https://zenodo.org/records/25391972).
+- The v1.0.1 archive was corrected through Zenodo's unlocked published-file workflow. The owner confirmed publishing the file correction; the version label and DOI were retained.
+- Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`. ZIP integrity and 37/37 internal checksums passed during preparation.
+- The post-publication public Files panel was not independently retrieved by the verifier after the owner's confirmation; a final visual check remains advisable.
 
 ## Research limitations
 - Frozen correlation aggregates describe 261 records; a later audit found 271 records and 43,383 event objects but did not regenerate those tables.
