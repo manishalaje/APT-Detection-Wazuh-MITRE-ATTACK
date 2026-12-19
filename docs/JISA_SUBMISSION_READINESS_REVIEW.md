@@ -44,10 +44,12 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 
 - Repository: private. PR #1: open and draft; not merged.
 - Copyright and dual-license scope files are present on the PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research materials, with third-party exclusions.
-- Third-party notices were added for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh and Suricata.
-- A pattern scan of the 52 current tracked files found no matches for the specified obvious token, key, user-path, email, SID or RFC1918-address patterns.
-- The 198-entry branch history was enumerated and selected early-upload/configuration diffs were inspected, but the full history has not been exhaustively scanned. A full-history Gitleaks or TruffleHog scan of every branch and tag is still required before public visibility.
-- Confirm project authorship/licence provenance for every custom script, XML file and rule before public distribution. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
+- Third-party notices are present for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh and Suricata.
+- The targeted pattern scan of all 57 current tracked files found no matches for the specified private-key, token, credential-assignment, email, user-path, SID or RFC1918-address patterns.
+- On 19 December 2026, Gitleaks 8.30.1 scanned 219 commits reachable from the fetched refs using `--log-opts="--all"`; the terminal reported approximately 367,297 bytes scanned and no leaks found. The owner kept the redacted JSON report locally.
+- The owner confirmed that the project-original scripts, XML/configuration, rules, research documents, figures and experiment data were created by them with AI assistance. This is an owner attestation; it does not independently establish provenance for any copied snippet or third-party item.
+- The GitHub connector found no PR conversation comments and no `pull_request` workflow runs for the current PR head commit. A complete audit of all Actions logs/artifacts, releases/assets, tags and uploaded attachments remains outstanding. The experiment log also contains a hardware/OS/software fingerprint that the owner should decide whether to expose.
+- Do not merge or make the repository public until the residual hosted-surface checks and the owner's final privacy/file-by-file review are complete. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
 
 ## Remaining before journal submission
 
