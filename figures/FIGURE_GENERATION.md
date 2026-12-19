@@ -18,4 +18,4 @@ The script reads the sanitized CSV files in `dataset/`, including `registry_repe
 6. `Figure_6_System_Resources` — short baseline/connected VM resource observations.
 7. `Figure_7_Process_CPU` — detection-repeat process CPU observations; baseline process CPU is withheld.
 
-All results figures include interpretation notes. ATT&CK tags are not confirmed technique executions; Suricata stream anomalies are not confirmed intrusions; the registry comparison is not causal; resource charts are not an overhead benchmark. The charts are derived summaries, not raw event evidence.
+All results figures include interpretation notes. ATT&CK tags are not confirmed technique executions; Suricata stream anomalies are not confirmed intrusions; the older 15 December manifest-labelled registry comparison is not causal. Figure 2 reports the later five-batch synthetic threshold-classification repeatability results only, not field false-positive rates or real-world APT accuracy. Resource charts are not an overhead benchmark. The charts are derived summaries, not raw event evidence.
