@@ -43,6 +43,10 @@ Sanitized T1105 rule-provenance and Suricata alert-composition tables are mainta
 - Record system-resource observations under normal and detection observation windows.
 - Keep response human-in-the-loop; this project does not claim autonomous containment or automatic host remediation.
 
+## Registry repeatability result
+
+A five-batch synthetic registry severity experiment (PILOT and R01-R04) completed on one Windows endpoint. It contains 100 executions under each of the baseline and tuned configurations. At a Wazuh level >=6 threshold, synthetic threshold-classification precision/recall/F1 were 0.5000/1.0000/0.6667 for baseline and 1.0000/1.0000/1.0000 for tuned. Rule 100210-only recall was 0.7000 in both configurations. These metrics apply only to constructed registry-string cases and are not real-world APT detection accuracy or a field false-positive rate. See [the protocol and results note](dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md) and the derived CSV summaries in `dataset/`.
+
 ## Laboratory overview
 
 The research environment used a Windows 11 endpoint with Sysmon and the Wazuh agent, and an Ubuntu Server virtual machine hosting Wazuh components. Suricata network alerts, Wazuh rules, and Python-based correlation/reporting were used during the experiments. The deployed lab used Wazuh 4.14.10; see `docs/EXPERIMENT_LOG.md` for environment notes and remaining version fields to verify.
