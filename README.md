@@ -20,6 +20,9 @@ The following working documents record the research gap, evidence limitations an
 
 - [Literature review and contribution positioning](docs/LITERATURE_REVIEW_AND_GAP.md)
 - [Final experimental evidence closure plan](docs/FINAL_EXPERIMENTAL_EVIDENCE_CLOSURE_PLAN.md)
+- [Five-batch registry repeatability protocol and results](dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md)
+- [Public-release security audit](docs/PUBLIC_RELEASE_SECURITY_AUDIT.md)
+- [Third-party notices and provenance boundaries](docs/THIRD_PARTY_NOTICES.md)
 - [JISA submission readiness review](docs/JISA_SUBMISSION_READINESS_REVIEW.md)
 - [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
 - [AI-use disclosure and CRediT contribution record](docs/AI_USE_AND_CREDIT_NOTE.md)
@@ -36,7 +39,7 @@ Sanitized T1105 rule-provenance and Suricata alert-composition tables are mainta
 - Evaluate selected Wazuh detections using Windows endpoint telemetry and Sysmon.
 - Examine selected network alerts collected through Suricata.
 - Map relevant detection rules to MITRE ATT&CK techniques.
-- Evaluate a controlled registry-persistence severity-tuning experiment.
+- Evaluate severity calibration across five repeated batches of a synthetic registry-persistence test set; interpret results only within that constructed test.
 - Record system-resource observations under normal and detection observation windows.
 - Keep response human-in-the-loop; this project does not claim autonomous containment or automatic host remediation.
 
@@ -95,7 +98,7 @@ Copyright (c) 2026 Manish A. M. for project-authored materials, except where a f
 
 This repository uses a documented dual-license approach: MIT for project-authored code and configuration, and CC BY 4.0 for project-authored research data and documentation. The file-by-file scope, third-party exclusions, and reuse conditions are described in [LICENSES.md](LICENSES.md). See [LICENSE-MIT.txt](LICENSE-MIT.txt) and [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) for the respective terms. These notices do not relicense Wazuh, Sysmon, MITRE ATT&CK, Microsoft documentation, Suricata, or other third-party material.
 
-The repository remains private while the public-release review is in progress. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
+The repository remains private while the public-release review is in progress. The current-file pattern scan is not a full-history secret scan; see `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md`. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
 
 ## Citation
 
