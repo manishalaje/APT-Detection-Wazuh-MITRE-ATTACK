@@ -1,4 +1,4 @@
-# Zenodo version history and v1.0.1 in-place correction — 18 December 2026
+# Zenodo version history and v1.0.2 publication — 19 December 2026
 
 ## Published version 1.0.0
 Record: https://zenodo.org/records/25369085  
@@ -33,8 +33,21 @@ The exact initial v1.0.1 archive is retained locally as an audit artifact. It is
 The JISA manuscript Data Availability statement now cites the corrected, existing v1.0.1 record DOI:
 https://doi.org/10.5281/zenodo.25391972
 
+## Published version 1.0.2 — 19 December 2026
+Record: https://zenodo.org/records/25412481  
+Version DOI: https://doi.org/10.5281/zenodo.25412481  
+Concept DOI: https://doi.org/10.5281/zenodo.25369084
+
+The owner supplied the published Zenodo record page confirming version 1.0.2, publication date 19 December 2026, the ORCID-linked creator, the updated description, and two files (57.9 kB total).
+
+Files shown on the published record:
+- `APT_Wazuh_Zenodo_Companion_v1.0.1_CORRECTED.zip` — 51.10 kB; MD5 `dc7e0cf96ab6194f6d7b923710628ac3`.
+- `APT_Wazuh_Registry_Repeatability_Summary_Supplement_v1.0.2_TO_ADD.zip` — 6.76 kB; MD5 `de6c66845b745fdc4838648d6640a946`.
+
+The release description explains that the supplement contains the five-batch registry-severity summaries and protocol, excludes the older exploratory 15 December matrices because their provenance could not be fully verified, and states the synthetic-label, ATT&CK-metadata, resource-measurement and correlation-aggregate limitations. The public filename retains the internal `_TO_ADD` suffix; no further version was created solely to rename the file.
+
 ## Repository status
-No additional Zenodo version was created. The GitHub repository remains private and the documentation review PR remains a draft pending alignment and author review.
+The GitHub repository remains private. PR #1 has merged. The repository's README, citation metadata and JISA tracking documents are being aligned with v1.0.2; this documentation update does not change repository visibility or publish a GitHub Release.
 
 ## Official guidance
 - Modify files after publication: https://help.zenodo.org/docs/deposit/manage-files/
