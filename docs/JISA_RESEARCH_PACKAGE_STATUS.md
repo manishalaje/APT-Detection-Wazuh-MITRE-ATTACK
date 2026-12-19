@@ -1,6 +1,6 @@
 # JISA research package status — 19 December 2026
 
-The GitHub repository remains **private and in preparation**. It is not a completed public reproducibility release.
+The GitHub repository is **public** as of 19 December 2026. It is a public research companion, not a claim of complete independent reproducibility or external validation. The versioned Zenodo deposit remains a separately archived research-data release.
 
 ## Author and manuscript status
 - Single author: Manish A. M.
@@ -42,17 +42,17 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - No real-world ground-truth corpus, public malware benchmark, multi-host evaluation, or field false-positive-rate measurement is available. Precision/recall/F1 are reported only for the constructed synthetic registry-string test set.
 
 ## Release gate
-Keep GitHub private until privacy, source provenance, licence scope, checksums and all supporting documents are reviewed. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
+The repository was made public on 19 December 2026 after the release review described below. Continue maintaining privacy, provenance, licence-scope and checksum controls as the repository evolves. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
 
 
-## GitHub public-release review (19 December 2026; updated after scan)
+## GitHub public-release review (19 December 2026; post-publication status)
 
 - Copyright and dual-license notices are included on the private PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
 - The branch includes the five-batch registry repeatability methodology and derived batch/aggregate summaries. The 200-row per-marker CSV remains in the separately checksum-verified local evidence archive.
 - The targeted current-tree pattern scan found no matches in all 57 tracked file blobs reviewed.
-- The final pre-merge Gitleaks 8.30.1 result, exact scanned commit SHA, commit count and output are recorded in PR #1. It covers commits reachable from the refs fetched for that exact SHA; any subsequent branch movement requires a fresh scan.
+- A subsequent full-history Gitleaks 8.30.1 workflow ran on the public `main` branch at commit `bae8e974351d2fe69e825d7c8a3184bbfb9b0051`. It scanned 254 commits (approximately 478.13 KB) and completed successfully with no leaks found. Run: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50517829462. This result covers the history scanned by that run; later commits require a fresh scan.
 - The owner attested that all project-original scripts, XML/configuration, rules, research documentation, figures and experiment data were created by them with AI assistance. This remains an owner attestation; third-party notices and license boundaries still apply.
-- The GitHub inventory returned exactly two branches, no tags, no releases, zero Actions runs and zero Actions artifacts. The `.github` directory is absent from the audited branch.
+- The earlier pre-publication inventory is historical and is superseded in part by the current public `main` branch, which now includes `.github/workflows/gitleaks-history.yml` and the successful full-history scan run linked above. The existence of a tag or GitHub Release has not yet been verified in this update.
 - PR #1 has zero conversation comments, review submissions and review threads; no separate repository issues or attachment links in the PR discussion were identified.
 - The experiment log now omits exact CPU model, core counts and precise memory reading while retaining OS build/architecture, approximate 16 GiB RAM and relevant Sysmon/Wazuh versions.
-- PR #1 is the associated change-review and scan record; its live merge state is maintained by GitHub. The repository remains private. A merge does not make it public, and public visibility requires a separate explicit release decision.
+- PR #1 is the associated change-review and scan record; its live merge state is maintained by GitHub. The repository was subsequently made public; the historical PR/branch observations above describe the review stage and should not be interpreted as the current visibility state.
