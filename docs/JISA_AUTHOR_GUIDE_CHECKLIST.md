@@ -1,4 +1,6 @@
-# JISA author checklist — 19 December 2026
+# JISA author preparation checklist — historical snapshot (19 December 2026)
+
+**Important:** this is a record of the preparation state reported at the time, not independent proof that every listed file was uploaded or retained in the final Editorial Manager submission. The GitHub v1.0.2 release notes subsequently state that the manuscript was submitted. Use [POST_SUBMISSION_VERIFICATION.md](POST_SUBMISSION_VERIFICATION.md) to reconcile the portal record and exact submitted files.
 
 ## Working manuscript and author files
 - Manuscript: 13 pages, editable Word, single-column; abstract 212 words; six English keywords.
@@ -21,11 +23,11 @@ Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validatio
 - Historical v1.0.1 DOI: https://doi.org/10.5281/zenodo.25391972; v1.0.0 DOI: https://doi.org/10.5281/zenodo.25369085.
 - The final manuscript Data Availability statement should cite v1.0.2: https://doi.org/10.5281/zenodo.25412481.
 
-## Outstanding before submission
-1. Confirm the published v1.0.2 public record lists both the original companion archive and the repeatability supplement.
+## Items to verify against the submitted Editorial Manager record
+1. Confirm the live v1.0.2 Zenodo record and its two files against the version DOI.
 2. Confirm ORCID public affiliation and Editorial Manager association.
-3. Confirm exact live Editorial Manager upload prompts for figures, graphical abstract and author photograph.
-4. Author approval of scientific claims, references, figures, photo and declarations.
-5. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
+3. Compare the Editorial Manager file inventory with the prepared title page, highlights, biography, portrait, Figures 1-7, graphical abstract and declarations.
+4. Download the journal-built PDF and confirm that its figures, tables, references and metadata match the author-approved source.
+5. Preserve the manuscript number, status date and confirmation email. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors
