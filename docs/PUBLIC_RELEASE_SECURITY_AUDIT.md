@@ -1,7 +1,7 @@
 # Public-release security and privacy audit
 
 Audit date: 19 December 2026 (updated after full-history scan)  
-Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of review.
+Target: public repository `manishalaje/APT-Detection-Wazuh-MITRE-ATTACK`, `main` branch. The earlier private-branch review below is retained as historical evidence where explicitly stated.
 
 ## Current tracked tree
 
@@ -12,13 +12,13 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 
 ## Full Git-history scan
 
-- On 19 December 2026, the repository owner ran Gitleaks **8.30.1** from the Windows clone after fetching remote refs and tags with `git fetch origin --prune --tags`.
-- The final pre-merge scan's exact PR head SHA, commit count, approximate bytes scanned, elapsed time and result are recorded in the PR #1 description. Gitleaks was run with `--log-opts="--all"`, covering commits reachable from the locally fetched refs.
-- Treat that result as current only when the recorded scanned SHA matches the PR head being considered for merge. Any branch movement after the recorded scan requires another full-history pass. The scan report was saved locally and was not uploaded.
-- A clean Gitleaks result is not a guarantee that every possible secret or sensitive item is absent. Investigate any findings and rotate any credential ever committed, even if later removed.
+- On 19 December 2026, a GitHub Actions full-history Gitleaks workflow ran against the public `main` branch at commit `bae8e974351d2fe69e825d7c8a3184bbfb9b0051`.
+- The run completed successfully and scanned 254 commits (approximately 478.13 KB), reporting **no leaks found**.
+- Workflow run: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50517829462.
+- The result applies to the history included in that run. Any later commits or history changes require another full-history scan. This is a secret scan, not a comprehensive privacy or legal review.
 - A clean Gitleaks result is not a guarantee that every possible secret or sensitive item is absent. Investigate any findings and rotate any credential ever committed, even if later removed.
 
-Command used for the completed 229-commit scan:
+The earlier local command used during the pre-publication review was:
 
 ```powershell
 $gitleaks = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\gitleaks.exe"
@@ -33,12 +33,9 @@ On 19 December 2026, the repository owner confirmed that the project materials r
 
 Checked on 19 December 2026 through the connected GitHub repository interface:
 
-- Branches: exactly two — `main` and `jisa-zenodo-release-audit-2026-12-18`.
-- Tags: none returned by the Git refs endpoint.
-- GitHub Releases: none.
-- GitHub Actions workflow runs: 0 repository-wide.
-- GitHub Actions artifacts: 0 repository-wide.
-- The `.github` directory was not present on the audited branch, and no workflow runs or artifacts were returned.
+- The earlier pre-publication inventory reported two branches, no tags or releases, zero Actions runs/artifacts, and no `.github` directory on the audited branch. These are historical findings and are no longer a current inventory after the public `main` branch gained a Gitleaks workflow and run.
+- Current verified item: `.github/workflows/gitleaks-history.yml` exists on `main`; its full-history run completed successfully at the URL above.
+- Tags and GitHub Releases have not been rechecked as part of this post-publication update.
 - Repository issues: the only issue entry was PR #1; no separate issue records were listed.
 - PR #1 conversation comments: 0; review submissions: 0; review threads: 0.
 - No attachment links were identified in the PR body or discussion. Because the discussion is empty and no releases/artifacts exist, no GitHub-hosted attachment was surfaced in the reviewed repository areas. This is not a claim about files stored outside the repository or in unrelated external services.
@@ -55,4 +52,4 @@ The exact processor model, physical/logical core counts, and precise Windows-rep
 
 ## Decision
 
-The targeted current-tree pattern scan passed for the 57 tracked files and the full-history Gitleaks result is recorded in the associated PR #1 description with its exact scanned SHA and scope. The owner has provided a source-provenance attestation, which is not independent forensic or legal verification. The repository-wide Actions/releases/tags/branches and PR discussion inventory returned no artifacts, runs, releases, tags, comments or review threads, with two branches present. The endpoint processor model and exact core counts have been removed from the experiment log. Keep the repository private unless and until a separate public-release decision is made; merging this documentation PR does not change repository visibility.
+The targeted current-tree pattern scan passed for the 57 tracked files at the time of the pre-publication review. The later full-history Gitleaks workflow on public `main` scanned 254 commits and reported no leaks. The owner has provided a source-provenance attestation, which is not independent forensic or legal verification. The endpoint processor model and exact core counts have been removed from the experiment log. The repository is now public; continue periodic content and history reviews, and rerun secret scanning after subsequent changes. Neither scan result guarantees the absence of all sensitive material.
