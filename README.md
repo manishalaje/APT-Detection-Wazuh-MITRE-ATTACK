@@ -89,9 +89,13 @@ Do not claim that results are independently reproducible until the necessary scr
 
 This repository is intended for defensive security research in an isolated, authorized lab. Use synthetic or sanitized indicators and test systems that you own or are explicitly authorized to assess. Review rules before deployment: custom detections may generate false positives and should not be treated as blocking or remediation controls.
 
-## Licensing
+## Licensing and copyright
 
-The Zenodo archive includes separate MIT and CC BY 4.0 license files, with their intended scopes explained in `LICENSES.md` inside the deposit. Consult those files before reusing archived material. This GitHub repository remains private and under preparation; do not assume that its visibility or the Zenodo record grants rights beyond the stated licenses.
+Copyright (c) 2026 Manish A. M. for project-authored materials, except where a file or section identifies a different rights holder or license.
+
+This repository uses a documented dual-license approach: MIT for project-authored code and configuration, and CC BY 4.0 for project-authored research data and documentation. The file-by-file scope, third-party exclusions, and reuse conditions are described in [LICENSES.md](LICENSES.md). See [LICENSE-MIT.txt](LICENSE-MIT.txt) and [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) for the respective terms. These notices do not relicense Wazuh, Sysmon, MITRE ATT&CK, Microsoft documentation, Suricata, or other third-party material.
+
+The repository remains private while the public-release review is in progress. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
 
 ## Citation
 
