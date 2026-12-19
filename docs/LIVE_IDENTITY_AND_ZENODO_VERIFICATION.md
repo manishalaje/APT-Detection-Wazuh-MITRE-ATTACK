@@ -37,4 +37,4 @@
 ## Manuscript citation
 The current dataset citation for the JISA submission should use the v1.0.2 version DOI: https://doi.org/10.5281/zenodo.25412481. The concept DOI https://doi.org/10.5281/zenodo.25369084 resolves across versions.
 
-The GitHub repository remains private. PR #1 is merged; merging did not change repository visibility. Public visibility remains a separate decision requiring a separate release review and explicit authorization.
+The GitHub repository was made public on 19 December 2026. This visibility status is separate from Zenodo publication and from JISA manuscript acceptance. The public repository's full-history Gitleaks workflow completed successfully on the same date; see the security audit document for the run link and scope.
