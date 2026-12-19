@@ -9,9 +9,9 @@ python -m pip install matplotlib
 python scripts/build_jisa_figures.py
 ```
 
-The script generates:
+The script reads the sanitized CSV files in `dataset/`, including `registry_repeatability_aggregate_metrics.csv` for Figure 2. The script generates:
 1. `Figure_1_Architecture` — explanatory architecture/workflow.
-2. `Figure_2_Registry_Severity` — descriptive severity distribution for the two labelled registry matrices; manifest chronology and rule-attribution limitations apply.
+2. `Figure_2_Registry_Severity` — five-batch synthetic registry repeatability results, showing high-level alert counts by synthetic class and the corresponding precision/recall/F1 metrics. This is a synthetic threshold-classification summary, not a field false-positive-rate or real-world detection-accuracy chart.
 3. `Figure_3_Suricata_Composition` — descriptions of 380 rule-100102 Suricata records.
 4. `Figure_4_ATTCK_Tag_Occurrences` — top technique-tag occurrences from the frozen 261-record CSV snapshot.
 5. `Figure_5_T1105_Rule_Provenance` — rule-level T1105-tagged event occurrences from the later 271-record audit.
