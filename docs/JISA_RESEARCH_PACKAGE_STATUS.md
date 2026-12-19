@@ -7,7 +7,7 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - Affiliation in manuscript: Department of Computer Science and Engineering, Acharya Institute of Technology, Bengaluru, India.
 - ORCID: 0009-0006-8567-4486. The author's account screenshot shows public name Manish A M; public education/affiliation and Editorial Manager association remain unchecked.
 - Manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements.
-- The manuscript Data Availability statement cites corrected Zenodo v1.0.1: https://doi.org/10.5281/zenodo.25391972.
+- The latest dataset release is Zenodo v1.0.2: https://doi.org/10.5281/zenodo.25412481. Ensure the final manuscript Data Availability statement cites this version-specific DOI (or the concept DOI when a latest-version link is preferred).
 
 ## Current Zenodo version history
 - v1.0.0: https://doi.org/10.5281/zenodo.25369085.
@@ -15,6 +15,15 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - The v1.0.1 archive was corrected through Zenodo's unlocked published-file workflow. The owner confirmed publishing the file correction; the version label and DOI were retained.
 - Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`. ZIP integrity and 37/37 internal checksums passed during preparation.
 - The owner later confirmed that the corrected filename appeared in the public Zenodo Files panel. This confirmation is recorded separately from an independent API retrieval of the public file list, which has not been performed.
+
+## Published Zenodo v1.0.2 release (19 December 2026)
+- Record: https://zenodo.org/records/25412481.
+- Version DOI: https://doi.org/10.5281/zenodo.25412481.
+- Concept DOI: https://doi.org/10.5281/zenodo.25369084.
+- The owner supplied the published record page showing version 1.0.2, publication date 19 December 2026, the ORCID-linked creator, the updated description, and both files uploaded successfully.
+- The release retains `APT_Wazuh_Zenodo_Companion_v1.0.1_CORRECTED.zip` (MD5 `dc7e0cf96ab6194f6d7b923710628ac3`) and adds `APT_Wazuh_Registry_Repeatability_Summary_Supplement_v1.0.2_TO_ADD.zip` (MD5 `de6c66845b745fdc4838648d6640a946`).
+- The supplement contains the five-batch PILOT/R01-R04 batch and aggregate summary metrics, protocol, and limitations. The older exploratory 15 December registry matrices remain excluded because their provenance could not be fully verified; they are not used in the current manuscript, figures, metrics, or v1.0.2 supplement.
+- The ORCID shown on the record is `0009-0006-8567-4486`. Public affiliation/education and Editorial Manager association remain separate checks.
 
 ## Five-batch registry repeatability follow-up (18 December 2026)
 - Completed five batches (PILOT, R01-R04) for each of baseline and tuned configurations: 100 executions/configuration, 200 total configuration-specific observations on one Windows endpoint.
