@@ -36,9 +36,12 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 
 - Published v1.0.0: https://doi.org/10.5281/zenodo.25369085.
 - Published v1.0.1: https://doi.org/10.5281/zenodo.25391972.
-- The owner completed the v1.0.1 in-place published-file correction without changing the version or DOI. The owner later confirmed that the corrected filename appeared in the public Files panel; this was not independently re-fetched by the repository connector.
-- Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`; ZIP integrity and 37/37 internal checksums passed during preparation.
-- The manuscript Data Availability statement cites v1.0.1. The 19 December registry repeatability archive is separate and has not been added to Zenodo v1.0.1 or assigned a DOI.
+- **Latest published v1.0.2 (19 December 2026):** https://doi.org/10.5281/zenodo.25412481 (record: https://zenodo.org/records/25412481).
+- **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25369084.
+- The owner supplied the public v1.0.2 record content, which shows the updated description and two published files: the corrected v1.0.1 companion archive (MD5 `dc7e0cf96ab6194f6d7b923710628ac3`) and the v1.0.2 registry repeatability supplement (MD5 `de6c66845b745fdc4838648d6640a946`).
+- The supplement contains the five-batch PILOT/R01-R04 summary metrics, protocol and limitations. It does not contain the older exploratory 15 December matrices, which remain excluded because their provenance was not fully verified.
+- The manuscript Data Availability statement and any repository citations in the submission package must identify v1.0.2: https://doi.org/10.5281/zenodo.25412481. Use the concept DOI only when a latest-version-across-releases link is intended.
+- The previously corrected companion archive's SHA-256 remains `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`; its ZIP integrity and 37/37 internal checksum checks passed during preparation.
 
 ## GitHub privacy, licensing and public-release gate
 
@@ -60,6 +63,6 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 - Review the Editorial Manager merged proof PDF and metadata before clicking Submit.
 - Author approval of every scientific claim, reference, figure, portrait and declaration.
 - Keep the older 15 December registry caveat distinct from the newer repeated experiment.
-- Do not cite the new repeatability files as part of Zenodo v1.0.1.
+- Cite the complete v1.0.2 release when referring to the current dataset; do not describe the supplement as part of v1.0.1.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors
