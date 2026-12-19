@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this repository or its archived research companion, please cite the Zenodo record."
+message: "If you use this repository or its archived research companion, please cite the latest Zenodo record. The version DOI below identifies v1.0.2; the concept DOI identifies the record across versions."
 title: "APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts"
 authors:
   - family-names: "Manish"
     given-names: "A. M."
     orcid: "https://orcid.org/0009-0006-8567-4486"
-version: 1.0.1
-doi: "10.5281/zenodo.25391972"
-date-released: 2026-12-18
+version: 1.0.2
+doi: "10.5281/zenodo.25412481"
+date-released: 2026-12-19
