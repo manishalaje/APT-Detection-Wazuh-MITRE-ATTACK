@@ -18,7 +18,16 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 
 ## Outstanding public-release gate
 
-Before changing repository visibility to public, run a dedicated full-history scanner against a fresh clone of the complete repository, including all branches and tags. Recommended options include Gitleaks or TruffleHog in Git-history mode. Review every finding manually; rotate any credential that was ever committed, even if it was later removed. If sensitive content is found in history, use a reviewed history rewrite and coordinate the force-push before public release.
+Before changing repository visibility to public, run a dedicated full-history scanner against a fresh clone of the complete repository, including all branches and tags. Gitleaks documents a Git-history scan using its `git` command and `--log-opts` flag ([official usage](https://github.com/gitleaks/gitleaks#git)). After installing Gitleaks and authenticating to GitHub for this private repository, run the following in PowerShell:
+
+```powershell
+git clone https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK.git
+Set-Location .\APT-Detection-Wazuh-MITRE-ATTACK
+git fetch --all --tags --prune
+gitleaks git -v --redact --log-opts="--all" --report-format=json --report-path="gitleaks-full-history-report.json" .
+```
+
+The `--all` Git log option is intended to include all locally fetched refs, not just the checked-out branch. Confirm the scan completed across the fetched refs and inspect the redacted report locally. Review every finding manually; rotate any credential that was ever committed, even if it was later removed. If sensitive content is found in history, use a reviewed history rewrite and coordinate the force-push before public release. Do not upload a report containing unredacted secrets.
 
 Also inspect GitHub Actions logs/artifacts, release assets, tags, branches, issue/PR comments and uploaded attachments. The current-tree scan does not cover these locations.
 
