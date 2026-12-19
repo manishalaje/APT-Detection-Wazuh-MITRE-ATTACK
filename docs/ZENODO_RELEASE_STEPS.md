@@ -47,7 +47,7 @@ Files shown on the published record:
 The release description explains that the supplement contains the five-batch registry-severity summaries and protocol, excludes the older exploratory 15 December matrices because their provenance could not be fully verified, and states the synthetic-label, ATT&CK-metadata, resource-measurement and correlation-aggregate limitations. The public filename retains the internal `_TO_ADD` suffix; no further version was created solely to rename the file.
 
 ## Repository status
-The GitHub repository remains private. PR #1 has merged. The repository's README, citation metadata and JISA tracking documents are being aligned with v1.0.2; this documentation update does not change repository visibility or publish a GitHub Release.
+The GitHub repository remains private. PR #1 has merged. The README, CITATION.cff, JISA research-status/readiness records, live identity log, Zenodo release log and author checklist have been updated on `main` to identify v1.0.2 as the latest published dataset release. These documentation commits do not change repository visibility or publish a GitHub Release.
 
 ## Official guidance
 - Modify files after publication: https://help.zenodo.org/docs/deposit/manage-files/
