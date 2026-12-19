@@ -6,8 +6,8 @@ This file must be completed from the original experiment notes and logs before p
 
 ### Windows endpoint
 
-- Endpoint OS: Microsoft Windows 11 Home Single Language, version 10.0.26300, build 26300, 64-bit.
-- Endpoint hardware: AMD Ryzen 7 7735HS; 8 physical cores and 16 logical processors; 15,985,756 KiB total visible memory reported by Windows (approximately 15.24 GiB).
+- Endpoint OS: Microsoft Windows 11, version 10.0.26300 (build 26300), 64-bit.
+- Endpoint hardware: x86-64 laptop with approximately 16 GiB of visible memory. The processor make/model and exact physical/logical core counts are omitted from this public copy because they are not required to interpret the reported detection experiments.
 - Endpoint telemetry: Sysmon64 and Wazuh agent. Both Windows services were observed running and configured for automatic startup in the verification session.
 - Wazuh Agent: installed-software display version 4.14.10; service name `WazuhSvc`, executable path `C:\\Program Files (x86)\\ossec-agent\\wazuh-agent.exe`.
 - Sysmon: service name `Sysmon64`, running and configured for automatic startup; executable file version/product version `15.22`. SHA-256 of `C:\\Windows\\Sysmon64.exe`: `83D31F2478DC6716CFDBF69E5C384BF043072B5F0D8D7B2EEA365F709FDA4352`. Sysmon did not appear in the queried installed-software registry entries.
