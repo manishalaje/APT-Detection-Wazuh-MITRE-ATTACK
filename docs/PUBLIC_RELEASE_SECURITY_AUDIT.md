@@ -5,14 +5,14 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 
 ## Current tracked tree
 
-- The Git tree contained 61 entries (directories and files); 52 tracked file blobs were reviewed.
-- Current file contents were checked with pattern scans for private-key headers, common GitHub/AWS token formats, credential assignments, email addresses, Windows user-profile paths, Linux home-directory paths, RFC1918 IPv4 addresses, and Windows SIDs.
-- No matches were found for those specific patterns in the current tracked files.
+- The current Git tree contains 66 entries (directories and files), including 57 tracked file blobs.
+- All 57 current tracked file contents were checked after the repeatability and license updates with pattern scans for private-key headers, common GitHub/AWS token formats, credential assignments, email addresses, Windows user-profile paths, Linux home-directory paths, RFC1918 IPv4 addresses, and Windows SIDs.
+- No matches were found for those specific patterns in the current tracked files. This is a targeted pattern scan, not proof that every possible secret or sensitive item is absent.
 - The repository's `.gitignore` excludes common secret and raw-telemetry patterns, including `.env`, PEM/key files, password/token/secret-named files, EVTX/ETL, PCAP, log, JSONL, Wazuh alerts/archives JSON, VM images, caches, and virtual environments.
 
 ## History review performed
 
-- The branch history API returned 198 commit entries across two pages at the time of review.
+- The current branch history API returned 217 commit entries across three pages at the time of this update.
 - The initial file-upload commits, selected early configuration/documentation additions, and the latest PR diff were inspected. No matches for the same obvious secret/path patterns were found in those inspected diffs.
 - The history review was not a full 198-commit, every-blob secret scan. GitHub's repository connection used for this review did not expose a complete automated historical secret-scanning report. Therefore, absence of secrets throughout the entire history has not been proven.
 
