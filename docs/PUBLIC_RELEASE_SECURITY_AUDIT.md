@@ -13,12 +13,12 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 ## Full Git-history scan
 
 - On 19 December 2026, the repository owner ran Gitleaks **8.30.1** from the Windows clone after fetching updated remote refs and tags with `git fetch origin --prune --tags`.
-- The fetched PR branch `origin/jisa-zenodo-release-audit-2026-12-18` resolved to **`9fa7755939c6c7df976aeb52f1fde6f0a69aa099`**, matching the GitHub PR head at the time of the scan. The clone also had `origin/main`; the scanner was run with `--log-opts="--all"` to include commits reachable from all locally fetched refs.
-- Final terminal result: **229 commits scanned; approximately 380,846 bytes scanned; 515 ms; “no leaks found.”**
-- The redacted JSON report was written to the owner's local temporary directory as `gitleaks-final-history-report.json`. It was not uploaded to the repository or shared.
-- This scan supersedes the earlier 219-commit scan. It clears the Gitleaks gate for the fetched refs at the recorded head SHA. It does not guarantee that every possible secret or sensitive item is absent; investigate any future findings and rotate any credential ever committed, even if later removed.
+- The fetched PR branch resolved to `9fa7755939c6c7df976aeb52f1fde6f0a69aa099` at the time of the completed scan. The clone also had `origin/main`; Gitleaks used `--log-opts="--all"` to scan commits reachable from all locally fetched refs.
+- Result at that scanned head: **229 commits scanned; approximately 380,846 bytes scanned; 515 ms; “no leaks found.”** The redacted JSON report was saved locally as `gitleaks-final-history-report.json` and was not uploaded.
+- After that scan, four audit-document commits were added to record the hosted-surface inventory, hardware-fingerprint minimization, and the scan result in the README/JISA status documents. The PR branch therefore advanced beyond `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`. The 229-commit result is valid for the earlier fetched refs, but **a final scan is required against the newer PR head after these documentation updates**.
+- A clean Gitleaks result is not a guarantee that every possible secret or sensitive item is absent. Investigate any findings and rotate any credential ever committed, even if later removed.
 
-Command used:
+Command used for the completed 229-commit scan:
 
 ```powershell
 $gitleaks = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\gitleaks.exe"
@@ -55,4 +55,4 @@ The exact processor model, physical/logical core counts, and precise Windows-rep
 
 ## Decision
 
-The targeted current-tree pattern scan and the latest full-history Gitleaks scan passed for all locally fetched refs at PR head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`: 229 commits scanned and no leaks found. The owner has provided a source-provenance attestation. The repository-wide Actions/releases/tags/branches and PR discussion inventory returned no artifacts, runs, releases, tags, comments, or review threads, with two branches present. The exact endpoint processor model and core counts have been removed from the public experiment log. The security-scanning and hosted-surface checks are now complete to the documented scope. Keep the repository private and PR #1 unmerged until the final human review of all changed files and owner approval of the release are complete.
+The targeted current-tree pattern scan passed, and the completed full-history Gitleaks scan found no leaks across 229 commits at the earlier PR head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`. The owner has provided a source-provenance attestation. The repository-wide Actions/releases/tags/branches and PR discussion inventory returned no artifacts, runs, releases, tags, comments, or review threads, with two branches present. The exact endpoint processor model and core counts have been removed from the public experiment log. **Because the audit documentation was updated after the 229-commit scan, repeat Gitleaks against the current PR head before merge or public visibility.** Keep the repository private and PR #1 unmerged until that check and final human review are complete.
