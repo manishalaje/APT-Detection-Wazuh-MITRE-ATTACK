@@ -26,7 +26,7 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 
 ## Research limitations
 - Frozen correlation aggregates describe 261 records; a later audit found 271 records and 43,383 event objects but did not regenerate those tables.
-- Registry chronology is reversed: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16m52.954s. The source case-level audit and manuscript report seven baseline-labelled and three tuned-labelled expected/stored-rule mismatches. The P01/P02 ExpectedRule fields also conflict with the earlier narrative. Original source manifests and matrix-specific primary Wazuh alerts/archives are unavailable, so case-level rule attribution and causal tuning effects remain unverified.
+- The older 15 December registry chronology is reversed: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16m52.954s. A literal comparison of the stored CSV fields shows seven baseline-labelled and five tuned-labelled expected/stored-rule mismatches; an earlier narrative reported three tuned mismatches, and the P01/P02 ExpectedRule fields conflict with that narrative. Original source manifests and matrix-specific primary Wazuh alerts/archives are unavailable, so case-level rule attribution and causal tuning effects for those older matrices remain unverified.
 - T1105 is largely inherited metadata, not proof of successful transfer.
 - Suricata stream anomalies are not confirmed intrusions.
 - Resource measurements retain synchronization and CPU-accounting limitations.
