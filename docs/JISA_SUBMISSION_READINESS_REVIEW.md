@@ -48,8 +48,10 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 - The targeted pattern scan of all 57 current tracked files found no matches for the specified private-key, token, credential-assignment, email, user-path, SID or RFC1918-address patterns.
 - On 19 December 2026, Gitleaks 8.30.1 scanned 219 commits reachable from the fetched refs using `--log-opts="--all"`; the terminal reported approximately 367,297 bytes scanned and no leaks found. The owner kept the redacted JSON report locally.
 - The owner confirmed that the project-original scripts, XML/configuration, rules, research documents, figures and experiment data were created by them with AI assistance. This is an owner attestation; it does not independently establish provenance for any copied snippet or third-party item.
-- The GitHub connector found no PR conversation comments and no `pull_request` workflow runs for the current PR head commit. A complete audit of all Actions logs/artifacts, releases/assets, tags and uploaded attachments remains outstanding. The experiment log also contains a hardware/OS/software fingerprint that the owner should decide whether to expose.
-- Do not merge or make the repository public until the residual hosted-surface checks and the owner's final privacy/file-by-file review are complete. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
+- The repository-wide GitHub inventory returned two branches (`main` and the audit PR branch), no tags, no releases, zero Actions workflow runs, and zero Actions artifacts. The `.github` directory was not present on the audited branch.
+- PR #1 has zero conversation comments, zero review submissions and zero review threads; no separate repository issues were listed. No attachment links were identified in the PR record or discussion.
+- The experiment log was privacy-minimized: the processor model, exact core counts and precise memory reading were removed; Windows build/architecture, approximate 16 GiB memory and relevant Sysmon/Wazuh versions remain.
+- The first Gitleaks 8.30.1 scan reported no leaks across 219 commits at prior branch head `117a210ead9d4a0d4b15e3a98543e5634673a602`. The branch has advanced since then, so repeat the scan against the latest fetched refs before merge or public visibility. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
 
 ## Remaining before journal submission
 
