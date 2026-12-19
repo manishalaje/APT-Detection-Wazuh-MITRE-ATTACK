@@ -1,6 +1,6 @@
 # Public-release security and privacy audit
 
-Audit date: 19 December 2026 (updated after full-history scan)  
+Audit date: 20 December 2026 (status reconciled)  
 Target: public repository `manishalaje/APT-Detection-Wazuh-MITRE-ATTACK`, `main` branch. The earlier private-branch review below is retained as historical evidence where explicitly stated.
 
 ## Current tracked tree
@@ -33,12 +33,11 @@ On 19 December 2026, the repository owner confirmed that the project materials r
 
 Checked on 19 December 2026 through the connected GitHub repository interface:
 
-- The earlier pre-publication inventory reported two branches, no tags or releases, zero Actions runs/artifacts, and no `.github` directory on the audited branch. These are historical findings and are no longer a current inventory after the public `main` branch gained a Gitleaks workflow and run.
-- Current verified item: `.github/workflows/gitleaks-history.yml` exists on `main`; its full-history run completed successfully at the URL above.
-- Tags and GitHub Releases have not been rechecked as part of this post-publication update.
+- The earlier pre-publication inventory reported two branches, no tags or releases, zero Actions runs/artifacts, and no `.github` directory on the audited branch. These are historical findings, not current repository status.
+- Current verified items: `.github/workflows/gitleaks-history.yml` exists on public `main`; the full-history scan completed successfully. GitHub Release `v1.0.2` is published and marked latest, and tag `v1.0.2` targets the release commit on `main`: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/releases/tag/v1.0.2.
 - Repository issues: the only issue entry was PR #1; no separate issue records were listed.
 - PR #1 conversation comments: 0; review submissions: 0; review threads: 0.
-- No attachment links were identified in the PR body or discussion. Because the discussion is empty and no releases/artifacts exist, no GitHub-hosted attachment was surfaced in the reviewed repository areas. This is not a claim about files stored outside the repository or in unrelated external services.
+- No attachment links were identified in the PR body or discussion. No attachment links were surfaced in the reviewed PR body or discussion. This observation is limited to those PR surfaces and does not make a claim about release assets or files in external services. This is not a claim about files stored outside the repository or in unrelated external services.
 
 ## Endpoint privacy decision
 
@@ -52,4 +51,4 @@ The exact processor model, physical/logical core counts, and precise Windows-rep
 
 ## Decision
 
-The targeted current-tree pattern scan passed for the 57 tracked files at the time of the pre-publication review. The later full-history Gitleaks workflow on public `main` scanned 254 commits and reported no leaks. The owner has provided a source-provenance attestation, which is not independent forensic or legal verification. The endpoint processor model and exact core counts have been removed from the experiment log. The repository is now public; continue periodic content and history reviews, and rerun secret scanning after subsequent changes. Neither scan result guarantees the absence of all sensitive material.
+The targeted current-tree pattern scan passed for the 57 tracked files at the time of the pre-publication review. The latest verified full-history Gitleaks workflow on public `main` scanned 258 commits (approximately 483.41 KB) and reported no leaks; run: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50518570984. The owner has provided a source-provenance attestation, which is not independent forensic or legal verification. The endpoint processor model and exact core counts have been removed from the experiment log. The repository is now public; continue periodic content and history reviews, and rerun secret scanning after subsequent changes. Neither scan result guarantees the absence of all sensitive material.
