@@ -4,6 +4,7 @@ The GitHub repository is **public** as of 19 December 2026. It is a public resea
 
 ## Author and manuscript status
 - Single author: Manish A. M.
+- JISA manuscript: author-reported submission on 19 December 2026, ID `JISAS-D-26-10477`. The live Editorial Manager record and current status have not been independently retrieved in this documentation update; do not infer acceptance or publication.
 - Affiliation in manuscript: Department of Computer Science and Engineering, Acharya Institute of Technology, Bengaluru, India.
 - ORCID: 0009-0006-8567-4486. The author's account screenshot shows public name Manish A M; public education/affiliation and Editorial Manager association remain unchecked.
 - Manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements.
@@ -41,18 +42,18 @@ The GitHub repository is **public** as of 19 December 2026. It is a public resea
 - Resource measurements retain synchronization and CPU-accounting limitations.
 - No real-world ground-truth corpus, public malware benchmark, multi-host evaluation, or field false-positive-rate measurement is available. Precision/recall/F1 are reported only for the constructed synthetic registry-string test set.
 
-## Release gate
-The repository was made public on 19 December 2026 after the release review described below. Continue maintaining privacy, provenance, licence-scope and checksum controls as the repository evolves. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
+## Release and post-submission status
+The repository is public and GitHub Release `v1.0.2` is published. The JISA manuscript is reported by the author as submitted on 19 December 2026 (ID `JISAS-D-26-10477`); the live Editorial Manager status remains unverified. Continue maintaining privacy, provenance, licence-scope and checksum controls as the repository evolves. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
 
 
 ## GitHub public-release review (19 December 2026; post-publication status)
 
-- Copyright and dual-license notices are included on the private PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
+- Copyright and dual-license notices are included on public `main`: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
 - The branch includes the five-batch registry repeatability methodology and derived batch/aggregate summaries. The 200-row per-marker CSV remains in the separately checksum-verified local evidence archive.
 - The targeted current-tree pattern scan found no matches in all 57 tracked file blobs reviewed.
-- A subsequent full-history Gitleaks 8.30.1 workflow ran on the public `main` branch at commit `bae8e974351d2fe69e825d7c8a3184bbfb9b0051`. It scanned 254 commits (approximately 478.13 KB) and completed successfully with no leaks found. Run: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50517829462. This result covers the history scanned by that run; later commits require a fresh scan.
+- The latest verified full-history Gitleaks 8.30.1 workflow ran on public `main` on 19 December 2026, scanning 258 commits (approximately 483.41 KB) and completed successfully with no leaks found. Run: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50518570984. This result covers the history scanned by that run; later commits require a fresh scan.
 - The owner attested that all project-original scripts, XML/configuration, rules, research documentation, figures and experiment data were created by them with AI assistance. This remains an owner attestation; third-party notices and license boundaries still apply.
-- The earlier pre-publication inventory is historical and is superseded in part by the current public `main` branch, which includes `.github/workflows/gitleaks-history.yml` and the successful full-history scan run linked above. The GitHub v1.0.2 release is now confirmed; its release notes also state that the associated JISA manuscript was submitted. The Editorial Manager record and submitted files were not independently checked in this update.
+- The earlier pre-publication inventory is historical and is superseded by the current public `main` branch, which includes `.github/workflows/gitleaks-history.yml`, a successful full-history scan, and the published GitHub Release `v1.0.2`. The release notes state that the associated JISA manuscript was submitted. The author-reported submission ID is `JISAS-D-26-10477`; the Editorial Manager record and submitted files were not independently checked in this update.
 - PR #1 has zero conversation comments, review submissions and review threads; no separate repository issues or attachment links in the PR discussion were identified.
 - The experiment log now omits exact CPU model, core counts and precise memory reading while retaining OS build/architecture, approximate 16 GiB RAM and relevant Sysmon/Wazuh versions.
 - PR #1 is the associated change-review and scan record; its live merge state is maintained by GitHub. The repository was subsequently made public; the historical PR/branch observations above describe the review stage and should not be interpreted as the current visibility state.
