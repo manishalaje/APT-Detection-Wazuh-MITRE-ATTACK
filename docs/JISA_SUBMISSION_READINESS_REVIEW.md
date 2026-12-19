@@ -2,9 +2,9 @@
 
 ## Current status
 
-The public GitHub v1.0.2 release, published on 19 December 2026, states that the associated manuscript has been submitted to the *Journal of Information Security and Applications (JISA)*. This project record has therefore moved beyond the earlier pre-submission checklist.
+The public GitHub v1.0.2 release, published on 19 December 2026, states that the associated manuscript has been submitted to the *Journal of Information Security and Applications (JISA)*. The author-reported submission ID is `JISAS-D-26-10477`. This project record has therefore moved beyond the earlier pre-submission checklist.
 
-**Verification boundary:** the Editorial Manager record, submission confirmation email, manuscript number, submitted Word file, and journal-built PDF were not available in the accessible project files for this review. The release notes document a submission claim; they do not independently establish the live journal status. Do not claim acceptance or peer-review status without the actual Editorial Manager record.
+**Verification boundary:** the submission ID is recorded from the author's prior report; the live Editorial Manager record, confirmation email, submitted Word file, and journal-built PDF were not independently retrieved for this review. The release notes and author-reported ID do not establish the current live journal status. Do not claim acceptance or peer-review status without the actual Editorial Manager record.
 
 See [POST_SUBMISSION_VERIFICATION.md](POST_SUBMISSION_VERIFICATION.md) for the complete audit and next-step handover.
 
@@ -44,7 +44,7 @@ These results apply only to constructed registry-string cases and synthetic labe
 
 ## Public repository security and licensing
 
-The public-release audit records a successful Gitleaks 8.30.1 full-history scan at commit `bae8e974351d2fe69e825d7c8a3184bbfb9b0051`, covering 254 commits and reporting no leaks. This applies to the history scanned by that run; it is not a guarantee that all sensitive information is absent or that future commits are clean.
+The latest verified full-history Gitleaks 8.30.1 workflow on public `main` completed successfully on 19 December 2026, scanning 258 commits (approximately 483.41 KB) and reporting no leaks: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50518570984. This applies to the history scanned by that run; it is not a guarantee that all sensitive information is absent or that future commits are clean.
 
 The repository documents MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation, with explicit third-party exclusions. The author's originality statement is an owner attestation, not independent provenance verification.
 
