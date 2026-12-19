@@ -46,4 +46,4 @@ The Python scripts import standard-library modules and use Matplotlib for figure
 
 ## File-level provenance rule
 
-Before public release, the repository owner must confirm that every XML configuration, local rule, script, table, and figure described as project-authored was written by the project author or has a documented compatible source license. Copied examples, vendor-provided material, external signatures, datasets, logos, icons, and documentation excerpts must retain their own notices and must not be blanket-relicensed under MIT or CC BY 4.0.
+On 19 December 2026, the repository owner confirmed that the project-original XML configurations, local rules, scripts, tables, figures, documentation and experiment materials were created by the owner with AI assistance. This is an owner attestation, not independent verification. Any remembered/copied examples, vendor-provided material, external signatures, datasets, logos, icons and documentation excerpts must still be checked individually, retain their own notices, and must not be blanket-relicensed under MIT or CC BY 4.0.
