@@ -41,12 +41,16 @@ The existing deployed script is a historical artifact. Do not silently overwrite
 - Record whole-VM CPU and memory separately from process RSS; do not add RSS as though it were unique physical memory.
 - Reconcile CPU percentages against raw samples and total CPU accounting; exclude impossible samples with a documented rule rather than silently averaging them.
 
-## Evidence to add after tests
-1. Configuration hash and software-version manifest.
-2. Redacted event-level evidence CSV with unique test IDs (no usernames, hostnames, private IPs, tokens or personal file paths).
-3. Repeated-case summary with trial counts and explicit numerator/denominator.
-4. Updated rule review and ATT&CK mapping rationale tied to observed event fields.
-5. Regenerated aggregate tables only from a frozen input snapshot with checksum and script version.
+## Remaining evidence tasks
+
+The five-batch registry repeatability summary, rule hashes, methodology and local archive checksums have been recorded. The following separate tasks remain open and must not be described as completed:
+
+1. Validate the VirtualBoxVM.exe loopback NetworkConnect exclusion with a controlled event.
+2. Complete three separated 60-minute benign-use observation windows; report only observed counts, not a generalized false-positive rate.
+3. Complete three paired, synchronized baseline/connected resource windows using the same workload and duration, with CPU accounting reconciled.
+4. Add a second independently enrolled Wazuh endpoint before making any multi-host claim.
+5. Preserve and resolve the older 15 December registry manifest/source-record attribution gap if that historical comparison is still used in the manuscript.
+6. Run a complete secret scan across every historical commit, branch and tag and confirm file-by-file licensing provenance before public release.
 
 ## Claims that remain unsupported
 - APT detection accuracy, precision, recall, F1-score or generalized false-positive rate.
