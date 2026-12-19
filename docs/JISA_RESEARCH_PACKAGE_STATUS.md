@@ -1,4 +1,4 @@
-# JISA research package status — 18 December 2026
+# JISA research package status — 19 December 2026
 
 The GitHub repository remains **private and in preparation**. It is not a completed public reproducibility release.
 
@@ -16,13 +16,21 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`. ZIP integrity and 37/37 internal checksums passed during preparation.
 - The public Files panel has not been independently re-fetched after the owner's confirmation; a final visual check remains advisable.
 
+## Five-batch registry repeatability follow-up (18 December 2026)
+- Completed five batches (PILOT, R01-R04) for each of baseline and tuned configurations: 100 executions/configuration, 200 total configuration-specific observations on one Windows endpoint.
+- Each batch contained ten control-labelled and ten pattern-labelled synthetic cases. Windows reported 20/20 successful registry writes, Sysmon captures and cleanup operations per batch. Wazuh extraction found 20/20 markers in archives and 20/20 markers with alerts per batch; malformed marker-related records were 0.
+- Baseline rule hash: `aa31f8d085cf0bda982f255b4b3355fd09d2f1d481cc9f71387569d8db6e047e`; tuned rule hash: `dffadbe9122e9faaf929dd83774e66bf97170dcd01735df918f2cb0b40f432af`. Rule 100202 was level 12 in baseline and level 5 in tuned; rule 100210 was unchanged.
+- Aggregate high-level threshold metrics (level >=6): baseline precision 0.5000, recall 1.0000, F1 0.6667; tuned precision 1.0000, recall 1.0000, F1 1.0000. Rule 100210-only metrics were identical in both configurations: precision 1.0000, recall 0.7000, F1 0.8235.
+- These are metrics for a constructed synthetic registry-string test set, not real-world APT detection accuracy or a generalized field false-positive rate.
+- The local evidence archive SHA-256 is `7e558b133a3b2583022ea34102ae482a7d82d379560983c264dc7dd62963c4a8`. Its source CSV digests are recorded in `dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md`. The repository currently contains derived batch and aggregate summary CSVs; the 200-row per-marker CSV remains in the separate checksum-verified local archive and is not duplicated in the repository branch in this update.
+
 ## Research limitations
 - Frozen correlation aggregates describe 261 records; a later audit found 271 records and 43,383 event objects but did not regenerate those tables.
 - Registry chronology is reversed: the tuned-labelled manifest precedes the baseline-labelled manifest by approximately 16m52.954s. The source case-level audit and manuscript report seven baseline-labelled and three tuned-labelled expected/stored-rule mismatches. The P01/P02 ExpectedRule fields also conflict with the earlier narrative. Original source manifests and matrix-specific primary Wazuh alerts/archives are unavailable, so case-level rule attribution and causal tuning effects remain unverified.
 - T1105 is largely inherited metadata, not proof of successful transfer.
 - Suricata stream anomalies are not confirmed intrusions.
 - Resource measurements retain synchronization and CPU-accounting limitations.
-- No ground-truth corpus, precision/recall/F1 or multi-host evaluation is available.
+- No real-world ground-truth corpus, public malware benchmark, multi-host evaluation, or field false-positive-rate measurement is available. Precision/recall/F1 are reported only for the constructed synthetic registry-string test set.
 
 ## Release gate
 Keep GitHub private until privacy, source provenance, licence scope, checksums and all supporting documents are reviewed. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
