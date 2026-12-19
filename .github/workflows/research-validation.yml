@@ -24,6 +24,7 @@ jobs:
         run: python scripts/build_jisa_figures.py
       - name: Verify all expected figures
         run: |
-          for n in 1 2 3 4 5 6 7; do
-            test -s "figures/Figure_${n}_$(case "$n" in 1) echo Architecture;; 2) echo Registry_Severity;; 3) echo Suricata_Composition;; 4) echo ATTCK_Tag_Occurrences;; 5) echo T1105_Rule_Provenance;; 6) echo System_Resources;; 7) echo Process_CPU;; esac).png"
+          for figure in Figure_1_Architecture Figure_2_Registry_Severity Figure_3_Suricata_Composition Figure_4_ATTCK_Tag_Occurrences Figure_5_T1105_Rule_Provenance Figure_6_System_Resources Figure_7_Process_CPU; do
+            test -s "figures/${figure}.png"
+            test -s "figures/${figure}.pdf"
           done
