@@ -17,7 +17,7 @@ Earlier version v1.0.1 remains available at [10.5281/zenodo.25391972](https://do
 
 The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the versioned Zenodo record for the exact archived file contents.
 
-> **Repository status: preparation draft (private).** The GitHub repository remains under preparation and is not necessarily identical to the curated Zenodo deposit. The Zenodo DOI identifies the archived deposit, not every future state of this repository. Do not interpret the DOI as evidence of independent replication or validation.
+> **Repository status: public research repository.** The repository is publicly accessible on GitHub. It provides research documentation, sanitized experimental summaries, analysis scripts, Sysmon configurations, and custom Wazuh rules. The archived Zenodo deposit is a separately versioned research-data release; the GitHub repository may evolve independently. Do not interpret the DOI as evidence of independent replication or validation.
 
 ## JISA research coordination
 
@@ -87,7 +87,7 @@ The experiments include simulated or controlled test activity. A rule match indi
 
 ## Reproducibility status
 
-The Zenodo record preserves a curated snapshot. The broader repository remains a preparation draft. Before any broader public release:
+The Zenodo record preserves a curated, versioned snapshot, while this public GitHub repository may evolve independently. The following reproducibility limitations remain:
 1. Review sanitized, de-identified datasets and the data dictionary.
 2. Record exact commands and configuration needed to reproduce each test, excluding secrets and host-specific values.
 3. Verify script and software versions.
@@ -107,7 +107,7 @@ Copyright (c) 2026 Manish A. M. for project-authored materials, except where a f
 
 This repository uses a documented dual-license approach: MIT for project-authored code and configuration, and CC BY 4.0 for project-authored research data and documentation. The file-by-file scope, third-party exclusions, and reuse conditions are described in [LICENSES.md](LICENSES.md). See [LICENSE-MIT.txt](LICENSE-MIT.txt) and [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) for the respective terms. These notices do not relicense Wazuh, Sysmon, MITRE ATT&CK, Microsoft documentation, Suricata, or other third-party material.
 
-The repository remains private while the public-release decision is considered separately. The associated PR records the full-history Gitleaks version, result, exact scanned commit SHA and scan scope; verify that SHA against the branch head before relying on the result. A clean scan does not guarantee that every possible secret or sensitive item is absent. The GitHub inventory found no Actions runs/artifacts, releases or tags, and the endpoint hardware description has been minimized. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md`. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
+The repository is publicly accessible on GitHub. A full-history Gitleaks workflow completed successfully on 19 December 2026, scanning 254 commits (approximately 478.13 KB) and reporting no leaks. See the [workflow run](https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK/actions/runs/50517829462). This is a secret-scanning result, not a guarantee that every possible secret, personal detail, or sensitive item is absent; continue to review repository content and future changes. The security audit documentation records the release review and its scope. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
 
 ## Citation
 
