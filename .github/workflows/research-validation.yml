@@ -1,0 +1,29 @@
+name: Research Script Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install figure dependency
+        run: |
+          python -m pip install --upgrade pip
+          pip install matplotlib
+      - name: Compile analysis scripts
+        run: python -m compileall -q scripts
+      - name: Generate manuscript figures from reviewed aggregate data
+        run: python scripts/build_jisa_figures.py
+      - name: Verify all expected figures
+        run: |
+          for n in 1 2 3 4 5 6 7; do
+            test -s "figures/Figure_${n}_$(case "$n" in 1) echo Architecture;; 2) echo Registry_Severity;; 3) echo Suricata_Composition;; 4) echo ATTCK_Tag_Occurrences;; 5) echo T1105_Rule_Provenance;; 6) echo System_Resources;; 7) echo Process_CPU;; esac).png"
+          done
