@@ -1,8 +1,8 @@
 # Final experimental evidence closure plan
 
-**Status: evidence review completed for the existing registry manifests; exact historical configuration attribution remains unresolved. Follow-up laboratory runs have not yet been executed.**
+**Status (19 December 2026): the five-batch synthetic registry repeatability follow-up is complete. Attribution of the older 15 December manifest-labelled matrices remains unresolved; other telemetry, benign-use, resource, and multi-host follow-up tasks remain open.**
 
-This plan closes the material evidence gaps using the existing laboratory. It is a protocol and evidence-status record, not a claim that the proposed follow-up tests have been completed.
+This plan records completed and outstanding evidence tasks. The later five-batch registry repeatability experiment is documented separately from the older 15 December manifest-labelled matrices.
 
 ## Priority 1 — registry experiment: chronology reviewed, attribution unresolved
 
@@ -18,12 +18,12 @@ This plan closes the material evidence gaps using the existing laboratory. It is
 ### Interpretation and reporting rule
 The chronology and present-day file comparison do **not** establish the exact rule XML loaded for each manifest run. Do not describe the manifests as a verified baseline-versus-tuned causal comparison, and do not claim that tuning caused a measured alert reduction. Preserve the two manifests and their observed outcomes as separately labelled runs. Report the configuration-attribution limitation explicitly.
 
-For a defensible repeat:
-1. Preserve the original two manifests and source logs unchanged.
-2. Apply one configuration at a time and record the exact live XML SHA-256 hash, a copy of the applied file, and the successful Wazuh analysisd validation immediately before each run.
-3. Record manager restart completion and the test's UTC start/end times.
-4. Execute C01-C10 and P01-P10 in randomized order with inert registry values that cannot launch executables. Repeat each case five times under each configuration; capture the Wazuh archive record, observed rule ID/level, Windows event ID and result status.
-5. Restore the intended reviewed rule file and verify its hash after the test.
+### Completed follow-up repeatability experiment (18 December 2026)
+The lab completed five batches (PILOT, R01-R04) for both configurations, with one execution of each of 20 synthetic cases per batch. This yielded 100 executions per configuration on one Windows endpoint. The exact live local-rules SHA-256 was checked against the expected baseline or tuned hash for each extraction; Wazuh analysis validation and manager restarts succeeded, and the manager was active.
+
+Windows reported successful registry writes, Sysmon capture and cleanup for all 200 case executions. Wazuh extraction verified 20/20 archive markers and 20/20 alert markers per batch, with zero malformed marker-related lines. Aggregated synthetic threshold metrics are documented in `dataset/registry_repeatability_aggregate_metrics.csv` and `dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md`.
+
+The test is a synthetic severity-calibration repeat, not a real-world APT benchmark. The older 15 December manifest chronology/rule-attribution caveat remains unresolved and must not be merged with or overwritten by the new repeatability result.
 
 ## Priority 2 — validate detection/telemetry claims
 - For each custom rule discussed in the paper, keep one evidence row with rule ID, parent ID, source event, harmless positive test, benign/control case, observed alert and interpretation boundary.
@@ -54,3 +54,9 @@ The existing deployed script is a historical artifact. Do not silently overwrite
 - Confirmed T1105 transfers based solely on inherited tags or file-creation rules.
 - Causal claims that registry severity tuning improved outcomes until chronology and applied configuration are reconciled.
 - Performance overhead claims from unmatched or unsynchronized resource windows.
+
+
+## Public-release gates added 19 December 2026
+- Current tracked-file pattern scan found no obvious credential/private-key, user-home path, SID, email, or RFC1918-address matches in the 52 files reviewed.
+- The 198-entry branch history was enumerated; selected early upload/configuration commit diffs were checked, but the entire history has not been exhaustively scanned. Run a full-history Gitleaks or TruffleHog scan against every branch/tag before public visibility.
+- Third-party notices were added for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh, and Suricata. Author confirmation of provenance for every project-authored script, XML file, and rule remains required.
