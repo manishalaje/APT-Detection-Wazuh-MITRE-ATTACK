@@ -6,11 +6,16 @@ Research companion repository for a laboratory-based evaluation of endpoint and 
 
 A curated research-data and experimental-artifacts deposit is available on Zenodo:
 
-**Latest published version DOI (v1.0.1):** [10.5281/zenodo.25391972](https://doi.org/10.5281/zenodo.25391972)
+**Latest published version DOI (v1.0.2):** [10.5281/zenodo.25412481](https://doi.org/10.5281/zenodo.25412481)  
+**Concept DOI (all versions):** [10.5281/zenodo.25369084](https://doi.org/10.5281/zenodo.25369084)
 
-Earlier version v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). The v1.0.1 archive received an in-place minor file correction through Zenodo's unlocked published-file workflow. The owner confirmed publishing the corrected file set; version 1.0.1 and its existing DOI were retained. No additional release was created.
+The v1.0.2 release was published on 19 December 2026 and contains two files:
+- `APT_Wazuh_Zenodo_Companion_v1.0.1_CORRECTED.zip` — the retained research companion archive (MD5: `dc7e0cf96ab6194f6d7b923710628ac3`).
+- `APT_Wazuh_Registry_Repeatability_Summary_Supplement_v1.0.2_TO_ADD.zip` — the five-batch registry repeatability supplement (MD5: `de6c66845b745fdc4838648d6640a946`).
 
-The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the Zenodo record for the archived version and its exact file contents.
+Earlier version v1.0.1 remains available at [10.5281/zenodo.25391972](https://doi.org/10.5281/zenodo.25391972), and v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). Version-specific DOIs identify individual releases; the concept DOI resolves to the record across versions.
+
+The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the versioned Zenodo record for the exact archived file contents.
 
 > **Repository status: preparation draft (private).** The GitHub repository remains under preparation and is not necessarily identical to the curated Zenodo deposit. The Zenodo DOI identifies the archived deposit, not every future state of this repository. Do not interpret the DOI as evidence of independent replication or validation.
 
@@ -106,11 +111,11 @@ The repository remains private while the public-release decision is considered s
 
 ## Citation
 
-Please cite the corrected archived research companion using its version-specific DOI:
+Please cite the latest published research-data release using its version-specific DOI:
 
-Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.25391972
+Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.2). Zenodo. https://doi.org/10.5281/zenodo.25412481
 
-The DOI identifies the Zenodo deposit. The GitHub repository may continue to evolve separately.
+For a citation intended to resolve to the latest version across the record's version history, use the concept DOI: https://doi.org/10.5281/zenodo.25369084. The GitHub repository may continue to evolve separately.
 
 ## Latest Sysmon NetworkConnect validation (2026-12-18)
 
