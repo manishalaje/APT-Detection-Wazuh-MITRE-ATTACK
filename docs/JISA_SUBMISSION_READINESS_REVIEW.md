@@ -46,12 +46,12 @@ The work is technically relevant but has a narrow evidence base: one monitored W
 - Copyright and dual-license scope files are present on the PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research materials, with third-party exclusions.
 - Third-party notices are present for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh and Suricata.
 - The targeted pattern scan of all 57 current tracked files found no matches for the specified private-key, token, credential-assignment, email, user-path, SID or RFC1918-address patterns.
-- On 19 December 2026, the final Gitleaks 8.30.1 scan used `--log-opts="--all"` against the fetched refs at PR head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`; it scanned 229 commits (approximately 380,846 bytes) and reported “no leaks found.” The redacted JSON report remains local.
+- On 19 December 2026, Gitleaks 8.30.1 scanned 229 commits (approximately 380,846 bytes) at earlier PR head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099` and reported “no leaks found.” Four audit-document commits were added afterward, so rerun Gitleaks against the current PR head before merge or public visibility.
 - The owner confirmed that the project-original scripts, XML/configuration, rules, research documents, figures and experiment data were created by them with AI assistance. This is an owner attestation; it does not independently establish provenance for any copied snippet or third-party item.
 - The repository-wide GitHub inventory returned two branches (`main` and the audit PR branch), no tags, no releases, zero Actions workflow runs, and zero Actions artifacts. The `.github` directory was not present on the audited branch.
 - PR #1 has zero conversation comments, zero review submissions and zero review threads; no separate repository issues were listed. No attachment links were identified in the PR record or discussion.
 - The experiment log was privacy-minimized: the processor model, exact core counts and precise memory reading were removed; Windows build/architecture, approximate 16 GiB memory and relevant Sysmon/Wazuh versions remain.
-- The final Gitleaks 8.30.1 scan reported no leaks across 229 commits at current PR branch head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`. The latest scan covers the audit/privacy edits committed to that head. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
+- The completed Gitleaks scan reported no leaks across 229 commits at earlier PR branch head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`; a repeat scan is required because the branch advanced with audit-document updates. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md` and `docs/THIRD_PARTY_NOTICES.md`.
 
 ## Remaining before journal submission
 
