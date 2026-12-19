@@ -36,9 +36,12 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 Keep GitHub private until privacy, source provenance, licence scope, checksums and all supporting documents are reviewed. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
 
 
-## GitHub public-release review (19 December 2026)
-- Copyright and dual-license notices are now included on the private PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
+## GitHub public-release review (19 December 2026; updated after scan)
+
+- Copyright and dual-license notices are included on the private PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
 - The branch includes the five-batch registry repeatability methodology and derived batch/aggregate summaries. The 200-row per-marker CSV remains in the separately checksum-verified local evidence archive.
-- Current-file pattern scans found no obvious secret/key/token/user-path/email/SID/private-IP matches in the 52 tracked files reviewed. Selected early history diffs were scanned, but the full commit history was not exhaustively scanned. A complete all-branches/all-tags Gitleaks or TruffleHog history scan remains a prerequisite to public visibility.
-- Third-party notices and the public-release security audit are maintained in `docs/THIRD_PARTY_NOTICES.md` and `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md`.
-- Keep the repository private and PR #1 in draft until the full-history scan and author confirmation of file-by-file licensing provenance are complete.
+- The targeted current-tree pattern scan found no matches in all 57 tracked file blobs reviewed.
+- On 19 December 2026, the owner ran Gitleaks 8.30.1 from a fresh Windows clone after fetching the remote branches and tags. The scan covered 219 commits reachable from locally fetched refs with `--log-opts="--all"`; the terminal reported approximately 367,297 bytes scanned and “no leaks found.” The redacted JSON report remains local.
+- The owner attested that all project-original scripts, XML/configuration, rules, research documentation, figures and experiment data were created by them with AI assistance. This remains an owner attestation; third-party notices and license boundaries still apply.
+- The GitHub connector returned no PR conversation comments and no `pull_request` workflow runs tied to the current PR head commit. A complete check of every Actions log/artifact, release asset, tag and uploaded attachment remains outstanding. The lab hardware/OS/software fingerprint also needs the owner's final privacy decision.
+- PR #1 remains open and draft, and the repository remains private. Keep both states unchanged until the remaining hosted-surface and final content checks are closed.
