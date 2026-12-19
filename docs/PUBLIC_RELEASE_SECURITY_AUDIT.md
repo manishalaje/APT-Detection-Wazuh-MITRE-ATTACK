@@ -12,17 +12,17 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 
 ## Full Git-history scan
 
-- On 19 December 2026, the repository owner ran Gitleaks **8.30.1** from a fresh Windows clone after fetching remote refs and tags with `git fetch origin --prune --tags`.
-- At the time of that run, the locally fetched refs were `origin/main` and `origin/jisa-zenodo-release-audit-2026-12-18`; the PR branch head was `117a210ead9d4a0d4b15e3a98543e5634673a602`.
-- Terminal result: **219 commits scanned; approximately 367,297 bytes scanned; 476 ms; “no leaks found.”** The report was written locally with redaction enabled and was not uploaded.
-- Important scope note: five audit-document commits have since advanced the PR branch to `239e88093df9c48043210921cd5e99758f76a639`, and this audit is now making additional privacy/release-note edits. The 219-commit result is valid for the refs then fetched, but it does not yet cover the newer commits. **Repeat Gitleaks against the latest fetched refs after these edits and record the new scan result before merge or public visibility.**
-- A clean Gitleaks result is not a guarantee that every possible secret or sensitive item is absent. Investigate any findings; rotate any credential ever committed, even if later removed.
+- On 19 December 2026, the repository owner ran Gitleaks **8.30.1** from the Windows clone after fetching updated remote refs and tags with `git fetch origin --prune --tags`.
+- The fetched PR branch `origin/jisa-zenodo-release-audit-2026-12-18` resolved to **`9fa7755939c6c7df976aeb52f1fde6f0a69aa099`**, matching the GitHub PR head at the time of the scan. The clone also had `origin/main`; the scanner was run with `--log-opts="--all"` to include commits reachable from all locally fetched refs.
+- Final terminal result: **229 commits scanned; approximately 380,846 bytes scanned; 515 ms; “no leaks found.”**
+- The redacted JSON report was written to the owner's local temporary directory as `gitleaks-final-history-report.json`. It was not uploaded to the repository or shared.
+- This scan supersedes the earlier 219-commit scan. It clears the Gitleaks gate for the fetched refs at the recorded head SHA. It does not guarantee that every possible secret or sensitive item is absent; investigate any future findings and rotate any credential ever committed, even if later removed.
 
-Command used (the executable was invoked by its full path):
+Command used:
 
 ```powershell
 $gitleaks = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\gitleaks.exe"
-& $gitleaks git -v --redact --log-opts="--all" --report-format=json --report-path="$env:TEMP\gitleaks-full-history-report.json" .
+& $gitleaks git -v --redact --log-opts="--all" --report-format=json --report-path="$env:TEMP\gitleaks-final-history-report.json" .
 ```
 
 ## Owner provenance attestation
@@ -55,4 +55,4 @@ The exact processor model, physical/logical core counts, and precise Windows-rep
 
 ## Decision
 
-The targeted current-tree pattern scan and the first full-history Gitleaks scan passed for the files and refs present at the time of that scan. The owner has provided a source-provenance attestation. The repository-wide Actions/releases/tags/branches and PR discussion inventory returned no artifacts, runs, releases, tags, comments, or review threads, with two branches present. The exact endpoint processor model and core counts have been removed from the public experiment log. **A final Gitleaks rerun is still required because the PR branch advanced after the 219-commit scan.** Keep the repository private and PR #1 unmerged until that latest-head scan and final human review are complete.
+The targeted current-tree pattern scan and the latest full-history Gitleaks scan passed for all locally fetched refs at PR head `9fa7755939c6c7df976aeb52f1fde6f0a69aa099`: 229 commits scanned and no leaks found. The owner has provided a source-provenance attestation. The repository-wide Actions/releases/tags/branches and PR discussion inventory returned no artifacts, runs, releases, tags, comments, or review threads, with two branches present. The exact endpoint processor model and core counts have been removed from the public experiment log. The security-scanning and hosted-surface checks are now complete to the documented scope. Keep the repository private and PR #1 unmerged until the final human review of all changed files and owner approval of the release are complete.
