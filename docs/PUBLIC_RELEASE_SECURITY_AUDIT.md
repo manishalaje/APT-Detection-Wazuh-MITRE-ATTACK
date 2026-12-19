@@ -1,6 +1,6 @@
 # Public-release security and privacy audit
 
-Audit date: 19 December 2026  
+Audit date: 19 December 2026 (updated after full-history scan)  
 Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of review.
 
 ## Current tracked tree
@@ -10,26 +10,30 @@ Target: private branch `jisa-zenodo-release-audit-2026-12-18` at the time of rev
 - No matches were found for those specific patterns in the current tracked files. This is a targeted pattern scan, not proof that every possible secret or sensitive item is absent.
 - The repository's `.gitignore` excludes common secret and raw-telemetry patterns, including `.env`, PEM/key files, password/token/secret-named files, EVTX/ETL, PCAP, log, JSONL, Wazuh alerts/archives JSON, VM images, caches, and virtual environments.
 
-## History review performed
+## Full Git-history scan
 
-- The current branch history API returned 217 commit entries across three pages at the time of this update.
-- The initial file-upload commits, selected early configuration/documentation additions, and the latest PR diff were inspected. No matches for the same obvious secret/path patterns were found in those inspected diffs.
-- The history review was not a full 198-commit, every-blob secret scan. GitHub's repository connection used for this review did not expose a complete automated historical secret-scanning report. Therefore, absence of secrets throughout the entire history has not been proven.
+- On 19 December 2026, the repository owner ran Gitleaks **8.30.1** from a fresh Windows clone after fetching remote refs and tags with `git fetch origin --prune --tags`.
+- The remote branches visible to the scan were `origin/main` and `origin/jisa-zenodo-release-audit-2026-12-18`. The command used Git log option `--all` so Gitleaks scanned commits reachable from locally fetched refs rather than only the checked-out branch.
+- Terminal result: **219 commits scanned; approximately 367,297 bytes scanned; 476 ms; “no leaks found.”**
+- The JSON report was written to the owner's local temporary directory with redaction enabled. It was not uploaded to the repository or shared.
+- This clears the full-history Gitleaks gate for the fetched refs scanned. It is not a guarantee that all conceivable secrets or sensitive data are absent; Gitleaks detects patterns supported by its current rules. Findings in any future scan must be investigated, and any credential ever committed must be revoked/rotated even if later removed.
 
-## Outstanding public-release gate
-
-Before changing repository visibility to public, run a dedicated full-history scanner against a fresh clone of the complete repository, including all branches and tags. Gitleaks documents a Git-history scan using its `git` command and `--log-opts` flag ([official usage](https://github.com/gitleaks/gitleaks#git)). After installing Gitleaks and authenticating to GitHub for this private repository, run the following in PowerShell:
+Command used (with the installed executable invoked by its full path):
 
 ```powershell
-git clone https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK.git
-Set-Location .\APT-Detection-Wazuh-MITRE-ATTACK
-git fetch --all --tags --prune
-gitleaks git -v --redact --log-opts="--all" --report-format=json --report-path="gitleaks-full-history-report.json" .
+$gitleaks = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\gitleaks.exe"
+& $gitleaks git -v --redact --log-opts="--all" --report-format=json --report-path="$env:TEMP\gitleaks-full-history-report.json" .
 ```
 
-The `--all` Git log option is intended to include all locally fetched refs, not just the checked-out branch. Confirm the scan completed across the fetched refs and inspect the redacted report locally. Review every finding manually; rotate any credential that was ever committed, even if it was later removed. If sensitive content is found in history, use a reviewed history rewrite and coordinate the force-push before public release. Do not upload a report containing unredacted secrets.
+## Owner provenance attestation
 
-Also inspect GitHub Actions logs/artifacts, release assets, tags, branches, issue/PR comments and uploaded attachments. The current-tree scan does not cover these locations.
+On 19 December 2026, the repository owner confirmed that the project materials represented as original—including custom scripts, XML/configuration, rules, research documentation, figures and experiment data—were created by the owner with AI assistance. This is an owner attestation, not an independent forensic or legal determination. The owner remains responsible for checking any remembered/copied snippets, templates, excerpts or third-party material and preserving their original notices and licenses. The MIT and CC BY 4.0 notices apply only to material the owner has the right to license.
+
+## Remaining GitHub-hosted surface checks
+
+- The GitHub connector returned no PR conversation comments for PR #1 and no `pull_request` workflow runs associated with the current PR head commit at the time checked.
+- A complete inventory of all Actions run logs/artifacts, release assets, tags, branch refs beyond the fetched refs, and any separately uploaded attachments has not been independently completed through the GitHub connector. These must not be described as clean based only on the Gitleaks result.
+- The current branch's experiment log includes a hardware/OS/software fingerprint for the lab endpoint. The owner should decide whether that detail is necessary before public release.
 
 ## Privacy and data review
 
@@ -39,4 +43,4 @@ Also inspect GitHub Actions logs/artifacts, release assets, tags, branches, issu
 
 ## Decision
 
-Current tracked files passed the limited pattern scan, but a full historical scan and author confirmation of file-level provenance remain required. Keep the repository private and do not merge this PR to `main` or change visibility to public until those gates are complete.
+The current tracked-tree pattern scan and the full-history Gitleaks scan have passed for the reviewed files and fetched refs. The owner has also provided a source-provenance attestation. The remaining release checks are the review of all GitHub-hosted Actions artifacts/logs, releases/assets, tags and uploaded attachments, plus the owner's privacy decision on the lab hardware fingerprint and a final human review of every changed file. Keep the repository private and PR #1 unmerged until these residual checks are closed.
