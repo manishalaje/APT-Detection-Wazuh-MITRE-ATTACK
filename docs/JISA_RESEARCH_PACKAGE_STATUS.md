@@ -14,7 +14,7 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 - v1.0.1: https://doi.org/10.5281/zenodo.25391972 (record: https://zenodo.org/records/25391972).
 - The v1.0.1 archive was corrected through Zenodo's unlocked published-file workflow. The owner confirmed publishing the file correction; the version label and DOI were retained.
 - Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`. ZIP integrity and 37/37 internal checksums passed during preparation.
-- The public Files panel has not been independently re-fetched after the owner's confirmation; a final visual check remains advisable.
+- The owner later confirmed that the corrected filename appeared in the public Zenodo Files panel. This confirmation is recorded separately from an independent API retrieval of the public file list, which has not been performed.
 
 ## Five-batch registry repeatability follow-up (18 December 2026)
 - Completed five batches (PILOT, R01-R04) for each of baseline and tuned configurations: 100 executions/configuration, 200 total configuration-specific observations on one Windows endpoint.
@@ -34,3 +34,11 @@ The GitHub repository remains **private and in preparation**. It is not a comple
 
 ## Release gate
 Keep GitHub private until privacy, source provenance, licence scope, checksums and all supporting documents are reviewed. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
+
+
+## GitHub public-release review (19 December 2026)
+- Copyright and dual-license notices are now included on the private PR branch: MIT for project-authored code/configuration and CC BY 4.0 for project-authored research data/documentation. Third-party material remains under its own terms.
+- The branch includes the five-batch registry repeatability methodology and derived batch/aggregate summaries. The 200-row per-marker CSV remains in the separately checksum-verified local evidence archive.
+- Current-file pattern scans found no obvious secret/key/token/user-path/email/SID/private-IP matches in the 52 tracked files reviewed. Selected early history diffs were scanned, but the full commit history was not exhaustively scanned. A complete all-branches/all-tags Gitleaks or TruffleHog history scan remains a prerequisite to public visibility.
+- Third-party notices and the public-release security audit are maintained in `docs/THIRD_PARTY_NOTICES.md` and `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md`.
+- Keep the repository private and PR #1 in draft until the full-history scan and author confirmation of file-by-file licensing provenance are complete.
