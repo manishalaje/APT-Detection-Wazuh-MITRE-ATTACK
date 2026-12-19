@@ -56,11 +56,11 @@ The five-batch registry repeatability summary, rule hashes, methodology and loca
 - APT detection accuracy, precision, recall, F1-score or generalized false-positive rate.
 - Confirmed end-to-end APT campaigns or automated response.
 - Confirmed T1105 transfers based solely on inherited tags or file-creation rules.
-- Causal claims that registry severity tuning improved outcomes until chronology and applied configuration are reconciled.
+- Do not attribute a causal effect to the older 15 December manifest-labelled matrices because their chronology and applied configurations remain unresolved. The later five-batch experiment supports only a bounded configuration effect on the constructed synthetic registry-string test set; no generalization to real-world APT detection or benign production workloads is supported.
 - Performance overhead claims from unmatched or unsynchronized resource windows.
 
 
 ## Public-release gates added 19 December 2026
-- Current tracked-file pattern scan found no obvious credential/private-key, user-home path, SID, email, or RFC1918-address matches in the 52 files reviewed.
-- The 198-entry branch history was enumerated; selected early upload/configuration commit diffs were checked, but the entire history has not been exhaustively scanned. Run a full-history Gitleaks or TruffleHog scan against every branch/tag before public visibility.
+- Current tracked-file pattern scan found no obvious credential/private-key, user-home path, SID, email, or RFC1918-address matches in all 57 files in the updated branch tree.
+- The 217-entry branch history was enumerated; selected early upload/configuration commit diffs were checked, but the entire history has not been exhaustively scanned. Run a full-history Gitleaks or TruffleHog scan against every branch/tag before public visibility.
 - Third-party notices were added for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh, and Suricata. Author confirmation of provenance for every project-authored script, XML file, and rule remains required.
