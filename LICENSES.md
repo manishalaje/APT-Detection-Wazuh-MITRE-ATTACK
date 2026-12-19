@@ -38,6 +38,9 @@ including:
 
 ## Third-party material and limits
 
+See [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) for current notices and official upstream license links for MITRE ATT&CK, Microsoft Sysinternals/Sysmon, Wazuh, and Suricata.
+
+
 These licenses apply only to material the author has the right to license.
 They do not relicense Wazuh, Sysmon, MITRE ATT&CK, Microsoft documentation,
 Suricata, Python, external datasets, trademarks, standards, or other
