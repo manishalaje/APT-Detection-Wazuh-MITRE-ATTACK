@@ -6,7 +6,9 @@ Research companion repository for a laboratory-based evaluation of endpoint and 
 
 A curated research-data and experimental-artifacts deposit is available on Zenodo:
 
-**DOI:** [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085)
+**Latest published version DOI (v1.0.1):** [10.5281/zenodo.25391972](https://doi.org/10.5281/zenodo.25391972)
+
+Earlier version v1.0.0 remains available at [10.5281/zenodo.25369085](https://doi.org/10.5281/zenodo.25369085). The v1.0.1 archive received an in-place minor file correction through Zenodo's unlocked published-file workflow. The owner confirmed publishing the corrected file set; version 1.0.1 and its existing DOI were retained. No additional release was created.
 
 The Zenodo deposit contains a curated subset of sanitized datasets, analysis scripts, Sysmon configurations, Wazuh rules, documentation, citation metadata, and license information. Refer to the Zenodo record for the archived version and its exact file contents.
 
@@ -18,10 +20,14 @@ The following working documents record the research gap, evidence limitations an
 
 - [Literature review and contribution positioning](docs/LITERATURE_REVIEW_AND_GAP.md)
 - [Final experimental evidence closure plan](docs/FINAL_EXPERIMENTAL_EVIDENCE_CLOSURE_PLAN.md)
+- [Five-batch registry repeatability protocol and results](dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md)
+- [Public-release security audit](docs/PUBLIC_RELEASE_SECURITY_AUDIT.md)
+- [Third-party notices and provenance boundaries](docs/THIRD_PARTY_NOTICES.md)
 - [JISA submission readiness review](docs/JISA_SUBMISSION_READINESS_REVIEW.md)
 - [JISA author-guide checklist](docs/JISA_AUTHOR_GUIDE_CHECKLIST.md)
 - [AI-use disclosure and CRediT contribution record](docs/AI_USE_AND_CREDIT_NOTE.md)
 - [Zenodo deposit and DOI workflow](docs/ZENODO_RELEASE_STEPS.md)
+- [Screenshot-verified ORCID and Zenodo record audit](docs/LIVE_IDENTITY_AND_ZENODO_VERIFICATION.md)
 - [Registry chronology audit runbook](docs/REGISTRY_CHRONOLOGY_AUDIT_RUNBOOK.md)
 - [Research package status and release gate](docs/JISA_RESEARCH_PACKAGE_STATUS.md)
 - [Figure generation instructions](figures/FIGURE_GENERATION.md)
@@ -33,9 +39,13 @@ Sanitized T1105 rule-provenance and Suricata alert-composition tables are mainta
 - Evaluate selected Wazuh detections using Windows endpoint telemetry and Sysmon.
 - Examine selected network alerts collected through Suricata.
 - Map relevant detection rules to MITRE ATT&CK techniques.
-- Evaluate a controlled registry-persistence severity-tuning experiment.
+- Evaluate severity calibration across five repeated batches of a synthetic registry-persistence test set; interpret results only within that constructed test.
 - Record system-resource observations under normal and detection observation windows.
 - Keep response human-in-the-loop; this project does not claim autonomous containment or automatic host remediation.
+
+## Registry repeatability result
+
+A five-batch synthetic registry severity experiment (PILOT and R01-R04) completed on one Windows endpoint. It contains 100 executions under each of the baseline and tuned configurations. At a Wazuh level >=6 threshold, synthetic threshold-classification precision/recall/F1 were 0.5000/1.0000/0.6667 for baseline and 1.0000/1.0000/1.0000 for tuned. Rule 100210-only recall was 0.7000 in both configurations. These metrics apply only to constructed registry-string cases and are not real-world APT detection accuracy or a field false-positive rate. See [the protocol and results note](dataset/REGISTRY_REPEATABILITY_EXPERIMENT.md) and the derived CSV summaries in `dataset/`.
 
 ## Laboratory overview
 
@@ -86,15 +96,19 @@ Do not claim that results are independently reproducible until the necessary scr
 
 This repository is intended for defensive security research in an isolated, authorized lab. Use synthetic or sanitized indicators and test systems that you own or are explicitly authorized to assess. Review rules before deployment: custom detections may generate false positives and should not be treated as blocking or remediation controls.
 
-## Licensing
+## Licensing and copyright
 
-The Zenodo archive includes separate MIT and CC BY 4.0 license files, with their intended scopes explained in `LICENSES.md` inside the deposit. Consult those files before reusing archived material. This GitHub repository remains private and under preparation; do not assume that its visibility or the Zenodo record grants rights beyond the stated licenses.
+Copyright (c) 2026 Manish A. M. for project-authored materials, except where a file or section identifies a different rights holder or license.
+
+This repository uses a documented dual-license approach: MIT for project-authored code and configuration, and CC BY 4.0 for project-authored research data and documentation. The file-by-file scope, third-party exclusions, and reuse conditions are described in [LICENSES.md](LICENSES.md). See [LICENSE-MIT.txt](LICENSE-MIT.txt) and [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) for the respective terms. These notices do not relicense Wazuh, Sysmon, MITRE ATT&CK, Microsoft documentation, Suricata, or other third-party material.
+
+The repository remains private while the public-release decision is considered separately. The associated PR records the full-history Gitleaks version, result, exact scanned commit SHA and scan scope; verify that SHA against the branch head before relying on the result. A clean scan does not guarantee that every possible secret or sensitive item is absent. The GitHub inventory found no Actions runs/artifacts, releases or tags, and the endpoint hardware description has been minimized. See `docs/PUBLIC_RELEASE_SECURITY_AUDIT.md`. The presence of license files does not mean that raw telemetry, credentials, personal data, or third-party content may be published.
 
 ## Citation
 
-Please cite the archived research companion using its DOI:
+Please cite the corrected archived research companion using its version-specific DOI:
 
-Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25369085
+Manish, A. M. (2026). *APT Detection Using Wazuh and MITRE ATT&CK: Research Data and Experimental Artifacts* (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.25391972
 
 The DOI identifies the Zenodo deposit. The GitHub repository may continue to evolve separately.
 

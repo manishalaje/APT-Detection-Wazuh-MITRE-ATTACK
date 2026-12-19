@@ -97,28 +97,64 @@ def figure1():
     save(fig, "Figure_1_Architecture")
 
 def figure2():
-    data = rows("registry_severity_tuning_results.csv")
-    labels = ["Baseline controls", "Baseline pattern", "Tuned controls", "Tuned pattern"]
-    vals = []
-    for col, cls in [("baseline_observed_level","Control_NoRule100210Token"),
-                     ("baseline_observed_level","Heuristic_PatternMatch"),
-                     ("tuned_observed_level","Control_NoRule100210Token"),
-                     ("tuned_observed_level","Heuristic_PatternMatch")]:
-        selected = [r for r in data if r["class"] == cls]
-        level12 = sum(1 for r in selected if r[col] == "12")
-        level5 = sum(1 for r in selected if r[col] == "5")
-        vals.append((level12, level5))
-    fig, ax = plt.subplots(figsize=(9.5, 5.5))
-    x = range(4)
-    hi = [v[0] for v in vals]; lo = [v[1] for v in vals]
-    ax.bar(x, hi, label="Level 12")
-    ax.bar(x, lo, bottom=hi, label="Level 5")
-    ax.set_xticks(list(x), labels); ax.set_ylabel("Number of labelled cases")
-    ax.set_ylim(0, 12); ax.set_title("Observed severity by manifest label")
-    ax.legend(frameon=False); ax.grid(axis="y", alpha=.2)
-    fig.text(.5, .01, "Tuned-labelled timestamps precede baseline-labelled timestamps; descriptive, not causal.",
+    data = rows("registry_repeatability_aggregate_metrics.csv")
+    by_config = {r["config_label"]: r for r in data}
+    if set(by_config) != {"baseline", "tuned"}:
+        raise ValueError("Figure 2 requires baseline and tuned aggregate rows.")
+
+    baseline = by_config["baseline"]
+    tuned = by_config["tuned"]
+    labels = ["Control-labelled\nexecutions", "Pattern-labelled\nexecutions"]
+    baseline_counts = [int(baseline["fp_highlevel"]), int(baseline["tp_highlevel"])]
+    tuned_counts = [int(tuned["fp_highlevel"]), int(tuned["tp_highlevel"])]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
+    x = range(len(labels))
+    width = 0.34
+    bars_base = ax1.bar([i - width/2 for i in x], baseline_counts, width,
+                        label="Baseline", color="#555555", edgecolor="black")
+    bars_tuned = ax1.bar([i + width/2 for i in x], tuned_counts, width,
+                         label="Tuned", color="#DADADA", edgecolor="black", hatch="///")
+    ax1.set_xticks(list(x), labels)
+    ax1.set_ylabel("Executions with alert level >= 6 (of 50)")
+    ax1.set_ylim(0, 58)
+    ax1.set_title("(a) High-level alerts by synthetic class")
+    ax1.legend(frameon=False)
+    ax1.grid(axis="y", alpha=.2)
+    for bars in (bars_base, bars_tuned):
+        for bar in bars:
+            ax1.text(bar.get_x() + bar.get_width()/2, bar.get_height()+1,
+                     f"{int(bar.get_height())}", ha="center", va="bottom", fontsize=9)
+
+    metric_names = ["Precision", "Recall", "F1"]
+    base_values = [float(baseline["precision_highlevel"]),
+                   float(baseline["recall_highlevel"]),
+                   float(baseline["f1_highlevel"])]
+    tuned_values = [float(tuned["precision_highlevel"]),
+                    float(tuned["recall_highlevel"]),
+                    float(tuned["f1_highlevel"])]
+    mx = range(len(metric_names))
+    mbase = ax2.bar([i - width/2 for i in mx], base_values, width,
+                    label="Baseline", color="#555555", edgecolor="black")
+    mtuned = ax2.bar([i + width/2 for i in mx], tuned_values, width,
+                     label="Tuned", color="#DADADA", edgecolor="black", hatch="///")
+    ax2.set_xticks(list(mx), metric_names)
+    ax2.set_ylabel("Score")
+    ax2.set_ylim(0, 1.12)
+    ax2.set_title("(b) High-level classification metrics")
+    ax2.legend(frameon=False)
+    ax2.grid(axis="y", alpha=.2)
+    for bars in (mbase, mtuned):
+        for bar in bars:
+            ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height()+.015,
+                     f"{bar.get_height():.2f}", ha="center", va="bottom", fontsize=9)
+
+    fig.text(.5, .01,
+             "Five batches; 100 executions per configuration. Synthetic labels and threshold >=6 only; not field FPR or APT accuracy.",
              ha="center", fontsize=8, color="#8A3C2E")
+    fig.subplots_adjust(bottom=.18, wspace=.22)
     save(fig, "Figure_2_Registry_Severity")
+
 
 def figure3():
     data = rows("suricata_rule_100102_alerts.csv")

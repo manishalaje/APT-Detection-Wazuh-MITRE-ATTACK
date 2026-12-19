@@ -39,7 +39,7 @@ These counts describe 261 correlation-engine records, not raw alerts, independen
 | `baseline_status`, `tuned_status` | Registry test operation status from each manifest. |
 | `outcome_evidence_note` | Evidence provenance/limitation note for the observed outcome. |
 
-**Important:** timestamps show that the tuned-labelled manifest run preceded the baseline-labelled run by about 16 minutes 52.954 seconds. Labels are configuration labels, not a verified chronological before/after sequence. Observed rules are also not identical to manifest expected rules for P03/P04/P09, which were observed under built-in rule 92301. See `REGISTRY_TUNING_EXPERIMENT.md`.
+**Important:** timestamps show that the tuned-labelled manifest run preceded the baseline-labelled run by about 16 minutes 52.954 seconds. Labels are configuration labels, not a verified chronological before/after sequence. A literal comparison of the CSV fields yields seven baseline-labelled and five tuned-labelled expected/stored-rule mismatches. The CSV expected-rule values for tuned P01/P02 also conflict with the older narrative note, and the original manifests plus matrix-specific primary Wazuh alert/archive records are unavailable. Do not treat stored observed-rule fields as independently verified or infer a causal tuning effect. See `REGISTRY_TUNING_EXPERIMENT.md` and `REGISTRY_RULE_ATTRIBUTION_AUDIT.md`.
 
 ## Resource observations
 
@@ -144,3 +144,32 @@ Published aggregates omit agent names and IDs, hostnames, IP addresses, raw even
 | `interpretation_limit` | Evidence boundary and limitations for the row. |
 
 The CSV records a benign PowerShell TCP/443 test that matched rule 100211 at level 3; controlled UDP sends showing the intended 5353/5355 exclusions and a captured UDP/5356 positive control; and the fact that the VirtualBox loopback rule was configured but not separately event-tested. It does not establish detection accuracy or malicious activity.
+
+
+## Five-batch registry repeatability summaries
+
+### `registry_repeatability_batch_metrics.csv`
+
+One row per configuration and batch (PILOT, R01, R02, R03, R04). The values are a derived summary of the verified batch-level metric output; this file is not the row-level marker evidence.
+
+| Field | Meaning |
+|---|---|
+| `config_label` | `baseline` or `tuned` Wazuh local-rule configuration. |
+| `endpoint_code` | Sanitized endpoint label E1; the experiment used one Windows endpoint. |
+| `batch` | Repeat batch: PILOT, R01, R02, R03, or R04. |
+| `case_count`, `control_cases`, `pattern_cases` | Number of executions, control-labelled cases, and pattern-labelled cases in the batch. |
+| `trials` | One execution per case in that batch; 20 per batch. |
+| `registry_write_successes`, `sysmon_event_successes`, `cleanup_successes` | Windows script-reported successful operations; all 20 per batch. |
+| `archive_markers`, `alert_markers` | Number of test markers found in Wazuh archives and alert records by the extractor. |
+| `malformed_marker_lines` | Malformed archive/alert JSON lines touching the test markers. |
+| `tp_highlevel`, `fp_highlevel`, `fn_highlevel`, `tn_highlevel` | Confusion-matrix counts when Pattern is treated as the synthetic positive class, Control as the synthetic negative class, and Wazuh levels >=6 as positive. |
+| `precision_highlevel`, `recall_highlevel`, `f1_highlevel` | Derived metrics for that synthetic threshold classification. |
+| `tp_rule100210`, `fp_rule100210`, `fn_rule100210`, `tn_rule100210` | Rule-100210-only confusion-matrix counts against the same synthetic labels. |
+| `precision_rule100210`, `recall_rule100210`, `f1_rule100210` | Derived rule-100210-only metrics. |
+| `scope_note` | Explicit limit that metrics do not represent real-world APT accuracy or a field false-positive rate. |
+
+### `registry_repeatability_aggregate_metrics.csv`
+
+One row per configuration, summing the five batch confusion matrices (100 executions per configuration). Field meanings match the batch file, except `batch_count` is five and `trials` is 100.
+
+The aggregated high-level counts are baseline TP=50, FP=50, FN=0, TN=0 and tuned TP=50, FP=0, FN=0, TN=50. Rule 100210 has TP=35, FP=0, FN=15, TN=50 in both configurations. These are synthetic-unit-test metrics only. They must not be described as real-world APT detection accuracy, enterprise false-positive rate, or independently adjudicated malicious/benign ground truth. See `REGISTRY_REPEATABILITY_EXPERIMENT.md`.

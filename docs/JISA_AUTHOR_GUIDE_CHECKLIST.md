@@ -1,30 +1,28 @@
-# JISA author checklist — audited revision (18 December 2026)
+# JISA author checklist — 18 December 2026
 
 ## Working manuscript and author files
-- Manuscript: 12 A4 pages, editable Word, single-column; abstract 195 words; six English keywords.
-- Separate editable Highlights file: five bullets, each under 85 characters; full manuscript title aligned.
+- Manuscript: 12 A4 pages, editable Word, single-column; abstract 221 words; six English keywords.
+- Separate editable Highlights file: five bullets, each within 85 characters.
 - Separate title page: one author, affiliation, postal address, corresponding-author email and ORCID.
-- Biography: 35 words.
-- Separate author-supplied portrait included as `figures/Author_Photo_Manish_AM.jpg`; verify image requirements in the live Editorial Manager submission form.
+- Biography: 35 words; separate author portrait included.
 - Separate PNG and PDF files for Figures 1–7 and graphical abstract are included.
-- Funding, competing-interest, generative-AI and CRediT statements are present. The separate Elsevier Declaration of Interests document is included.
-- In-text citations use numbered callouts and the reference list contains 12 entries. Confirm the live journal style and upload prompts at submission.
+- Funding, competing-interest, generative-AI and CRediT statements are present. Elsevier Declaration of Interests is included.
+- Reference list contains 12 entries.
 
 ## CRediT — author-confirmed
 Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validation, Data curation, Visualization, and Writing – review and editing. Writing – original draft is not listed because the initial full manuscript draft involved substantial ChatGPT assistance.
 
-## Data and repository
-- The manuscript cites published Zenodo v1.0.0: https://doi.org/10.5281/zenodo.25369085.
-- The exact ZIP bytes associated with v1.0.0 are retained in the JISA package for traceability.
-- A corrected v1.0.1 successor archive is prepared separately as an unpublished draft; it has no DOI and must not be cited as published.
-- GitHub repository remains private: https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK.
-- ORCID checksum passes, but the public profile contents could not be independently retrieved; the author must confirm the displayed name/affiliation and Editorial Manager association directly.
+## Zenodo
+- v1.0.0: https://doi.org/10.5281/zenodo.25369085.
+- v1.0.1: https://doi.org/10.5281/zenodo.25391972; its files were corrected in place through the unlocked published-file workflow, according to the owner's confirmation.
+- Corrected archive SHA-256: `88f7f0cd25319dcbc9bd7540efdf1c0fbacc19225d185e2ceb4bb9b6cd27c6b6`; 37/37 internal checksums passed.
+- The manuscript Data Availability statement cites v1.0.1; no additional record version was created.
 
 ## Outstanding before submission
-1. Recover original per-case Wazuh alerts/archives for the 40 registry matrix cases if possible. The available CSV contains expected-vs-stored observed-rule mismatches; if primary records cannot be recovered, retain the manuscript caveat and do not infer configuration loading.
-2. Confirm the live Zenodo record's metadata, file list and licenses from the account.
-3. Confirm all reference metadata and the live journal portal's exact figure, graphical abstract and author-photo requirements.
-4. Author approval of every scientific claim, figure, portrait and declaration.
-5. Keep GitHub private unless separately reviewed and explicitly approved for public release.
+1. Confirm the corrected archive is the sole file in the public Zenodo v1.0.1 Files panel.
+2. Confirm ORCID public affiliation and Editorial Manager association.
+3. Confirm exact live Editorial Manager upload prompts for figures, graphical abstract and author photograph.
+4. Author approval of scientific claims, references, figures, photo and declarations.
+5. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors
