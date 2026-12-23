@@ -3,13 +3,13 @@
 **Audit date:** 20 December 2026  
 **Repository:** [manishalaje/APT-Detection-Wazuh-MITRE-ATTACK](https://github.com/manishalaje/APT-Detection-Wazuh-MITRE-ATTACK)  
 **Latest research release recorded in the repository:** v1.0.2 (19 December 2026)  
-**Current JISA status:** submission is reported in the GitHub v1.0.2 release notes; the Editorial Manager record and submitted manuscript were not available in this audit.
+**Current JISA status:** the author-supplied Editorial Manager listing shows manuscript `JISAS-D-26-10477` as **With Editor**, with status date 21 December 2026 and initial submission date 19 December 2026. This update records the supplied listing; no direct Editorial Manager account retrieval was performed.
 
 ## 1. Purpose and evidence boundary
 
 This note reconciles the public research package with the JISA submission-preparation records. It does not replace the submitted manuscript, the Editorial Manager record, or an author review.
 
-The repository release notes say that the associated manuscript has been submitted to the *Journal of Information Security and Applications*. The current working manuscript, the Editorial Manager confirmation email, manuscript number, and merged submission PDF were not present in the accessible project files during this audit. Therefore, the release note is evidence of the project's recorded submission claim, but it is not independent verification of the journal's live status.
+The author supplied the Editorial Manager “Submissions Being Processed for Author” listing. It displays manuscript `JISAS-D-26-10477`, title “A Wazuh-Based Multi-Source Monitoring Prototype with MITRE ATT&CK Correlation: Laboratory Implementation and Evaluation”, initial submission date 19 December 2026, status date 21 December 2026, and current status **With Editor**. This is a record of author-supplied portal evidence; the assistant did not independently log in to Editorial Manager. The confirmation email, submitted manuscript file, journal-built PDF, and complete file inventory have not been independently inspected.
 
 Do not start a second submission merely because a local copy or confirmation is not immediately available. First locate the existing item in the same Editorial Manager account that was used for submission.
 
@@ -21,7 +21,7 @@ Do not start a second submission merely because a local copy or confirmation is 
 | GitHub release | v1.0.2 published 19 Dec 2026 | Release and notes checked directly. |
 | Zenodo dataset | v1.0.2 recorded as latest; DOI 10.5281/zenodo.25412481 | Repository README and release metadata point to this version. Exact Zenodo file-list API was not independently re-fetched in this audit. |
 | Concept DOI | 10.5281/zenodo.25369084 | Repository metadata. |
-| JISA submission | Reported as submitted | GitHub release notes make this statement; Editorial Manager proof and manuscript number are not available here. |
+| JISA submission | **With Editor** (status date 21 Dec 2026; initial submission 19 Dec 2026) | Author-supplied Editorial Manager listing for `JISAS-D-26-10477`; not independently retrieved by the assistant. |
 | ORCID | 0009-0006-8567-4486 recorded in CITATION.cff | The identifier is in repository metadata. Public affiliation/education and the Editorial Manager association remain author-side checks. |
 | Manuscript file | Not available in the accessible files | The actual submitted DOCX and journal-built PDF could not be checked line by line. |
 | Figure files | Figure-generation source exists; rendered Figure 1-7 files are not tracked in the current GitHub figures folder | The earlier author checklist says separate figure files were prepared, but this audit cannot confirm which files were attached in Editorial Manager. |
@@ -74,7 +74,7 @@ Official support pages:
 - [Meaning of Editorial Manager statuses](https://www.elsevier.support/publishing/answer/what-does-the-status-of-my-submission-mean-in-editorial-manager)
 - [Find a submitted manuscript](https://www.elsevier.support/publishing/answer/how-can-i-find-the-manuscript-i-submitted-for-an-elsevier-journal)
 
-Capture and preserve the manuscript number, exact current status, status date, submission title, corresponding-author identity, and the system confirmation email. Download the journal-built PDF and file inventory for the submitted version. These items are needed for a precise post-submission audit.
+The supplied listing records the manuscript number, title, initial submission date, current status and status date. Preserve the original portal screenshot and system confirmation email privately. Still download the journal-built PDF and file inventory for the submitted version; these items are needed for a precise post-submission audit.
 
 If an urgent correction is needed while the submission is being processed, follow the journal's available Editorial Manager action or contact the editorial office; do not create a duplicate submission. Elsevier's guidance states that changes after submission are normally made when the manuscript is sent back or a revision is requested, with urgent matters directed to the journal.
 
@@ -109,4 +109,4 @@ The contribution should be framed as a bounded, reproducible laboratory integrat
 
 The public research package is substantially organized: it has a versioned GitHub release, a versioned Zenodo dataset record, data dictionaries, experiment notes, custom rules, reproducible figure-generation source, license boundaries, and documented limitations. The central remaining uncertainty is not whether a research package exists; it is whether the exact current manuscript and its journal-generated files match that package and what Editorial Manager currently reports.
 
-No claim of JISA acceptance, peer-review completion, or manuscript number should be made without the Editorial Manager record or corresponding journal email.
+The supplied listing supports reporting the manuscript number and **With Editor** status as author-provided portal evidence. It does not establish acceptance, peer-review completion, or reviewer invitations. The confirmation email, submitted files and journal-built PDF remain to be checked.
