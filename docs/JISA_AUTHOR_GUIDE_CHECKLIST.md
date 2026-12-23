@@ -1,6 +1,6 @@
 # JISA author preparation checklist — historical snapshot (19 December 2026)
 
-**Important:** this is a record of the preparation state reported at the time, not independent proof that every listed file was uploaded or retained in the final Editorial Manager submission. The GitHub v1.0.2 release notes state that the manuscript was submitted; the author-reported submission ID is `JISAS-D-26-10477`. The live Editorial Manager record and exact submitted files have not been independently checked here. Use [POST_SUBMISSION_VERIFICATION.md](POST_SUBMISSION_VERIFICATION.md) to reconcile the portal record and exact submitted files.
+**Important:** this is a historical preparation checklist, not proof that every prepared file was uploaded or retained in the final submission. The author-supplied Editorial Manager listing displays manuscript `JISAS-D-26-10477` as **With Editor**, with initial submission date 19 December 2026 and status date 21 December 2026. The listing does not verify the exact submitted files. Use [POST_SUBMISSION_VERIFICATION.md](POST_SUBMISSION_VERIFICATION.md) for the evidence boundary and remaining checks.
 
 ## Working manuscript and author files
 - Manuscript: 13 pages, editable Word, single-column; abstract 212 words; six English keywords.
@@ -23,11 +23,17 @@ Manish A. M.: Conceptualization, Methodology, Software, Investigation, Validatio
 - Historical v1.0.1 DOI: https://doi.org/10.5281/zenodo.25391972; v1.0.0 DOI: https://doi.org/10.5281/zenodo.25369085.
 - The final manuscript Data Availability statement should cite v1.0.2: https://doi.org/10.5281/zenodo.25412481.
 
-## Items to verify against the submitted Editorial Manager record
-1. In Editorial Manager, locate submission `JISAS-D-26-10477` in the same account used for submission; verify the manuscript number, current status and status date against the portal.
+## Items verified from the author-supplied Editorial Manager listing
+1. Manuscript number: `JISAS-D-26-10477`.
+2. Initial submission date: 19 December 2026.
+3. Status date: 21 December 2026.
+4. Current status displayed: **With Editor**.
+
+## Remaining items to verify against the submitted Editorial Manager record
+1. Preserve the original portal screenshot and confirmation email; independently compare the current account record if needed.
 2. Confirm ORCID public affiliation and Editorial Manager association.
 3. Compare the Editorial Manager file inventory with the prepared title page, highlights, biography, portrait, Figures 1-7, graphical abstract and declarations.
 4. Download the journal-built PDF and confirm that its figures, tables, references and metadata match the author-approved source.
-5. Preserve the portal status, status date and confirmation email. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
+5. Keep raw logs, agent identifiers, hostnames, private addresses, personal paths, credentials and tokens out of public packages.
 
 Official JISA Guide for Authors: https://www.sciencedirect.com/journal/journal-of-information-security-and-applications/publish/guide-for-authors

@@ -4,7 +4,7 @@ The GitHub repository is **public** as of 19 December 2026. It is a public resea
 
 ## Author and manuscript status
 - Single author: Manish A. M.
-- JISA manuscript: author-reported submission on 19 December 2026, ID `JISAS-D-26-10477`. The live Editorial Manager record and current status have not been independently retrieved in this documentation update; do not infer acceptance or publication.
+- JISA manuscript: Editorial Manager listing supplied by the author shows ID `JISAS-D-26-10477`, initial submission date 19 December 2026, status date 21 December 2026, and current status **With Editor**. Evidence is author-supplied; the assistant did not independently log in to or retrieve the live Editorial Manager account. This is not an acceptance decision and does not establish that external peer review has begun.
 - Affiliation in manuscript: Department of Computer Science and Engineering, Acharya Institute of Technology, Bengaluru, India.
 - ORCID: 0009-0006-8567-4486. The author's account screenshot shows public name Manish A M; public education/affiliation and Editorial Manager association remain unchecked.
 - Manuscript includes funding, competing-interest, AI-use and author-confirmed CRediT statements.
@@ -43,7 +43,7 @@ The GitHub repository is **public** as of 19 December 2026. It is a public resea
 - No real-world ground-truth corpus, public malware benchmark, multi-host evaluation, or field false-positive-rate measurement is available. Precision/recall/F1 are reported only for the constructed synthetic registry-string test set.
 
 ## Release and post-submission status
-The repository is public and GitHub Release `v1.0.2` is published. The JISA manuscript is reported by the author as submitted on 19 December 2026 (ID `JISAS-D-26-10477`); the live Editorial Manager status remains unverified. Continue maintaining privacy, provenance, licence-scope and checksum controls as the repository evolves. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
+The repository is public and GitHub Release `v1.0.2` is published. The author-supplied Editorial Manager listing shows submission `JISAS-D-26-10477` as **With Editor** (status date 21 December 2026; initial submission 19 December 2026). This status is based on supplied portal evidence, not an independent account login. Continue maintaining privacy, provenance, licence-scope and checksum controls as the repository evolves. The JISA-specific support ZIP is not the Zenodo research-data archive and must not be uploaded as a Zenodo version.
 
 
 ## GitHub public-release review (19 December 2026; post-publication status)
